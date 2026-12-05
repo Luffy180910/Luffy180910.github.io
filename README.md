@@ -18,7 +18,9 @@
 | **笔记** | `pages/notes/index.html` | 数学与算法两个专题目录的聚合索引页 |
 | ↳ 数学 | `pages/mathematics/` | RSA 加密算法、博弈论基础、苏格拉底的麦穗（最优停止问题）、非负矩阵（Perron-Frobenius 理论与矩阵博弈） |
 | ↳ 算法 | `pages/algorithm/` | 群体智能与最优化可视化：Boids 鸟群模型（含独立交互演示页 `boid-model/boids-model.html`）与 2D/3D TSP 模拟退火 |
-| **作品** | `projects/webgl-coursework/` | 基于 Three.js 的视觉计算三维渲染与物理模拟项目（基础版与进阶版双页面，右下角可互相切换） |
+| **作品** | `projects/index.html` | 交互作品聚合目录页 |
+| ↳ 频谱分析台 | `projects/music-analyzer/index.html` | 基于短时傅里叶变换（STFT）的通用音乐分析页：对数语谱图、瞬时泛音谱与十二音级色度圆，支持拖入本地音频离线解析 |
+| ↳ WebGL | `projects/webgl-coursework/` | 基于 Three.js 的视觉计算三维渲染与物理模拟项目（基础版与进阶版双页面，右下角可互相切换） |
 | **玩乐** | `pages/play/index.html` | 视频集锦、原神立绘与德州牌局的聚合索引页 |
 | ↳ 视频 | `pages/video/index.html` | League of Legends 精彩集锦画廊（9 段视频，封面网格按需点播、自动记忆播放进度） |
 | ↳ 原神 | `pages/genshin/index.html` | 原神角色立绘画廊（图片懒加载） |
@@ -71,6 +73,8 @@
 │   ├── genshin/                    # 原神立绘画廊页
 │   └── texas/                      # 德州战绩统计页
 ├── projects/
+│   ├── index.html                  # 「作品」聚合索引页
+│   ├── music-analyzer/             # 傅里叶声学与音乐频谱分析台
 │   └── webgl-coursework/           # WebGL 3D 渲染与物理模拟项目（基础版 + CM-WebGL 进阶版）
 ├── assets/
 │   ├── site/
@@ -78,7 +82,7 @@
 │   │   ├── base-light.css          # 亮色主题样式系统 (Paper & Ink)
 │   │   ├── generated-list-pages.css# 列表页通用样式
 │   │   ├── video-gallery.css       # 视频封面网格与播放器样式
-│   │   ├── pages/                  # 按页面拆分的独立样式表
+│   │   ├── pages/                  # 按页面拆分的独立样式表（含 music-analyzer.css 等）
 │   │   └── media/                  # 站点 Logo 与社交分享封面 (og-cover.png)
 │   ├── js/
 │   │   ├── theme.js                # 首屏前亮/暗主题引导与状态管理
@@ -86,6 +90,7 @@
 │   │   ├── math.js                 # KaTeX 行内与块级公式自动渲染引导
 │   │   ├── fourier-bg.js           # 首页「烨神」傅里叶级数绘制引擎（支持 N=12/60/600 切换）
 │   │   ├── fourier-audio.js        # 智能双模傅里叶配乐播放器（MP3 探测 + Web Audio 泛音合成）
+│   │   ├── music-analyzer.js       # 通用音乐频谱分析引擎（对数语谱图 / FFT 寻峰 / 色度圆）
 │   │   ├── golden-ratio-*.js       # 黄金分割专题交互脚本
 │   │   └── vendor/                 # 本地第三方脚本 (jquery.min.js)
 │   ├── vendor/
@@ -121,7 +126,7 @@ python3 -m http.server 8080
 - **首页**：<http://localhost:8080/>（可通过 `?theme=light` 或 `?theme=dark` 预览指定主题）
 - **文章**：<http://localhost:8080/pages/blog/index.html>
 - **笔记**：<http://localhost:8080/pages/notes/index.html>
-- **作品（WebGL）**：<http://localhost:8080/projects/webgl-coursework/WebGL.html>
+- **作品**：<http://localhost:8080/projects/index.html>（音乐频谱分析台：<http://localhost:8080/projects/music-analyzer/index.html>）
 - **玩乐**：<http://localhost:8080/pages/play/index.html>
 
 > **提示**：全站统一使用以 `/` 开头的根相对路径（如 `/assets/site/base.css`、`/assets/js/nav.js`），请务必在仓库根目录启动本地静态服务器，不要直接通过 `file://` 双击打开单个 HTML 文件。

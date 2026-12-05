@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fourier Acoustic Analyzer · Luffy's Space</title>
+    <meta name="description" content="基于短时傅里叶变换（STFT）的通用音乐频谱分析台：对数频率语谱图、瞬时泛音谱与十二音级色度几何，支持站内配乐与本地音频离线解析。">
+    <link rel="canonical" href="https://luffy-d.me/projects/music-analyzer/">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/site/base.css">
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="/assets/site/pages/music-analyzer.css">
+</head>
+<body class="analyzer-page">
+
+<main class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 3.1 · Acoustic Signal Analysis</span>
+        <h1>Fourier Acoustic Analyzer</h1>
+        <p class="subtitle">短时傅里叶对数语谱图 · 瞬时泛音谱 · 十二音级色度几何（支持拖入本地音频离线解析）</p>
+    </header>
+
+    <!-- Instrument Control Deck -->
+    <section class="analyzer-deck" id="analyzer-deck" aria-label="声学信号源与分析参数控制台">
+        <div class="deck-row">
+            <div class="deck-group">
+                <button type="button" class="deck-btn deck-btn--primary" id="btn-play">▶ 分析播放</button>
+                <span class="deck-sep" aria-hidden="true"></span>
+                <span class="deck-label">音源</span>
+                <button type="button" class="deck-btn is-active" data-source-track="1">Ⅰ · 毛毡钢琴</button>
+                <button type="button" class="deck-btn" data-source-track="2">Ⅱ · 巴洛克复调</button>
+                <button type="button" class="deck-btn" data-source-track="3">Ⅲ · 泛音列音景</button>
+                <label class="deck-file-label" for="audio-file" title="在浏览器本地解码分析，不上传服务器">
+                    <span>⊕ 本地音频</span>
+                    <input class="deck-file-input" id="audio-file" type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a">
+                </label>
+            </div>
+            <div class="deck-status" id="deck-status">待命 · Ⅰ · 毛毡钢琴与正弦铺底 (D Lydian)</div>
+        </div>
+
+        <div class="deck-row">
+            <div class="deck-group" role="group" aria-label="短时傅里叶窗口阶数">
+                <span class="deck-label">STFT 窗口</span>
+                <button type="button" class="deck-btn" data-fft-size="2048" title="高时间瞬态分辨率（看清敲击节拍）">N = 2048 · 瞬态</button>
+                <button type="button" class="deck-btn is-active" data-fft-size="8192" title="高频率分辨率（切细低频泛音条纹）">N = 8192 · 泛音</button>
+            </div>
+
+            <div class="deck-group" role="group" aria-label="十二音级几何圆排布">
+                <span class="deck-label">音级拓扑</span>
+                <button type="button" class="deck-btn is-active" data-circle-mode="fifths" title="按纯五度（×3/2）生成群排列，协和调式聚为连续弧段">五度相生圆</button>
+                <button type="button" class="deck-btn" data-circle-mode="chromatic" title="按十二平均律半音阶顺序排列">半音阶圆</button>
+            </div>
+        </div>
+
+        <div class="seek-bar" id="seek-bar" hidden>
+            <canvas class="seek-canvas" id="seek-canvas" aria-label="全曲振幅包络跳转进度条"></canvas>
+            <span class="seek-time" id="seek-time">00:00 / 00:00</span>
+        </div>
+    </section>
+
+    <!-- Three Synchronized Monograph Plates -->
+    <section class="plates-grid" aria-label="三联声学分析图版">
+        <figure class="plate plate--wide">
+            <div class="plate__head">
+                <span>FIG. 1 · LOG-FREQUENCY SPECTROGRAM $|X(\tau, \log_2 f)|$</span>
+                <span class="plate__readout" id="spec-readout">C1 (32.7 Hz) – C9 (8372 Hz)</span>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--spec" id="spec-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span>纵轴为横跨 8 个八度的对数频率标尺（$\text{C}_1$–$\text{C}_9$），墨色浓淡表征短时分贝能量</span>
+                <span>移动鼠标可十字悬停测量任意时刻的精确频率与音分偏差</span>
+            </figcaption>
+        </figure>
+
+        <figure class="plate">
+            <div class="plate__head">
+                <span>FIG. 2 · INSTANTANEOUS SPECTRUM $|X(f)|$</span>
+                <span class="plate__readout" id="fft-readout">Δf = 5.9 Hz</span>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--fft" id="fft-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span>抛物线亚频点插值自动标定前 4 阶显著泛音峰（验证 $k f_0$ 倍频列）</span>
+            </figcaption>
+        </figure>
+
+        <figure class="plate">
+            <div class="plate__head">
+                <span>FIG. 3 · TONAL CHROMAGRAM $\mathbb{Z}_{12}$</span>
+                <span class="plate__readout" id="chroma-readout">Circle of Fifths</span>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--chroma" id="chroma-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span>八度等价折叠后的十二音级内接多边形与调性质心向量</span>
+            </figcaption>
+        </figure>
+    </section>
+
+    <!-- Mathematical Commentary -->
+    <section class="analyzer-notes">
+        <span class="eyebrow">§ Mathematical Notes on Acoustic Spectra</span>
+        <h2>声学频谱的数学结构与读图指南</h2>
+
+        <div class="math-env">
+            <span class="math-env__head"><span class="env-num">DEFINITION</span>短时傅里叶变换与时频测不准原理</span>
+            <p>音乐信号 $x(t)$ 的频率成分随时间演化。引入局部窗函数 $w(t - \tau)$ 后，<strong>短时傅里叶变换（STFT）</strong>将一维声波映射至二维时频平面 $(\tau, \omega)$，其模平方 $|X(\tau, \omega)|^2$ 即为 <code>FIG. 1</code> 所绘的语谱图：</p>
+            $$X(\tau, \omega) = \int_{-\infty}^{\infty} x(t)\,w(t - \tau)\,e^{-i\omega t}\,\mathrm{d}t, \qquad \sigma_t \, \sigma_\omega \ge \frac{1}{2}$$
+            <p>受 Gabor–Heisenberg 测不准不等式约束，时间分辨率 $\sigma_t$ 与频率分辨率 $\sigma_\omega$ 不可兼得：切换至 <code>N = 2048</code> 时时间窗窄，钢琴起音的竖向瞬态边缘清晰锐利；切换至 <code>N = 8192</code> 时频率栅格细密（$\Delta f \approx 5.9\text{ Hz}$），低音区的密集泛音线得以逐根分离。</p>
+        </div>
+
+        <div class="notes-columns">
+            <div class="notes-col">
+                <h3>1. 对数音高与 $\mathbb{Z}_{12}$ 商群折叠</h3>
+                <p>人耳对音高的感知遵循韦伯–费希纳对数定律：频率每翻一倍（$2f$）升高一个八度。十二平均律下的连续音高坐标满足 $m(f) = 69 + 12\log_2(f / 440)$；将其模 $12$ 投影至循环群 $\mathbb{Z}_{12}$ 即得 <code>FIG. 3</code> 的色度向量。由于 $\gcd(7, 12) = 1$，纯五度映射 $k \mapsto 7k \bmod 12$ 生成整个十二音群——在五度圈下，自然大调或 Lydian 调式的 7 个音必然聚拢为一段连续圆弧。</p>
+            </div>
+
+            <div class="notes-col">
+                <h3>2. 三首站内示范曲的图谱指纹</h3>
+                <p>用同一套通用视图横向观察三首曲目，音乐体裁的差异直接体现为几何纹理：<strong>曲目 Ⅰ（毛毡钢琴）</strong>表现为竖向敲击起音与中高频快速指数消散（低通毛毡阻尼）；<strong>曲目 Ⅱ（巴洛克复调）</strong>在语谱图上呈现高低两条反向行进的阶梯状对位轨迹；<strong>曲目 Ⅲ（自然泛音列）</strong>则在 $110\text{ Hz}\cdot k$ 处刻画出静止平行的水平泛音梳状条纹。</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
+<script src="/assets/js/music-analyzer.js"></script>
+</body>
+</html>

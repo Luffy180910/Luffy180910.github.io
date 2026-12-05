@@ -62,13 +62,13 @@
                     </a>
                 </li>
                 <li class="entry">
-                    <a href="/projects/webgl-coursework/WebGL.html">
+                    <a href="/projects/index.html">
                         <div class="entry__row">
                             <span class="entry__sec">§ 03</span>
                             <h2 class="entry__title">作品</h2>
-                            <span class="entry__meta">WebGL · 双版本</span>
+                            <span class="entry__meta">声学频谱 · WebGL</span>
                         </div>
-                        <p class="entry__desc">三维几何渲染与刚体物理模拟</p>
+                        <p class="entry__desc">傅里叶音乐频谱分析台与三维物理模拟</p>
                     </a>
                 </li>
                 <li class="entry">
@@ -130,6 +130,7 @@
                         <button type="button" class="plate-chip is-active" data-track="1" title="曲目 Ⅰ · 泛音毛毡钢琴">Ⅰ</button>
                         <button type="button" class="plate-chip" data-track="2" title="曲目 Ⅱ · 古典巴洛克复调">Ⅱ</button>
                         <button type="button" class="plate-chip" data-track="3" title="曲目 Ⅲ · 自然泛音列音景">Ⅲ</button>
+                        <a class="plate-link" id="spectrum-link" href="/projects/music-analyzer/index.html?track=1" title="在频谱分析台中解剖当前曲目">↗ 频谱</a>
                     </div>
                 </div>
             </figcaption>
@@ -194,6 +195,7 @@
     var audioBtn = document.getElementById('audio-toggle');
     var audioLabel = document.getElementById('audio-label');
     var trackBtns = document.querySelectorAll('[data-track]');
+    var specLink = document.getElementById('spectrum-link');
 
     if (window.FourierAudio && audioBtn) {
       var player = window.FourierAudio.mount({
@@ -201,6 +203,7 @@
           audioBtn.classList.toggle('is-playing', st.playing);
           audioBtn.setAttribute('aria-pressed', st.playing ? 'true' : 'false');
           if (audioLabel) audioLabel.textContent = st.playing ? 'Playing' : 'Audio';
+          if (specLink) specLink.href = '/projects/music-analyzer/index.html?track=' + st.track;
           for (var k = 0; k < trackBtns.length; k++) {
             var tid = parseInt(trackBtns[k].getAttribute('data-track'), 10);
             trackBtns[k].classList.toggle('is-active', tid === st.track);

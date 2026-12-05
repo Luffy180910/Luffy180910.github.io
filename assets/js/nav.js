@@ -13,7 +13,7 @@
     { name: '首页', url: '/' },
     { num: '§1', name: '文章', url: '/pages/blog/index.html',  paths: ['/pages/blog/'] },
     { num: '§2', name: '笔记', url: '/pages/notes/index.html', paths: ['/pages/notes/', '/pages/mathematics/', '/pages/algorithm/'] },
-    { num: '§3', name: '作品', url: '/projects/webgl-coursework/WebGL.html', paths: ['/projects/'] },
+    { num: '§3', name: '作品', url: '/projects/index.html', paths: ['/projects/'] },
     { num: '§4', name: '玩乐', url: '/pages/play/index.html', paths: ['/pages/play/', '/pages/video/', '/pages/genshin/', '/pages/texas/'] }
   ];
 

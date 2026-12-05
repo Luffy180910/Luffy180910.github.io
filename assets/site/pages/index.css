@@ -303,7 +303,8 @@
 }
 
 .plate-chip,
-.plate-audio-btn {
+.plate-audio-btn,
+.plate-link {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -319,14 +320,27 @@
   border: 1px solid transparent;
   border-radius: 2px;
   cursor: pointer;
+  text-decoration: none;
   transition: color var(--transition-fast), border-color var(--transition-fast),
               background-color var(--transition-fast);
 }
 
 .plate-chip:hover,
-.plate-audio-btn:hover {
+.plate-audio-btn:hover,
+.plate-link:hover {
   color: var(--ink);
   border-color: var(--rule-strong);
+  text-decoration: none;
+}
+
+.plate-link {
+  border-color: var(--rule);
+  margin-left: 0.15rem;
+}
+
+.plate-link:hover {
+  color: var(--accent);
+  border-color: var(--accent-tint-strong);
 }
 
 .plate-chip.is-active {
