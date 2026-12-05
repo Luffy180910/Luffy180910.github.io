@@ -10,7 +10,7 @@ body { margin: 0; overflow: hidden; }
 	padding: 8px 14px;
 	font-size: 0.85rem;
 	color: var(--neon-cyan);
-	background: rgba(10, 14, 23, 0.85);
+	background: color-mix(in srgb, var(--paper) 92%, transparent);
 	border: var(--border-cyan);
 	border-radius: var(--radius-sm);
 	backdrop-filter: blur(8px);

@@ -38,7 +38,7 @@
   font-size: 0.85rem;
   line-height: 1.2;
   color: var(--neon-cyan);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--paper-sunken);
   border: var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: var(--space-md);

@@ -228,8 +228,8 @@ body {
 }
 
 .table-row:hover {
-  background: rgba(0, 240, 255, 0.04);
-  text-shadow: 0 0 1px var(--neon-cyan);
+  background: rgba(44, 74, 99, 0.04);
+
 }
 
 .footer {

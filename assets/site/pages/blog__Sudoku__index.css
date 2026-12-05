@@ -23,7 +23,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   gap: 1px;
-  background: rgba(0, 240, 255, 0.15);
+  background: rgba(44, 74, 99, 0.15);
   border: 2px solid var(--neon-cyan);
   border-radius: 4px;
   box-shadow: var(--glow-cyan);
@@ -34,7 +34,7 @@ h1 {
   aspect-ratio: 1;
   min-height: 50px;
   background: var(--bg-card);
-  border: 1px solid rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(44, 74, 99, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,7 +48,7 @@ h1 {
 }
 
 #sudoku li:hover {
-  background: rgba(0, 240, 255, 0.08);
+  background: rgba(44, 74, 99, 0.08);
 }
 
 #sudoku li.empty {
@@ -75,7 +75,7 @@ h1 {
 
 #sudoku input:focus {
   outline: 2px solid var(--neon-magenta);
-  background: rgba(255, 0, 170, 0.05);
+  background: rgba(44, 74, 99, 0.05);
 }
 
 p {
@@ -107,7 +107,7 @@ button {
 }
 
 button:hover {
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(44, 74, 99, 0.1);
   box-shadow: var(--glow-cyan);
 }
 

@@ -18,7 +18,7 @@
 .genshin-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--glow-cyan);
-  border-color: rgba(0, 240, 255, 0.4);
+  border-color: rgba(44, 74, 99, 0.4);
 }
 
 .genshin-card img {

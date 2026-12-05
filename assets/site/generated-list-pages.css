@@ -1,127 +1,130 @@
 /* ============================================================
-   List Pages — Card Grid Layout (blog index, video index)
+   List Pages — editorial index layout (blog, video)
    Used alongside base.css
    ============================================================ */
 
 /* ----- Blog List Page ----- */
 .blog-page .wrap {
   background: transparent;
-  border: none;
+  border: 0;
   box-shadow: none;
-  padding: var(--space-lg) 0;
+  padding: 0;
 }
 
-.blog-page h1 {
-  color: var(--neon-cyan);
-  text-shadow: var(--glow-cyan);
-  margin-bottom: var(--space-xl);
-  border-left: none;
-  padding-left: 0;
+.blog-page .cyber-hero,
+.blog-page .page-hero {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--space-2xl);
 }
 
+/* The index itself: a ruled list, one item per row */
 .blog-page .wrap ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  gap: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
+  counter-reset: post;
 }
 
 .blog-page .wrap li {
   margin: 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .blog-page .wrap li a {
-  display: block;
-  padding: var(--space-md) var(--space-lg);
-  background: var(--bg-card);
-  border: var(--border-subtle);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-size: 1.05rem;
-  transition: all var(--transition-base);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-sm);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  line-height: 1.5;
   text-decoration: none;
-  position: relative;
-  overflow: hidden;
+  transition: color var(--transition-fast), padding-left var(--transition-base);
 }
 
 .blog-page .wrap li a::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--neon-cyan);
-  border-radius: 0 2px 2px 0;
-  opacity: 0;
-  transition: opacity var(--transition-base);
+  counter-increment: post;
+  content: counter(post, decimal-leading-zero);
+  flex: 0 0 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  transition: color var(--transition-fast);
 }
 
 .blog-page .wrap li a:hover {
-  transform: translateX(6px);
-  box-shadow: var(--glow-cyan);
-  border-color: rgba(0, 240, 255, 0.4);
+  color: var(--accent);
+  padding-left: var(--space-md);
   text-decoration: none;
-  color: var(--neon-cyan);
 }
 
 .blog-page .wrap li a:hover::before {
-  opacity: 1;
+  color: var(--accent);
 }
 
 /* ----- Video List Page ----- */
 .video-page .wrap {
   background: transparent;
-  border: none;
+  border: 0;
   box-shadow: none;
-  padding: var(--space-lg) 0;
+  padding: 0;
 }
 
-.video-page h1 {
-  color: var(--neon-cyan);
-  text-shadow: var(--glow-cyan);
-  margin-bottom: var(--space-xl);
-  border-left: none;
-  padding-left: 0;
+.video-page .cyber-hero,
+.video-page .page-hero {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--space-2xl);
 }
 
 .video-card {
-  background: var(--bg-card);
-  border: var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
-  margin-bottom: var(--space-lg);
-  transition: all var(--transition-base);
-}
-
-.video-card:hover {
-  box-shadow: var(--glow-cyan);
-  border-color: rgba(0, 240, 255, 0.3);
+  margin: 0 0 var(--space-3xl);
+  padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 .video-card h2 {
-  color: var(--neon-cyan);
   margin: 0 0 var(--space-md);
-  border-left: 2px solid var(--neon-magenta);
-  padding-left: var(--space-md);
-  font-size: 1.2rem;
+  padding: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.video-card h2::after {
+  content: '';
+  display: block;
 }
 
 .video-card video {
   width: 100%;
+  border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  background: #000;
+  background: var(--paper-sunken);
 }
 
 /* ----- Responsive ----- */
 @media (max-width: 768px) {
-  .blog-page .wrap ul {
-    grid-template-columns: 1fr;
+  .blog-page .wrap li a {
+    font-size: 1.08rem;
+    gap: var(--space-sm);
+    padding: var(--space-md) 0;
+  }
+
+  .blog-page .wrap li a::before {
+    flex-basis: 1.6rem;
   }
 
   .video-card {
-    padding: var(--space-md);
+    margin-bottom: var(--space-2xl);
   }
 
   .video-card h2 {
