@@ -1,18 +1,44 @@
 /* 春游梅花山 photo gallery */
 .wrap {
-  max-width: var(--container-max);
-  margin: 0 auto var(--space-lg);
-  text-align: center;
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-xl);
 }
 
-.wrap img {
-  margin: var(--space-sm);
+.gallery-intro {
+  color: var(--text-secondary);
+  line-height: 1.9;
+  margin-bottom: var(--space-xl);
+}
+
+.photo-stream {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.photo-plate {
+  margin: 0;
+}
+
+.photo-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.wrap img:hover {
-  transform: scale(1.02);
+.photo-plate img:hover {
+  transform: translateY(-2px);
   box-shadow: var(--glow-cyan);
+}
+
+.photo-plate figcaption {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-align: right;
 }
