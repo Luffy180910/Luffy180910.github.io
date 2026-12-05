@@ -68,24 +68,53 @@ def test_rendered_blog_index_matches_committed_page():
     assert module.render_blog_index(module.collect_blog_items()) == committed
 
 
-def test_rendered_video_index_matches_committed_page():
-    module = load_script_module("generate_content_index")
-    committed = (module.ROOT / "pages" / "video" / "index.html").read_text(encoding="utf-8")
-
-    assert module.render_video_index(module.collect_video_items()) == committed
-
-
-def test_json_indexes_agree_with_rendered_list_pages():
-    """The JSON indexes and the HTML listings must show the same titles."""
+def test_json_indexes_agree_with_rendered_list_page():
+    """The JSON index and the rendered blog listing must show the same titles."""
     module = load_script_module("generate_content_index")
 
-    blog_html = module.render_blog_index(module.collect_blog_items())
-    for item in module.collect_blog_items():
+    blog_items = module.collect_blog_items()
+    blog_html = module.render_blog_index(blog_items)
+    for item in blog_items:
         assert f'>{item["title"]}</a>' in blog_html
 
-    video_html = module.render_video_index(module.collect_video_items())
-    for item in module.collect_video_items():
-        assert f"<h2>{item['title']}</h2>" in video_html
+
+def test_video_page_is_not_generated():
+    """The video page is hand-maintained, so the generator has no template for it.
+
+    Regression guard: rendering it from a template used to overwrite the
+    poster-grid gallery built in pages/video/gallery.js.
+    """
+    module = load_script_module("generate_content_index")
+
+    assert not hasattr(module, "render_video_index")
+    # Its data index is still produced.
+    assert isinstance(module.collect_video_items(), list)
+
+
+def test_main_does_not_rewrite_video_page(tmp_path, monkeypatch):
+    """Running the generator must leave the hand-maintained video page alone."""
+    module = load_script_module("generate_content_index")
+
+    blog_dir = tmp_path / "pages" / "blog"
+    blog_dir.mkdir(parents=True)
+    (blog_dir / "sample.html").write_text("<h1>Sample</h1>", encoding="utf-8")
+
+    video_dir = tmp_path / "assets" / "video"
+    video_dir.mkdir(parents=True)
+    (video_dir / "clip.mp4").write_bytes(b"")
+
+    video_page = tmp_path / "pages" / "video" / "index.html"
+    video_page.parent.mkdir(parents=True)
+    video_page.write_text("<!-- hand-maintained -->\n", encoding="utf-8")
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "BLOG_DIR", blog_dir)
+    monkeypatch.setattr(module, "CONTENT_DIR", tmp_path / "content" / "index")
+    monkeypatch.setattr(module, "VIDEO_ASSETS_DIR", video_dir)
+
+    module.main()
+
+    assert video_page.read_text(encoding="utf-8") == "<!-- hand-maintained -->\n"
 
 
 def test_ensure_generated_css_does_not_overwrite_existing(tmp_path, monkeypatch):

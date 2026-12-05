@@ -103,15 +103,16 @@ python3 -m http.server 8080
 
 `scripts/` 目录提供了 3 个 Python 维护脚本（均基于仓库根目录自动定位路径，可在任意工作目录下调用）：
 
-### 1. 生成内容索引与列表页
+### 1. 生成内容索引与博客列表页
 
 ```bash
 python3 scripts/generate_content_index.py
 ```
 
 - 自动扫描 `pages/blog/` 下的 HTML 文章与 `assets/video/` 下的 `.mp4` 视频。
-- 更新 `content/index/blog.json` 与 `content/index/video.json`，并幂等地重新生成 `pages/blog/index.html` 和 `pages/video/index.html`（手写的 `assets/site/generated-list-pages.css` 仅在缺失时创建兜底文件，不会被覆盖）。
-- 如需自定义某篇文章或视频的展示标题，可在脚本顶部的 `BLOG_TITLE_OVERRIDES` / `VIDEO_TITLE_OVERRIDES` 中配置；如需调整列表页 HTML 结构，请同步修改脚本内的渲染模板。
+- 更新 `content/index/blog.json` 与 `content/index/video.json`，并幂等地重新生成 `pages/blog/index.html`（手写的 `assets/site/generated-list-pages.css` 仅在缺失时创建兜底文件，不会被覆盖）。
+- **`pages/video/index.html` 不参与生成**：它是手工维护的封面网格画廊，由 `pages/video/videos.js` + `assets/site/video-gallery.css` 驱动。脚本只负责维护它的数据 `video.json`，不会覆盖页面本身。
+- 如需自定义某篇文章或视频的展示标题，可在脚本顶部的 `BLOG_TITLE_OVERRIDES` / `VIDEO_TITLE_OVERRIDES` 中配置；如需调整博客列表页的 HTML 结构，请同步修改脚本内的渲染模板（有回归测试保证两者一致）。
 
 ### 2. 抽取 HTML 内联样式
 

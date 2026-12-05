@@ -1,28 +1,43 @@
 #!/usr/bin/env python3
-"""Regenerate the content indexes and the two list pages.
+"""Regenerate the content indexes and the blog list page.
+
+Scope
+-----
+| Output                        | Generated? |
+| ----------------------------- | ---------- |
+| `content/index/blog.json`     | yes        |
+| `content/index/video.json`    | yes        |
+| `pages/blog/index.html`       | yes        |
+| `pages/video/index.html`      | **no** — hand-maintained gallery |
+| `assets/site/generated-list-pages.css` | only if missing |
+
+The video page was hand-rewritten into a poster grid driven by
+`pages/video/videos.js` + `assets/site/video-gallery.css`. Rendering it from a
+template here would overwrite that work, so this script deliberately only
+maintains its data (`video.json`) and leaves the markup alone.
 
 Design notes
 ------------
-This script is **idempotent**: running it on a clean checkout rewrites the
+The script is **idempotent**: running it on a clean checkout rewrites the
 generated files identically, so `git status` stays clean.
 
-That property is deliberate and load-bearing. The blog/video list pages are
-hand-polished (they carry a `cyber-hero` block, a zh-CN `lang`, and curated
-display titles), and `assets/site/generated-list-pages.css` is hand-authored.
-An earlier revision of this script embedded plainer templates and overwrote all
-of that on every run, silently degrading the live site.
+That property is load-bearing for the blog index: the page is hand-polished (it
+carries a `cyber-hero` block, a zh-CN `lang`, and curated display titles), and an
+earlier revision of this script embedded a plainer template that overwrote all of
+it on every run, silently degrading the live site.
 
 Two rules keep it safe:
 
-1. The HTML templates below must reproduce the committed pages exactly. If you
-   restyle a list page, edit the page *and* the template together.
+1. `render_blog_index` must reproduce `pages/blog/index.html` exactly. If you
+   restyle that page, edit the page *and* the template together —
+   `test_rendered_blog_index_matches_committed_page` enforces this.
 2. `generated-list-pages.css` is written only when missing (the same convention
    `extract_inline_css.py` uses for `base.css`), so the hand-authored
    stylesheet is never clobbered.
 
 Display titles come from `extract_title` unless listed in the override maps
 below. The overrides are the single source of truth for both the JSON indexes
-and the rendered list pages, which is what keeps the two in sync.
+and the rendered list page, which is what keeps the two in sync.
 """
 from __future__ import annotations
 
@@ -144,44 +159,6 @@ def render_blog_index(items: list[dict[str, str]]) -> str:
 """
 
 
-def render_video_index(items: list[dict[str, str]]) -> str:
-    cards = "\n".join(
-        f"""    <section class="video-card">
-        <h2>{item["title"]}</h2>
-        <video controls preload="metadata">
-            <source src="{item["src"]}" type="video/mp4">
-        </video>
-    </section>"""
-        for item in items
-    )
-    return f"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video · Luffy's Space</title>
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/assets/site/base.css">
-    <script src="/assets/js/theme.js"></script>
-    <link rel="stylesheet" href="/assets/site/generated-list-pages.css">
-</head>
-<body class="list-page video-page">
-
-<div class="wrap">
-    <div class="cyber-hero">
-        <h1>Video Gallery</h1>
-        <p class="subtitle">League of Legends · 精彩集锦</p>
-    </div>
-
-{cards}
-</div>
-
-<script src="/assets/js/nav.js"></script>
-</body>
-</html>
-"""
-
-
 def ensure_generated_css() -> None:
     """Create the list-page stylesheet only if it is missing.
 
@@ -222,10 +199,10 @@ def main() -> None:
     ensure_generated_css()
 
     (BLOG_DIR / "index.html").write_text(render_blog_index(blog_items), encoding="utf-8")
-    (ROOT / "pages" / "video" / "index.html").write_text(
-        render_video_index(video_items), encoding="utf-8"
+    print(
+        f"Generated blog index ({len(blog_items)} items) and video index "
+        f"({len(video_items)} items). The video page is hand-maintained and left untouched."
     )
-    print(f"Generated blog index ({len(blog_items)} items) and video index ({len(video_items)} items).")
 
 
 if __name__ == "__main__":
