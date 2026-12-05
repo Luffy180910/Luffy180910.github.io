@@ -157,21 +157,35 @@
   color: var(--ink-muted);
 }
 
-/* ----- Fourier stage (home only) -----
-   展品，不是附录：左栏是展签（编号 / 标题 / 一句说明 / 三项指标），
-   右栏是带发丝边框的图版，画布下方压一条图注。
-   两栏各自成块，画布永远不与任何文字重叠。 */
+/* ----- 主区：左入口 / 右图版 -----
+   四组入口竖排在左，傅里叶图版在右。两栏各自成块，
+   画布永远不与任何文字重叠；≤900px 收成单列（入口在上、图版在下）。 */
+.home-main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+/* 左栏：四组入口竖排，不再跨列 */
+.home-main .home-entries {
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+
+.home-main .entry--wide {
+  grid-column: auto;
+}
+
+/* 右栏：展签在上、图版在下，整体是一个展品 */
 .fourier-stage {
   display: grid;
-  /* 展签定宽 232，图版定宽 730 —— 图版约占版心六成（1216 宽下为 60%），
-     两栏之间由 justify-content 吃掉余量，避免图版被拉满整行。 */
-  grid-template-columns: minmax(0, 232px) minmax(0, 730px);
-  justify-content: space-between;
-  gap: var(--space-xl);
-  align-items: center;
-  margin: var(--space-3xl) 0 var(--space-2xl);
-  padding-top: var(--space-xl);
-  border-top: 1px solid var(--rule);
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  align-items: start;
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .fourier-stage__wall {
@@ -215,7 +229,7 @@
 
 .fourier-stage__lede {
   width: 100%;
-  max-width: 32ch;
+  max-width: 46ch;
   margin: var(--space-sm) 0 0;
   font-size: 0.86rem;
   line-height: 1.75;
@@ -297,10 +311,14 @@
     grid-column: span 2;
   }
 
-  /* 单栏：展签在上面，图版整幅在下，画布略高一点补回构图 */
-  .fourier-stage {
+  /* 单栏：入口在上、图版在下 */
+  .home-main {
     grid-template-columns: 1fr;
-    gap: var(--space-lg);
+    gap: var(--space-xl);
+  }
+
+  .fourier-stage {
+    gap: var(--space-md);
     /* 首页 .wrap 无横向内边距，窄屏这里补上，避免文字贴边/溢出 */
     padding-inline: var(--space-md);
   }
