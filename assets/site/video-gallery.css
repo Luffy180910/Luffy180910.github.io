@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Video Gallery — poster grid + on-demand player
+   Depends on tokens from base.css. Loaded only by /pages/video/.
+   ========================================================================== */
+
+/* ----- player stage ----- */
+.vplayer {
+  margin: 0 0 var(--space-2xl);
+  padding: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.vplayer[hidden] {
+  display: none;
+}
+
+.vplayer video {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  background: #000;
+  outline: 0;
+}
+
+.vplayer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.vplayer-meta h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vplayer-close {
+  flex: none;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: .82rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+
+.vplayer-close:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+/* ----- poster grid ----- */
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: var(--space-lg);
+}
+
+.vcard {
+  display: block;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .18s, transform .18s;
+}
+
+.vcard:hover,
+.vcard:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  outline: 0;
+}
+
+.vcard.is-active {
+  border-color: var(--accent);
+}
+
+.vthumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.vthumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.vcard:hover .vthumb img {
+  transform: scale(1.03);
+}
+
+/* play affordance */
+.vplay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  background: rgb(0 0 0 / .28);
+  transition: opacity .18s ease;
+}
+
+.vcard:hover .vplay,
+.vcard:focus-visible .vplay,
+.vcard.is-active .vplay {
+  opacity: 1;
+}
+
+.vplay::after {
+  content: '▶';
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding-left: 3px; /* optically centre the glyph */
+  border-radius: 50%;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1;
+  background: rgb(0 0 0 / .5);
+  border: 1px solid rgb(255 255 255 / .7);
+  backdrop-filter: blur(2px);
+}
+
+.vcap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+}
+
+.vtitle {
+  font-size: .95rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.vdur {
+  flex: none;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* ----- hint line ----- */
+.vhint {
+  margin: var(--space-xl) 0 0;
+  font-size: .82rem;
+  color: var(--text-muted);
+}
+
+/* ----- responsive ----- */
+@media (max-width: 768px) {
+  /* generated-list-pages.css zeroes the wrap padding for the text-based
+     blog list; a poster grid needs breathing room against the screen edge */
+  .video-page .wrap {
+    padding-inline: var(--space-md);
+  }
+}
+
+@media (max-width: 640px) {
+  .vgrid {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: var(--space-md);
+  }
+
+  .vcap {
+    padding: var(--space-sm);
+  }
+
+  .vtitle {
+    font-size: .85rem;
+  }
+
+  .vplayer video {
+    max-height: 56vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vcard,
+  .vthumb img,
+  .vplay {
+    transition: none;
+  }
+
+  .vcard:hover {
+    transform: none;
+  }
+}

@@ -1,77 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video · Luffy's Space</title>
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/assets/site/base.css">
-    <link rel="stylesheet" href="/assets/site/generated-list-pages.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video · Luffy's Space</title>
+  <meta name="description" content="Luffy 的视频集锦：点封面即播，进度自动记住。">
+  <meta name="robots" content="noindex">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/site/base.css">
+  <link rel="stylesheet" href="/assets/site/generated-list-pages.css">
+  <link rel="stylesheet" href="/assets/site/video-gallery.css">
 </head>
 <body class="list-page video-page">
 
 <div class="wrap">
-    <div class="cyber-hero">
-        <h1>Video Gallery</h1>
-        <p class="subtitle">League of Legends · 精彩集锦</p>
-    </div>
+  <div class="cyber-hero">
+    <h1>Video Gallery</h1>
+    <p class="subtitle">League of Legends · 精彩集锦</p>
+  </div>
 
-    <section class="video-card">
-        <h2>云中探花手</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/yunzhong-tanhuashou.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>五杀奇亚纳</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/五杀奇亚纳.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>健身区up</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/健身区up.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>拳师</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/拳师.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>教授的笑</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/教授的笑.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>板处劫</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/板处劫.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>板处大胃王</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/板处大胃王.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>老年闪现躲队友大</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/老年闪现躲队友大.mp4" type="video/mp4">
-        </video>
-    </section>
-    <section class="video-card">
-        <h2>邓勇空手碎木板</h2>
-        <video controls preload="metadata">
-            <source src="/assets/video/邓勇空手碎木板.mp4" type="video/mp4">
-        </video>
-    </section>
+  <section class="vplayer" id="vplayer" hidden aria-label="播放器">
+    <video id="v" controls playsinline preload="none"></video>
+    <div class="vplayer-meta">
+      <h2 id="v-title"></h2>
+      <button class="vplayer-close" id="v-close" type="button">关闭</button>
+    </div>
+  </section>
+
+  <div class="vgrid" id="vgrid"></div>
+
+  <p class="vhint">共 <span id="v-count">0</span> 个视频 · 点封面播放，进度自动记住</p>
 </div>
 
 <script src="/assets/js/nav.js"></script>
+<script src="./videos.js"></script>
+<script src="./gallery.js"></script>
 </body>
 </html>
