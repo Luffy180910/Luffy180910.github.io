@@ -48,12 +48,12 @@
   var NO_DASH = [];
 
   var DEFAULTS = {
-    drawSeconds: 16,
+    drawSeconds: 24,   // 放慢：每字 24s（原 16s）
     sampleRate: 6000,
     circles: 220,      // 逐帧跟踪的关节数：必须覆盖半径排名前 64 的项，否则圆心缺失
-    beat: 0.9,
-    hold: 1.0,
-    fade: 2.0,
+    beat: 1.1,
+    hold: 1.4,
+    fade: 2.4,
     minStep: 0.005,
     maxPoints: 12000,
     dprCap: 2
@@ -304,10 +304,11 @@
       W = cw; H = ch;
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
-      layout.size = Math.min(cw * 0.30, ch * 0.34, 420);
+      // 画布已是独立版块：字形按版块高宽取，圆的最大外接半径约为字形的 0.56 倍
+      layout.size = Math.min(cw * 0.34, ch * 0.46, 400);
       layout.adv = layout.size * 1.04;
       layout.x = cw * 0.5;
-      layout.y = ch * 0.42;
+      layout.y = ch * 0.52;
     }
 
     /* 一组圆：逐圆 arc，攒成一条 path 只 stroke 一次 */

@@ -17,8 +17,8 @@
 .home-page .page-hero {
   text-align: center;
   border-bottom: 1px solid var(--rule);
-  padding: var(--space-3xl) 0 var(--space-2xl);
-  margin-bottom: var(--space-2xl);
+  padding: var(--space-2xl) 0 var(--space-lg);
+  margin-bottom: var(--space-xl);
 }
 
 .home-page .cyber-hero h1,
@@ -37,8 +37,8 @@
 .home-logo {
   display: block;
   margin: 0 auto var(--space-xl);
-  width: 96px;
-  height: 96px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
   border: 1px solid var(--rule-strong);
   padding: 6px;
@@ -195,26 +195,53 @@
   }
 }
 
-/* ----- Fourier background layer (home only) ----- */
+/* ----- Fourier stage (home only) -----
+   独立版块：字纹与旋转圆有自己的画布，不再压在标题下方，
+   因此可以给足高度、去掉蒙版，让图形完整可见。 */
+.fourier-stage {
+  margin: 0 0 var(--space-xl);
+  padding: var(--space-md) 0 var(--space-sm);
+  border-bottom: 1px solid var(--rule);
+}
+
 .fourier-bg {
-  position: fixed;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
-  z-index: 0;
+  height: clamp(280px, 42vh, 420px);
   pointer-events: none;
-  /* 径向蒙版：让字纹在视口边缘自然消失，而不是被硬切一刀 */
-  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 88%);
-  mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 88%);
 }
 
-/* keep the page content above the canvas */
-.home-page .wrap {
-  position: relative;
-  z-index: 1;
+.fourier-stage__caption {
+  /* 暗色主题给所有 <p> 设了 max-width: 68ch，这里要覆盖成整行居中 */
+  width: 100%;
+  max-width: none;
+  margin: var(--space-sm) 0 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
-/* On small screens the hero already fills the viewport; skip the extra paint. */
-@media (max-width: 600px) {
-  .fourier-bg { display: none; }
+/* 窄屏：版块变矮，标题字号收一档；不再整块隐藏 */
+@media (max-width: 768px) {
+  .fourier-stage {
+    padding: var(--space-md) 0 var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .fourier-bg {
+    height: clamp(220px, 38vh, 340px);
+  }
+
+  .fourier-stage__caption {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .fourier-bg {
+    height: clamp(180px, 32vh, 260px);
+  }
 }
