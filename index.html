@@ -30,6 +30,8 @@
 </head>
 <body class="home-page">
 
+<canvas id="fourier-bg" class="fourier-bg" aria-hidden="true"></canvas>
+
 <div class="wrap">
     <header class="cyber-hero">
         <img class="home-logo" src="/assets/site/media/logo_site.png" width="200" height="200" alt="Luffy's Logo">
@@ -74,5 +76,23 @@
 </div>
 
 <script src="/assets/js/nav.js"></script>
+<script src="/assets/js/fourier-bg.js"></script>
+<script>
+  // 首页背景：把「烨神」的傅里叶系数画成一层极淡的底纹。
+  // 延后到空闲时再挂载，避免 600×2 项的预采样拖慢首屏。
+  (function () {
+    var canvas = document.getElementById('fourier-bg');
+    if (!canvas || !window.FourierBackground) return;
+    var mount = function () {
+      // load() 负责 fetch + 解析；失败时静默返回 null，不影响页面
+      window.FourierBackground.load(canvas, '/assets/data/fourier-yeshen.json');
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(mount, { timeout: 1600 });
+    } else {
+      window.addEventListener('load', mount);
+    }
+  })();
+</script>
 </body>
 </html>

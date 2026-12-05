@@ -194,3 +194,25 @@
     height: 72px;
   }
 }
+
+/* ----- Fourier background layer (home only) ----- */
+.fourier-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  /* the canvas paints its own very low alpha; no CSS opacity needed */
+}
+
+/* keep the page content above the canvas */
+.home-page .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* On small screens the hero already fills the viewport; skip the extra paint. */
+@media (max-width: 600px) {
+  .fourier-bg { display: none; }
+}

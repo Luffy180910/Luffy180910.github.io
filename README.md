@@ -29,6 +29,7 @@
 - **纯静态零构建**：全部页面由原生 HTML / CSS / JavaScript 编写，无打包器或静态站点生成器依赖，仓库根目录即站点根目录，推送至 `main` 分支即可上线。
 - **赛博朋克设计系统**：`assets/site/base.css` 基于 CSS 自定义属性统一定义暗色背景色阶、霓虹强调色、发光阴影、背景网格与扫描线视觉层，并提供响应式容器、卡片网格与按钮组件；各页面的独立样式拆分存放在 `assets/site/pages/` 下。
 - **客户端动态导航**：全站页面统一引入 `assets/js/nav.js`，在浏览器端自动注入固定顶栏 `#cyber-nav` 与移动端（`<= 768px`）全屏汉堡菜单，并根据 `window.location.pathname` 最长前缀匹配高亮当前所属板块。
+- **傅里叶字纹背景**：首页用 `assets/js/fourier-bg.js` 把「烨神」二字的傅里叶系数（`assets/data/fourier-yeshen.json`，每字 600 项，由 `code/Fourier` 的 Manim 工程导出）还原成旋转向量笔迹，作为一层极淡的底纹缓慢重绘。颜色取自 CSS 变量随主题变化；`prefers-reduced-motion` 时只静态成图一次，不跑动画。
 - **静态资源本地化**：绝大多数脚本与三维模型（如 jQuery、Three.js、`OBJLoader`、`bunny-5000.obj`）均随仓库本地托管，仅进阶版 WebGL 演示页通过 ES Module 按需加载 `cannon-es` 物理引擎。
 
 ---
