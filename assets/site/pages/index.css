@@ -177,7 +177,7 @@
   grid-column: auto;
 }
 
-/* 右栏：展签在上、图版在下，整体是一个展品 */
+/* 右栏：一块带发丝外框的图版 */
 .fourier-stage {
   display: grid;
   grid-template-columns: 1fr;
@@ -187,7 +187,7 @@
   border-top: 0;
 }
 
-/* 图版：外框 + 画布 + 图注，三件套，画布四角跟着描边收边 */
+/* 图版：外丝外框包住画布 */
 .fourier-stage__plate {
   display: flex;
   flex-direction: column;
@@ -203,43 +203,19 @@
   pointer-events: none;
 }
 
-.fourier-stage__caption {
-  /* 暗色主题给所有 <p> 设了 max-width: 68ch，这里要覆盖成整行居中 */
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0.65em var(--space-md);
-  border-top: 1px solid var(--rule);
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
 @media (max-width: 900px) {
-  .home-entries {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .entry--wide {
-    grid-column: span 2;
-  }
-
-  /* 单栏：入口在上、图版在下 */
+  /* 单栏：图版在上、四组入口在下 */
   .home-main {
     grid-template-columns: 1fr;
     gap: var(--space-xl);
   }
 
   .fourier-stage {
-    gap: var(--space-md);
-    /* 首页 .wrap 无横向内边距，窄屏这里补上，避免文字贴边/溢出 */
+    order: -1;
+    /* 首页 .wrap 无横向内边距，窄屏这里补上，避免贴边/溢出 */
     padding-inline: var(--space-md);
   }
 
-  @media (max-width: 768px) {
   .home-entries {
     grid-template-columns: 1fr;
   }
@@ -265,16 +241,10 @@
     width: 72px;
     height: 72px;
   }
+}
 
-  .fourier-stage {
-    gap: var(--space-md);
-    margin: var(--space-2xl) 0 var(--space-xl);
-    padding-top: var(--space-lg);
-  }
-
-  @media (max-width: 480px) {
+@media (max-width: 480px) {
   .fourier-bg {
     height: clamp(200px, 34vh, 260px);
   }
-
 }
