@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fourier Acoustic Analyzer · Luffy's Space</title>
-    <meta name="description" content="基于短时傅里叶变换（STFT）的通用音乐频谱分析台：对数频率语谱图、瞬时泛音谱与十二音级色度几何，支持站内配乐与本地音频离线解析。">
+    <meta name="description" content="基于短时傅里叶变换（STFT）的通用音乐频谱分析台与五种声画同源几何可视化：对数语谱图、泛音茎叶图、李萨如复调结、驻波泛音弦、十二音级圆与「烨神」XY 示波器音乐。">
     <link rel="canonical" href="https://luffy-d.me/projects/music-analyzer/">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
@@ -16,9 +16,9 @@
 
 <main class="wrap">
     <header class="page-hero">
-        <span class="eyebrow">§ 3.1 · Acoustic Signal Analysis</span>
+        <span class="eyebrow">§ 3.1 · Acoustic Signal Analysis &amp; Harmonic Geometry</span>
         <h1>Fourier Acoustic Analyzer</h1>
-        <p class="subtitle">短时傅里叶对数语谱图 · 瞬时泛音谱 · 十二音级色度几何（支持拖入本地音频离线解析）</p>
+        <p class="subtitle">通用短时傅里叶频谱仪器 · 五种声画同源数学几何图版（支持站内曲目、本地音频与「烨神」XY 示波器声波）</p>
     </header>
 
     <!-- Instrument Control Deck -->
@@ -59,8 +59,13 @@
         </div>
     </section>
 
-    <!-- Three Synchronized Monograph Plates -->
-    <section class="plates-grid" aria-label="三联声学分析图版">
+    <!-- Part I: Universal Analytical Views -->
+    <div class="section-bar">
+        <h2>§ I · 通用声学频谱三图版</h2>
+        <span class="section-bar__meta">UNIVERSAL STFT ANALYSIS · 适用于任意音频信号</span>
+    </div>
+
+    <section class="plates-grid" aria-label="通用声学分析三图版">
         <figure class="plate plate--wide">
             <div class="plate__head">
                 <span>FIG. 1 · LOG-FREQUENCY SPECTROGRAM $|X(\tau, \log_2 f)|$</span>
@@ -102,10 +107,105 @@
         </figure>
     </section>
 
+    <!-- Part II: The Five Expressive Monograph Visualizations -->
+    <div class="section-bar" id="expressive-plates">
+        <h2>§ II · 声画几何五图版</h2>
+        <span class="section-bar__meta">HARMONIC GEOMETRY · 振幅映射墨色深浅与余晖，声画同源联动</span>
+    </div>
+
+    <section class="expressive-grid" aria-label="契合纸墨美学的五种数学音乐可视化">
+        <!-- 1. Harmonic Stem Plot -->
+        <figure class="plate">
+            <div class="plate__head">
+                <span>PLATE 1 · HARMONIC STEM PLOT $a_k \delta(f - k f_0)$</span>
+                <span class="plate__readout" id="stem-readout">f₀ = 110.0 Hz</span>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--expr" id="stem-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span><strong>泛音茎叶图：</strong>对数频率轴上的离散发丝垂线与圆点，直观呈现傅里叶级数各项权重</span>
+            </figcaption>
+        </figure>
+
+        <!-- 2. Lissajous Counterpoint Figure -->
+        <figure class="plate">
+            <div class="plate__head">
+                <span>PLATE 2 · LISSAJOUS KNOT $(x, y) = (\sin \omega_1 t, \sin(\omega_2 t + \delta))$</span>
+                <div class="plate__tools" role="group" aria-label="李萨如频率比模式">
+                    <button type="button" class="mini-chip is-active" data-lissajous="auto" title="实时跟随当前双声部或双泛音峰频率比">跟随音源</button>
+                    <button type="button" class="mini-chip" data-lissajous="3:2" title="纯五度 3:2">3:2</button>
+                    <button type="button" class="mini-chip" data-lissajous="4:3" title="纯四度 4:3">4:3</button>
+                    <button type="button" class="mini-chip" data-lissajous="5:4" title="大三度 5:4">5:4</button>
+                    <button type="button" class="mini-chip" data-lissajous="sqrt2" title="无理数三全音 √2:1（永不闭合）">√2:1</button>
+                </div>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--expr" id="lissajous-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span><strong>李萨如图形：</strong>最契合复调对位——简单整数比结成稳定绳结，无理音程则缓慢进动漂移</span>
+                <span class="plate__readout" id="lissajous-readout">3 : 2 · 纯五度</span>
+            </figcaption>
+        </figure>
+
+        <!-- 3. Standing Wave & Harmonic String -->
+        <figure class="plate">
+            <div class="plate__head">
+                <span>PLATE 3 · STANDING WAVE STRING $\sum A_k \sin(k\pi x)\cos(\omega_k t)$</span>
+                <span class="plate__readout" id="string-readout">Modes k = 1…8</span>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--expr" id="string-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span><strong>驻波与泛音弦：</strong>两端固定弦上各阶简正模 $\sin(k\pi x)$ 随泛音呼吸起伏并叠加为实线波形</span>
+            </figcaption>
+        </figure>
+
+        <!-- 4. Pitch-Class Circle (Ink Bloom & Modal Polygon) -->
+        <figure class="plate">
+            <div class="plate__head">
+                <span>PLATE 4 · PITCH-CLASS BLOOM &amp; MODAL POLYGON</span>
+                <span class="plate__readout" id="bloom-readout">D Lydian Heptagon</span>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--expr" id="bloom-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span><strong>音级余晖圆：</strong>音符触发时如墨滴点亮并缓慢消散，自然浮现 Lydian 七边形或三和弦几何轮廓</span>
+            </figcaption>
+        </figure>
+
+        <!-- 5. XY Oscilloscope Music ("烨神" Stereo Audio Calligraphy) -->
+        <figure class="plate plate--wide">
+            <div class="plate__head">
+                <span>PLATE 5 · XY OSCILLOSCOPE MUSIC · 声波逆向绘制「烨神」 $(L(t), R(t)) \mapsto (x, y)$</span>
+                <div class="plate__tools" role="group" aria-label="示波器音乐控制">
+                    <button type="button" class="mini-chip mini-chip--play" id="osc-play-btn">▶ 聆听字形声波</button>
+                    <button type="button" class="mini-chip is-active" data-osc-glyph="0">烨</button>
+                    <button type="button" class="mini-chip" data-osc-glyph="1">神</button>
+                    <button type="button" class="mini-chip" data-osc-glyph="cycle">轮播</button>
+                    <span class="deck-label" style="margin-left:0.3rem;">谐波</span>
+                    <button type="button" class="mini-chip" data-osc-terms="16">16</button>
+                    <button type="button" class="mini-chip is-active" data-osc-terms="64">64</button>
+                    <button type="button" class="mini-chip" data-osc-terms="180">180</button>
+                </div>
+            </div>
+            <div class="plate__body">
+                <canvas class="plate-canvas plate-canvas--xy" id="xy-canvas"></canvas>
+            </div>
+            <figcaption class="plate__foot">
+                <span><strong>示波器音乐（与首页图版互逆）：</strong>将「烨神」傅里叶系数的实部与虚部直接编码为立体声左 $L(t)$、右 $R(t)$ 声道波形（基频 $f_0 = 55\text{ Hz}$），经双通道示波器实时采样——<strong>你听到的嗡鸣泛音本身正在 XY 平面上画出汉字</strong></span>
+                <span class="plate__readout" id="xy-readout">A1 · 55.0 Hz Stereo XY</span>
+            </figcaption>
+        </figure>
+    </section>
+
     <!-- Mathematical Commentary -->
     <section class="analyzer-notes">
         <span class="eyebrow">§ Mathematical Notes on Acoustic Spectra</span>
-        <h2>声学频谱的数学结构与读图指南</h2>
+        <h2>声学频谱与声画几何的数学原理</h2>
 
         <div class="math-env">
             <span class="math-env__head"><span class="env-num">DEFINITION</span>短时傅里叶变换与时频测不准原理</span>
@@ -116,13 +216,13 @@
 
         <div class="notes-columns">
             <div class="notes-col">
-                <h3>1. 对数音高与 $\mathbb{Z}_{12}$ 商群折叠</h3>
-                <p>人耳对音高的感知遵循韦伯–费希纳对数定律：频率每翻一倍（$2f$）升高一个八度。十二平均律下的连续音高坐标满足 $m(f) = 69 + 12\log_2(f / 440)$；将其模 $12$ 投影至循环群 $\mathbb{Z}_{12}$ 即得 <code>FIG. 3</code> 的色度向量。由于 $\gcd(7, 12) = 1$，纯五度映射 $k \mapsto 7k \bmod 12$ 生成整个十二音群——在五度圈下，自然大调或 Lydian 调式的 7 个音必然聚拢为一段连续圆弧。</p>
+                <h3>1. 协和整数比与李萨如闭合曲线</h3>
+                <p>两个正交简谐振动 $x(t)=\sin(\omega_1 t)$、$y(t)=\sin(\omega_2 t + \delta)$ 构成的轨迹当且仅当 $\omega_1 / \omega_2 \in \mathbb{Q}$ 时闭合。音乐中最协和的纯八度（$2:1$）、纯五度（$3:2$）、纯四度（$4:3$）对应低阶代数曲线，交点稀少、图形沉稳；而十二平均律下的三全音 $\sqrt{2}:1$ 为无理数，曲线稠密遍历矩形区域永不闭合——“听觉协和度”由此化作直观的几何拓扑复杂度。</p>
             </div>
 
             <div class="notes-col">
-                <h3>2. 三首站内示范曲的图谱指纹</h3>
-                <p>用同一套通用视图横向观察三首曲目，音乐体裁的差异直接体现为几何纹理：<strong>曲目 Ⅰ（毛毡钢琴）</strong>表现为竖向敲击起音与中高频快速指数消散（低通毛毡阻尼）；<strong>曲目 Ⅱ（巴洛克复调）</strong>在语谱图上呈现高低两条反向行进的阶梯状对位轨迹；<strong>曲目 Ⅲ（自然泛音列）</strong>则在 $110\text{ Hz}\cdot k$ 处刻画出静止平行的水平泛音梳状条纹。</p>
+                <h3>2. 弦振动方程与示波器对偶性</h3>
+                <p>一维波动方程 $\partial_{tt} u = c^2 \partial_{xx} u$ 在固定边界 $u(0,t)=u(1,t)=0$ 下的本征解正是正弦驻波族 $\sin(k\pi x)\cos(k\omega_0 t)$（<code>PLATE 3</code>）。而在二维复平面上，若令立体声左右声道分别承载实部与虚部 $L(t) + i R(t) = \sum c_k e^{2\pi i k f_0 t}$（<code>PLATE 5</code>），则封闭平面字形与周期和声成为同一组傅里叶系数的视听对偶表象。</p>
             </div>
         </div>
     </section>

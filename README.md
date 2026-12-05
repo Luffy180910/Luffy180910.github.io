@@ -19,7 +19,7 @@
 | ↳ 数学 | `pages/mathematics/` | RSA 加密算法、博弈论基础、苏格拉底的麦穗（最优停止问题）、非负矩阵（Perron-Frobenius 理论与矩阵博弈） |
 | ↳ 算法 | `pages/algorithm/` | 群体智能与最优化可视化：Boids 鸟群模型（含独立交互演示页 `boid-model/boids-model.html`）与 2D/3D TSP 模拟退火 |
 | **作品** | `projects/index.html` | 交互作品聚合目录页 |
-| ↳ 频谱分析台 | `projects/music-analyzer/index.html` | 基于短时傅里叶变换（STFT）的通用音乐分析页：对数语谱图、瞬时泛音谱与十二音级色度圆，支持拖入本地音频离线解析 |
+| ↳ 频谱分析台 | `projects/music-analyzer/index.html` | 通用 STFT 声学分析三图版 + 五种声画几何可视化（泛音茎叶图、李萨如复调结、驻波泛音弦、音级余晖圆、「烨神」XY 示波器音乐），支持拖入本地音频离线解析 |
 | ↳ WebGL | `projects/webgl-coursework/` | 基于 Three.js 的视觉计算三维渲染与物理模拟项目（基础版与进阶版双页面，右下角可互相切换） |
 | **玩乐** | `pages/play/index.html` | 视频集锦、原神立绘与德州牌局的聚合索引页 |
 | ↳ 视频 | `pages/video/index.html` | League of Legends 精彩集锦画廊（9 段视频，封面网格按需点播、自动记忆播放进度） |

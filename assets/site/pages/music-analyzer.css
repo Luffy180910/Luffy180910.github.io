@@ -265,6 +265,98 @@
   font-size: 0.75rem;
 }
 
+/* ----- Section Subheaders & Jump Nav ----- */
+.section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  margin: var(--space-xl) 0 var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-bar h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.35rem;
+}
+
+.section-bar__meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+/* ----- Expressive Five Plates Grid ----- */
+.expressive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.plate-canvas--expr {
+  height: 245px;
+}
+
+.plate-canvas--xy {
+  height: clamp(270px, 36vh, 360px);
+}
+
+.plate__tools {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.mini-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  height: 1.45rem;
+  padding: 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.mini-chip:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.mini-chip.is-active {
+  color: var(--accent);
+  border-color: var(--accent-tint-strong);
+  background-color: var(--accent-tint);
+}
+
+.mini-chip--play {
+  color: var(--accent);
+  border-color: var(--accent-tint-strong);
+  padding-inline: 0.6rem;
+}
+
+.mini-chip--play.is-playing {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 /* ----- Monograph Mathematical Commentary ----- */
 .analyzer-notes {
   padding-top: var(--space-lg);
@@ -290,7 +382,8 @@
 }
 
 @media (max-width: 860px) {
-  .plates-grid {
+  .plates-grid,
+  .expressive-grid {
     grid-template-columns: 1fr;
   }
 
