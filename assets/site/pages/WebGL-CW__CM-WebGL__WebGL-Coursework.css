@@ -28,3 +28,21 @@ body {
 	box-shadow: var(--glow-cyan);
 	text-decoration: none;
 }
+
+.webgl-help {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  max-width: 300px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(20, 20, 22, 0.82);
+  color: #f3f1ec;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  line-height: 1.6;
+  backdrop-filter: blur(6px);
+}
+.webgl-help summary { cursor: pointer; font-weight: 600; }
+.webgl-help ul { margin: 6px 0 0; padding-left: 16px; }
