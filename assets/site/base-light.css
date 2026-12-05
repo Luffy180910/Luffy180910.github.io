@@ -233,15 +233,37 @@ pre code { padding: 0; background: none; border: 0; }
 /* ----- Page hero ----- */
 .page-hero,
 .cyber-hero {
+  position: relative;
   text-align: left;
-  padding: var(--space-3xl) 0 var(--space-2xl);
+  padding: clamp(2rem, 5vw, var(--space-2xl)) 0 var(--space-xl);
   border-bottom: 1px solid var(--rule);
   margin-bottom: var(--space-2xl);
 }
 
+.page-hero::after,
+.cyber-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 3.5rem;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.eyebrow {
+  display: block;
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .page-hero h1,
 .cyber-hero h1 {
-  font-size: 2.9rem;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   margin-bottom: var(--space-sm);
@@ -251,8 +273,8 @@ pre code { padding: 0; background: none; border: 0; }
 .cyber-hero .subtitle {
   font-family: var(--font-body);
   font-size: 0.95rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  line-height: 1.75;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
   margin: 0;
 }
@@ -260,49 +282,77 @@ pre code { padding: 0; background: none; border: 0; }
 /* Centered variant used by the home page */
 .page-hero.is-center { text-align: center; }
 
-/* ----- Card grid ----- */
+/* ----- Catalog & Monograph Sections (formerly cards) ----- */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   gap: 0;
   padding: 0;
+  margin-block: var(--space-lg) var(--space-2xl);
   list-style: none;
   background: transparent;
+  counter-reset: catalog;
+}
+
+.card-grid > li {
+  margin: 0;
+  display: flex;
 }
 
 .card {
-  display: block;
-  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-xl) 0;
   background: transparent;
   border: 0;
+  border-top: 1px solid var(--rule);
   border-radius: 0;
-  /* Overlapping inset outlines share a single hairline between cells and
-     leave partially-filled rows looking like plain paper, not a grey gap. */
-  outline: 1px solid var(--rule);
-  outline-offset: -1px;
   color: var(--ink);
   transition: background var(--transition-base), color var(--transition-base);
 }
 
-.card:hover {
+.card-grid .card {
+  flex: 1;
+  padding: var(--space-xl) var(--space-lg);
+  border-top: 0;
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+}
+
+.card-grid .card::before {
+  counter-increment: catalog;
+  content: "§ " counter(catalog, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-xs);
+  transition: color var(--transition-fast);
+}
+
+.card-grid .card:hover {
   background: var(--accent-tint);
   color: var(--ink);
   text-decoration: none;
 }
 
+.card-grid .card:hover::before,
+.card-grid .card:hover h2,
+.card-grid .card:hover h3 {
+  color: var(--accent);
+}
+
 .card h2, .card h3 {
-  margin: 0 0 var(--space-sm);
+  margin: 0 0 var(--space-xs);
   padding: 0;
   border: 0;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: var(--ink);
   transition: color var(--transition-base);
 }
 
-.card:hover h2,
-.card:hover h3 { color: var(--accent); }
-
-.card p { margin: 0; }
+.card p { margin: 0; color: var(--ink-soft); line-height: 1.8; }
 
 /* ----- Buttons ----- */
 .btn {
@@ -385,16 +435,30 @@ tr:hover td { background: var(--accent-tint); }
 
 .nav-brand {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .nav-brand:hover { color: var(--accent); text-decoration: none; }
+
+.nav-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-right: 0.32em;
+  transition: color var(--transition-fast);
+}
+.nav-links a:hover .nav-num,
+.nav-links a.active .nav-num,
+.nav-overlay a:hover .nav-num,
+.nav-overlay a.active .nav-num {
+  color: var(--accent);
+}
 
 .nav-links {
   display: flex;
@@ -473,7 +537,7 @@ tr:hover td { background: var(--accent-tint); }
 .nav-overlay a.active { color: var(--accent); }
 
 body.has-cyber-nav {
-  padding-top: calc(var(--nav-height) + var(--space-xl));
+  padding-top: var(--nav-height);
 }
 
 /* ----- Utilities ----- */
@@ -564,4 +628,82 @@ body.has-cyber-nav {
 .nav-theme:hover {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+/* ----- Monograph Mathematical Environments & KaTeX ----- */
+.math-env {
+  margin: var(--space-xl) 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid var(--accent);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--accent-tint);
+  max-width: var(--measure);
+}
+
+.math-env--subtle {
+  border-left-color: var(--rule-strong);
+  background: transparent;
+}
+
+.math-env__head {
+  display: block;
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.math-env__head .env-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-right: 0.45em;
+}
+
+.math-env p:last-child,
+.math-env ul:last-child,
+.math-env ol:last-child {
+  margin-bottom: 0;
+}
+
+.proof {
+  position: relative;
+  margin: var(--space-lg) 0 var(--space-xl);
+  padding: var(--space-xs) 0 var(--space-sm) var(--space-lg);
+  border-left: 1px solid var(--rule-strong);
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+.proof__head {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 0.4em;
+}
+
+.proof__qed {
+  float: right;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--accent);
+  user-select: none;
+}
+
+.katex { font-size: 1.05em; color: var(--ink); }
+.katex-display {
+  margin: var(--space-lg) 0;
+  padding: var(--space-xs) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+@media (max-width: 768px) {
+  .math-env { padding: var(--space-md); }
 }

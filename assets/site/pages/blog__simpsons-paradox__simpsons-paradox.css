@@ -1,23 +1,16 @@
-/* Simpson's Paradox page */
-body {
-  background-image: url(/assets/genshin/万叶.png), url(/assets/genshin/水神.png);
-  background-position: right bottom, left bottom;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: 40% auto, 40% auto;
-}
-
+/* Simpson's Paradox — Statistical Essay */
 .wrap {
   max-width: var(--container-narrow);
   margin: 0 auto;
 }
 
 .wrap p {
-  font-size: 1.1rem;
-  line-height: 1.8;
+  font-size: 1.04rem;
+  line-height: 1.88;
 }
 
 .wrap img {
   display: block;
-  margin: var(--space-md) auto;
+  margin: var(--space-xl) auto;
+  border: 1px solid var(--rule);
 }

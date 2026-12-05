@@ -1,43 +1,48 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>radix</title>
-    <link rel="shortcut icon" href="/favicon.ico" />        
-    
+    <title>Radix (−1+i) · Luffy's Space</title>
+    <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/assets/site/pages/blog__radix__radix.css">
 </head>
-
 <body>
-    <div class="wrap">
 
-            <a href="./radix.py">the code</a>            
-            <br/><br/><br/><br/>
-            <p>
-                1010 1110 based on (2);<br/>
-                123456789 based on (10);<br/>
-                1010 1110 based on (-i+1)?<br/><br/>
-            </p>
-            <p>
-                in real and imag <br/><br/>
-                the picture of node form 0000 0000 to 1111 1111;<br/><br/>
-            </p>
-            <img src="./8.png"><br/><br/><br/>
-            <p>
-                the picture of node form 0 0000 0000 to 1 1111 1111;<br/><br/>
-            </p>
-            <img src="./9.png"><br/><br/><br/>
-            <p>
-                the picture of node form 00 0000 0000 to 11 1111 1111;<br/><br/>
-            </p>
-            <img src="./10.png"><br/><br/><br/>
-            <p>
-                the picture of node form 000 0000 0000 to 111 1111 1111;<br/><br/>
-            </p>
-            <img src="./11.png"><br/><br/><br/>
-            
-    </div>
+<article class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 1 · Complex Number Systems &amp; Fractals</span>
+        <h1>Radix $(-1 + i)$</h1>
+        <p class="subtitle">高斯整数复基底展开与双龙分形（Twindragon） · <a href="./radix.py">下载源码 radix.py</a></p>
+    </header>
+
+    <section class="math-env">
+        <span class="math-env__head"><span class="env-num">DEFINITION</span>从实数进制到复平面进制</span>
+        <p>在实数轴上，二进制以 $2$ 为底展开 $(1010\,1110)_2$，十进制以 $10$ 为底展开 $(123456789)_{10}$。若在复平面上取高斯整数基底 $b = -1 + i$（满足 $|b| = \sqrt{2}$，$b^2 = -2i$），任意高斯整数 $z \in \mathbb{Z}[i]$ 均可仅用数字集合 $d_k \in \{0, 1\}$ 唯一表示为：</p>
+        $$z = \sum_{k=0}^{m-1} d_k (-1 + i)^k, \qquad d_k \in \{0, 1\}$$
+    </section>
+
+    <p>遍历有限位二进制串并在复平面 $(\operatorname{Re} z, \operatorname{Im} z)$ 上描点，点集边界随位数增加自相似地收敛为著名的<strong>双龙分形（Davis–Knuth Twindragon）</strong>：</p>
+
+    <h2>8-bit · <code>0000 0000</code> – <code>1111 1111</code> ($2^8 = 256$ 点)</h2>
+    <img src="./8.png" alt="8-bit (-1+i) radix complex plane plot">
+
+    <h2>9-bit · <code>0 0000 0000</code> – <code>1 1111 1111</code> ($2^9 = 512$ 点)</h2>
+    <img src="./9.png" alt="9-bit (-1+i) radix complex plane plot">
+
+    <h2>10-bit · <code>00 0000 0000</code> – <code>11 1111 1111</code> ($2^{10} = 1024$ 点)</h2>
+    <img src="./10.png" alt="10-bit (-1+i) radix complex plane plot">
+
+    <h2>11-bit · <code>000 0000 0000</code> – <code>111 1111 1111</code> ($2^{11} = 2048$ 点)</h2>
+    <img src="./11.png" alt="11-bit (-1+i) radix complex plane plot">
+</article>
+
 <script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
 </body>
+</html>

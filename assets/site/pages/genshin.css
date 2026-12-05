@@ -1,49 +1,38 @@
-/* Genshin gallery — character card grid */
+/* Genshin gallery — hairline plate grid */
 .genshin-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--space-lg);
   padding: 0;
 }
 
 .genshin-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 0;
   overflow: hidden;
-  transition: all var(--transition-base);
-  text-align: center;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
 }
 
 .genshin-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--glow-cyan);
-  border-color: rgba(44, 74, 99, 0.4);
+  border-color: var(--accent-tint-strong);
+  background-color: var(--accent-tint);
 }
 
 .genshin-card img {
   width: 100%;
   height: auto;
   display: block;
+  border: 0;
   border-radius: 0;
 }
 
 .genshin-card .label {
-  padding: var(--space-sm) var(--space-md);
-  font-weight: 600;
-  color: var(--neon-cyan);
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-display);
   font-size: 0.95rem;
-}
-
-@media (max-width: 768px) {
-  .genshin-gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-sm);
-  }
-}
-
-@media (max-width: 480px) {
-  .genshin-gallery {
-    grid-template-columns: 1fr;
-  }
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--ink-soft);
 }

@@ -1,20 +1,20 @@
 /**
  * Navigation Bar Injector
- * Injects a fixed top nav into every page, highlights current section.
+ * Injects a fixed monograph top bar into every page, highlights current section.
  */
 (function() {
   'use strict';
 
   // Top-level entries mirror the four groups on the home page.
-  // `paths` lists every URL prefix that belongs to an entry, so the nested
-  // pages under 笔记 (maths / algorithms) and 玩乐 (video / genshin / texas)
+  // `paths` lists every URL prefix that belongs to an entry, so nested pages
+  // under 笔记 (maths / algorithms) and 玩乐 (video / genshin / texas)
   // still highlight the right tab.
   var sections = [
     { name: '首页', url: '/' },
-    { name: '文章', url: '/pages/blog/index.html',  paths: ['/pages/blog/'] },
-    { name: '笔记', url: '/pages/notes/index.html', paths: ['/pages/notes/', '/pages/mathematics/', '/pages/algorithm/'] },
-    { name: '作品', url: '/projects/webgl-coursework/WebGL.html', paths: ['/projects/'] },
-    { name: '玩乐', url: '/pages/play/index.html', paths: ['/pages/play/', '/pages/video/', '/pages/genshin/', '/pages/texas/'] }
+    { num: '§1', name: '文章', url: '/pages/blog/index.html',  paths: ['/pages/blog/'] },
+    { num: '§2', name: '笔记', url: '/pages/notes/index.html', paths: ['/pages/notes/', '/pages/mathematics/', '/pages/algorithm/'] },
+    { num: '§3', name: '作品', url: '/projects/webgl-coursework/WebGL.html', paths: ['/projects/'] },
+    { num: '§4', name: '玩乐', url: '/pages/play/index.html', paths: ['/pages/play/', '/pages/video/', '/pages/genshin/', '/pages/texas/'] }
   ];
 
   var currentPath = window.location.pathname;
@@ -26,7 +26,6 @@
       currentPath === '/pages/home/' || currentPath === '/pages/home/index.html') {
     activeIndex = 0;
   } else {
-    // Longest matching prefix wins, so a nested page cannot be claimed twice.
     sections.forEach(function(s, i) {
       (s.paths || []).forEach(function(prefix) {
         if (currentPath.indexOf(prefix) !== -1 && prefix.length > bestLength) {
@@ -37,52 +36,52 @@
     });
   }
 
-  // Build nav HTML
+  function renderLabel(s) {
+    return s.num
+      ? '<span class="nav-num">' + s.num + '</span>' + s.name
+      : s.name;
+  }
+
   var linksHtml = '';
   sections.forEach(function(s, i) {
     var cls = (i === activeIndex) ? ' class="active"' : '';
-    linksHtml += '<a href="' + s.url + '"' + cls + '>' + s.name + '</a>';
+    linksHtml += '<a href="' + s.url + '"' + cls + '>' + renderLabel(s) + '</a>';
   });
 
   var navHtml =
-    '<a href="/" class="nav-brand">&diams; LUFFY</a>' +
+    '<a href="/" class="nav-brand">Luffy&#39;s Space</a>' +
     '<div class="nav-right">' +
       '<div class="nav-links">' + linksHtml + '</div>' +
       '<button class="nav-theme" id="nav-theme" type="button" aria-label="切换亮/暗主题" title="切换亮/暗主题">&#9790;</button>' +
-      '<button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Menu">&#9776;</button>' +
+      '<button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="菜单">&#9776;</button>' +
     '</div>';
 
-  // Create nav element
   var nav = document.createElement('nav');
   nav.id = 'cyber-nav';
   nav.innerHTML = navHtml;
 
-  // Create mobile overlay
   var overlay = document.createElement('div');
   overlay.className = 'nav-overlay';
   overlay.id = 'nav-overlay';
   var overlayLinks = '';
   sections.forEach(function(s, i) {
     var cls = (i === activeIndex) ? ' class="active"' : '';
-    overlayLinks += '<a href="' + s.url + '"' + cls + '>' + s.name + '</a>';
+    overlayLinks += '<a href="' + s.url + '"' + cls + '>' + renderLabel(s) + '</a>';
   });
   overlay.innerHTML = overlayLinks;
 
-  // Insert into DOM
-  if (document.body) {
+  function mountNav() {
     document.body.insertBefore(overlay, document.body.firstChild);
     document.body.insertBefore(nav, document.body.firstChild);
     document.body.classList.add('has-cyber-nav');
-  } else {
-    // DOM not ready yet, wait
-    document.addEventListener('DOMContentLoaded', function() {
-      document.body.insertBefore(overlay, document.body.firstChild);
-      document.body.insertBefore(nav, document.body.firstChild);
-      document.body.classList.add('has-cyber-nav');
-    });
   }
 
-  // Hamburger toggle
+  if (document.body) {
+    mountNav();
+  } else {
+    document.addEventListener('DOMContentLoaded', mountNav);
+  }
+
   function setupHamburger() {
     var btn = document.getElementById('nav-hamburger');
     var ov = document.getElementById('nav-overlay');
@@ -94,7 +93,6 @@
       btn.innerHTML = ov.classList.contains('open') ? '&#10005;' : '&#9776;';
     });
 
-    // Close on link click
     ov.querySelectorAll('a').forEach(function(a) {
       a.addEventListener('click', function() {
         ov.classList.remove('open');
@@ -102,7 +100,6 @@
       });
     });
 
-    // Close on outside click
     document.addEventListener('click', function(e) {
       if (!ov.classList.contains('open')) return;
       if (!ov.contains(e.target) && e.target !== btn) {
@@ -112,7 +109,6 @@
     });
   }
 
-  // Light / dark theme toggle (state lives in assets/js/theme.js)
   function setupThemeToggle() {
     var btn = document.getElementById('nav-theme');
     if (!btn) return;
@@ -120,7 +116,6 @@
     var api = window.DSHTheme;
 
     function paint(theme) {
-      // Moon shown while dark, sun while light.
       btn.innerHTML = theme === 'light' ? '&#9728;' : '&#9790;';
       btn.setAttribute('data-theme-state', theme);
     }

@@ -140,7 +140,8 @@
     var terms = src.terms, n = terms.length, i, t, th;
     var nj = Math.min(cfg.circles, n);
     var st = {
-      n: n, joints: nj,
+      label: src.char || '',
+      n: n, activeN: n, joints: nj,
       cre: new Float64Array(n), cim: new Float64Array(n),
       rotRe: new Float64Array(n), rotIm: new Float64Array(n),
       r4Re: new Float64Array(n), r4Im: new Float64Array(n),
@@ -153,7 +154,7 @@
       bridges: src.bridges || [],                  // 归一化 t 区间，区间内不连
       count: 1, sample: 0, built: false, m2: cfg.minStep * cfg.minStep,
       total: cfg.samples,        // 一个字走完一遍所需的总步数（与 drawSeconds 无关）
-      ox: 0, oy: 0, ns: 1, slot: 0, start: 0,
+      ox: 0, oy: 0, ns: 1, x0: 0, y0: 0, slot: 0, start: 0,
       tipX: 0, tipY: 0, lastX: 0, lastY: 0
     };
     for (i = 0; i < n; i++) {
@@ -192,26 +193,28 @@
     st.w = (maxX - minX) * st.ns;          // 归一化宽度，排版时按实际字宽留间距
     for (i = 0; i < n; i++) st.rad[i] = Math.sqrt(st.cre[i] * st.cre[i] + st.cim[i] * st.cim[i]) * st.ns;
 
-    // 圆的分级表：只留半径 ≥ RING.c.minR 的项，按半径降序排。
-    // 运行时只按 quality 切片，不再排序、不再判半径。
-    var ord = [];
-    for (i = 0; i < n && i < nj; i++) if (st.rad[i] >= RING.c.minR) ord.push(i);
-    ord.sort(function (p, q) { return st.rad[q] - st.rad[p]; });
-    st.rings = ord.slice(0, RING_CAP);
-
-    // 起点（t = 0 的笔尖）
-    var sx = 0, sy = 0;
-    for (i = 0; i < n; i++) { sx += st.cre[i]; sy += st.cim[i]; }
-    st.px[0] = (sx - st.ox) * st.ns;
-    st.py[0] = (st.oy - sy) * st.ns;   // canvas y 轴向下，取反
-    st.count = 1; st.lastX = st.px[0]; st.lastY = st.py[0];
-    st.tipX = st.lastX; st.tipY = st.lastY;
+    rebuildActive(st);
+    resetChar(st);
     return st;
   }
 
-  /* 前进一个采样点：600 项复数累加，顺带记下前 nj 个关节 */
+  function rebuildActive(st) {
+    var m = st.activeN, lim = Math.min(m, st.joints), i;
+    var minR = m <= 64 ? 0.0015 : RING.c.minR;
+    var ord = [];
+    for (i = 0; i < lim; i++) if (st.rad[i] >= minR) ord.push(i);
+    ord.sort(function (p, q) { return st.rad[q] - st.rad[p]; });
+    st.rings = ord.slice(0, RING_CAP);
+
+    var sx = 0, sy = 0;
+    for (i = 0; i < m; i++) { sx += st.cre[i]; sy += st.cim[i]; }
+    st.x0 = (sx - st.ox) * st.ns;
+    st.y0 = (st.oy - sy) * st.ns;   // canvas y 轴向下，取反
+  }
+
+  /* 前进一个采样点：activeN 项复数累加，顺带记下前 nj 个关节 */
   function step(st, rr, ri, inc) {
-    var n = st.n, cr = st.curRe, ci = st.curIm, nj = st.joints;
+    var n = st.activeN, cr = st.curRe, ci = st.curIm, nj = Math.min(n, st.joints);
     var jx = st.jx, jy = st.jy, ox = st.ox, oy = st.oy, ns = st.ns;
     var x = 0, y = 0, i, a, b;
     for (i = 0; i < n; i++) {
@@ -238,20 +241,29 @@
   }
 
   function resetChar(st) {
-    st.sample = 0;
+    st.sample = 0; st.built = false;
     st.curRe.set(st.cre); st.curIm.set(st.cim);
-    st.count = 1; st.lastX = st.px[0]; st.lastY = st.py[0];
-    st.tipX = st.lastX; st.tipY = st.lastY;
+    st.px[0] = st.x0; st.py[0] = st.y0;
+    st.brk.fill(0);
+    st.count = 1; st.lastX = st.x0; st.lastY = st.y0;
+    st.tipX = st.x0; st.tipY = st.y0;
     st.jx.fill(0); st.jy.fill(0);
   }
 
   function mount(canvas, data, options) {
-    var noop = { destroy: function () {}, setPaused: function () {} };
+    var noop = {
+      destroy: function () {},
+      setPaused: function () {},
+      setHarmonics: function () {},
+      getHarmonics: function () { return 600; },
+      restart: function () {}
+    };
     if (!canvas || !canvas.getContext || !data || !data.chars) return noop;
 
     var cfg = {}, key;
     for (key in DEFAULTS) cfg[key] = DEFAULTS[key];
     if (options) for (key in options) if (key in DEFAULTS) cfg[key] = options[key];
+    var onStateChange = options && typeof options.onStateChange === 'function' ? options.onStateChange : null;
 
     var ctx = canvas.getContext('2d');
     var root = document.documentElement;
@@ -284,6 +296,16 @@
     var cssAccent = '', cssMuted = '';
     var clock = 0, running = false, paused = false, dead = false, raf = 0, rz = 0, last = 0;
     var darkNow = true, qual = 0, ftSum = 0, ftN = 0;
+    var activeHarmonics = chars[0].activeN, lastStageIdx = -1;
+
+    function notifyStage(idx) {
+      if (!onStateChange) return;
+      onStateChange({
+        index: idx,
+        char: chars[idx] ? chars[idx].label : '',
+        harmonics: activeHarmonics
+      });
+    }
 
     function refresh(instant) {
       var cs = global.getComputedStyle(root);
@@ -371,7 +393,7 @@
       if (rigA < 0.004) return;
 
       var jx = st.jx, jy = st.jy;
-      var links = Math.min(st.joints, CHAIN_LINKS);
+      var links = Math.min(st.activeN, st.joints, CHAIN_LINKS);
 
       // ② 向量链：只画最长的 18 节
       ctx.globalAlpha = rigA * 0.9;
@@ -459,6 +481,15 @@
       }
       clock = t;
 
+      var stageIdx = 0;
+      for (var si = chars.length - 1; si >= 0; si--) {
+        if (clock >= chars[si].start) { stageIdx = si; break; }
+      }
+      if (stageIdx !== lastStageIdx) {
+        lastStageIdx = stageIdx;
+        notifyStage(stageIdx);
+      }
+
       clearAll();
       var pk = peaks();
       var fu = (clock - fadeStart) / cfg.fade;
@@ -539,6 +570,36 @@
       if (paused) stop(); else start();
     }
 
+    function setHarmonics(nTerms) {
+      var target = Math.max(2, Math.min(chars[0].n, nTerms | 0));
+      activeHarmonics = target;
+      for (var c = 0; c < chars.length; c++) {
+        var st = chars[c];
+        st.activeN = Math.min(st.n, target);
+        rebuildActive(st);
+        resetChar(st);
+        if (!reduced) {
+          var local = clock - st.start;
+          if (local > 0) {
+            var p = Math.min(1, local / cfg.drawSeconds);
+            var need = Math.round(p * st.total);
+            while (st.sample < need) step(st, st.rotRe, st.rotIm, 1);
+          }
+        }
+      }
+      if (reduced) staticFrame();
+      notifyStage(lastStageIdx >= 0 ? lastStageIdx : 0);
+    }
+
+    function restart() {
+      clock = 0;
+      lastStageIdx = -1;
+      for (var c = 0; c < chars.length; c++) resetChar(chars[c]);
+      if (reduced) staticFrame();
+      else if (!running && !paused) start();
+      notifyStage(0);
+    }
+
     resize();
     refresh(true);
 
@@ -548,9 +609,20 @@
     global.addEventListener('focus', onFocus);
     global.addEventListener('resize', onResize);
 
-    if (reduced) staticFrame(); else start();
+    if (reduced) {
+      staticFrame();
+      notifyStage(0);
+    } else {
+      start();
+    }
 
-    return { destroy: destroy, setPaused: setPaused };
+    return {
+      destroy: destroy,
+      setPaused: setPaused,
+      setHarmonics: setHarmonics,
+      getHarmonics: function () { return activeHarmonics; },
+      restart: restart
+    };
   }
 
   global.FourierBackground = {

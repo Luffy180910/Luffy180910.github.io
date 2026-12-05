@@ -1,60 +1,52 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <link rel="shortcut icon" href="/favicon.ico" />
     <meta charset="utf-8">
-    <title>苏格拉底的麦穗 </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <title>苏格拉底的麦穗 · Luffy's Space</title>
+    <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/assets/site/pages/mathematics__苏格拉底的麦穗__苏格拉底的麦穗.css">
 </head>
 <body>
 
-     <div class="wrap" >
-        <h2>苏格拉底的麦穗</h2>
+<article class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 2.3 · Optimal Stopping Theory</span>
+        <h1>苏格拉底的麦穗</h1>
+        <p class="subtitle">最优停止问题与概率推导</p>
+    </header>
 
-        <li class="Chinese">
-            苏格拉底和弟子们走到一片麦田里，风吹麦浪，阵阵秋意袭来。<br>
-            苏格拉底对弟子们说，“你们从麦田的这一头走到那一头，中间可以拾起一株麦穗，我们看看谁能找到最大的麦穗。” <br>
-            他接着说 “当然，你们只有一次机会，一旦选定了，之后即便遇到更大的麦穗，也不能再采摘；
-            而且你们也不能回头去采摘那些已经错过的大麦穗。” <br>
-            弟子们听完之后，面面相觑。
-            <br>
-        </li>
-     </div> 
+    <p>苏格拉底和弟子们走到一片麦田里，风吹麦浪，阵阵秋意袭来。苏格拉底对弟子们说：“你们从麦田的这一头走到那一头，中间可以拾起一株麦穗，我们看看谁能找到最大的麦穗。”</p>
+    <p>他接着说：“当然，你们只有一次机会，一旦选定了，之后即便遇到更大的麦穗，也不能再采摘；而且你们也不能回头去采摘那些已经错过的大麦穗。”弟子们听完之后，面面相觑。</p>
 
-     <div class="wrap" >
-        <li class="Chinese">
-            另外一种描述：
-            苏格拉底带弟子们来到一片麦田，让他们在田间小路走过，每人选摘一支最大的麦穗，不能走回头路，且只能摘一枝。<br>
-            假设田间小路旁边一共有 n 只麦穗可以选择，最大麦穗出现在任何位置的概率均等，问如何摘下最大的麦穗？<br>
-        </li>
-     </div> 
+    <section class="math-env">
+        <span class="math-env__head"><span class="env-num">PROBLEM</span>数学化描述</span>
+        <p>假设田间小路旁共有 $n$ 株麦穗依次排列，不能走回头路且至多只能摘取一株。设最大那一株麦穗等可能地出现在 $1, 2, \dots, n$ 中的任意位置，问应采取何种停止策略，才能使摘到全场最大麦穗的概率最高？</p>
+    </section>
 
-     <div class="wrap" >
-        <li class="Chinese">
-            我们可以制定类似的策略：<br>
-            前r株麦穗直接pass掉,仅仅记下r株里面最大麦穗的大小,记作M<br>
-            然后接下来的从r+1到n的麦穗,如果比M要大,那就选这一株麦穗;<br >
-            (如果到最后更好的麦穗都没有出现，就选择最后一株麦穗。)<br>
+    <h2>观察—选择阈值策略</h2>
+    <p>我们可以制定如下两阶段策略（记观察样本阈值为 $r$）：</p>
+    <ul>
+        <li>前 $r$ 株麦穗全部只观察不采摘，仅记录这 $r$ 株中最大麦穗的大小，记作 $M$；</li>
+        <li>从第 $r + 1$ 株到第 $n$ 株麦穗，一旦遇到第一株严格大于 $M$ 的麦穗便立即摘下（若直到最后都未出现比 $M$ 更大的麦穗，则选最后一株）。</li>
+    </ul>
 
-        </li>
-        <br>
-        <li class="Chinese"> 
-            对于最大的一株麦穗,它出现在每一株麦穗的概率均等,且为1/n。
-            而对于r+1到n每一株麦穗,选取这一株麦穗k的前提是[1,k)中最大的麦穗在[1-r]中。
-            因此,选取这一株麦穗k的概率为:P=r/(k-1)<br>
-        </li>
-     </div> 
+    <div class="proof">
+        <p><span class="proof__head">概率分析.</span>全场最大麦穗出现在任意位置 $k \in \{1, \dots, n\}$ 的先验概率均等，均为 $\frac{1}{n}$。对于 $k \in [r+1, n]$，成功在第 $k$ 株摘得全场最大麦穗的充要条件是：前 $k-1$ 株（即区间 $[1, k)$）中的最大者恰好落在观察期 $[1, r]$ 内。该条件概率为</p>
+        $$P(\text{于第 } k \text{ 株成功}\mid \text{最大在 } k) = \frac{r}{k - 1}$$
+        <p>对所有 $k = r+1, \dots, n$ 求全概率并取连续近似极值（如下方推导图所示），即可求得最优阈值 $r^* \approx \frac{n}{e}$。<span class="proof__qed">&#8718;</span></p>
+    </div>
 
-     <div class="wrap" >
-        <img src="./function.png" />
-        <img src="./function2.png" height="360"width="620" />
-        <br>
-        <br>
-     </div>
-    
-    
+    <img src="./function.png" alt="最优停止全概率求和推导">
+    <img src="./function2.png" alt="连续化积分与 1/e 极值求解">
+</article>
+
 <script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
 </body>
+</html>

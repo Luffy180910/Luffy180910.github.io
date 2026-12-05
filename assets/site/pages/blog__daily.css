@@ -1,18 +1,4 @@
-/* Daily diary page — long-form reading surface */
-
-/* Character art stays, but as a faint watermark behind the paper/ink. */
-body {
-  background-image:
-    linear-gradient(var(--veil), var(--veil)),
-    url(/assets/genshin/琴.png),
-    url(/assets/genshin/散兵.png);
-  background-position: center, right bottom, left bottom;
-  background-attachment: fixed, fixed, fixed;
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-size: cover, 30% auto, 30% auto;
-}
-
-/* Prose sits on the page itself, no card */
+/* Daily diary page — clean editorial reading surface */
 .wrap {
   background: transparent;
   border: 0;
@@ -26,9 +12,4 @@ body {
   margin: var(--space-lg) auto;
   border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-}
-
-/* Comfortable measure for the diary prose */
-.wrap p {
-  max-width: var(--measure);
 }

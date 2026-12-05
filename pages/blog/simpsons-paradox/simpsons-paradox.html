@@ -1,17 +1,24 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="shortcut icon" href="/favicon.ico">
     <meta charset="utf-8">
-    <title> daily </title>
+    <title>Simpson's Paradox · Luffy's Space</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/assets/site/pages/blog__simpsons-paradox__simpsons-paradox.css">
 </head>
 <body>
-    <div class="wrap">
-        <p><img src="./simpsons-dt1.png" /></p>
+    <article class="wrap">
+        <header class="page-hero">
+            <span class="eyebrow">§ 1 · Probability &amp; Causal Inference</span>
+            <h1>Simpson's Paradox</h1>
+            <p class="subtitle">Confounding Variables, Aggregated Rates &amp; Causal Narratives</p>
+        </header>
+        <p><img src="./simpsons-dt1.png" alt="Aggregated treatment comparison table"></p>
         <p>Since you are respectful to the point of deference to people in white coats wielding numbers, you agreed immediately. As the anesthetist put you under, you began to wonder “I hope those stats were properly controlled for confounding…”</p>
         <p>Despite Dr. Alpha’s favorable numbers, the operation was a failure. The stone eventually passed out of your body naturally, but you were still pretty peeved about the whole experience.</p>
         <p>And that wasn’t the end of the story. Despite sticking rigidly with a good 40% of Dr. Alpha’s advice for preventing future kidney stones, a year later you were diagnosed with a second stone. Unimpressed with Dr. Alpha, this time you went to see Dr. Beta. He explained that you still had the same two options - Treatment A or Treatment B. However, whereas Dr.Alpha had recommended Treatment A, Dr. Beta recommended Treatment B. He justified his choice with his own data table.</p>
@@ -22,7 +29,11 @@
         <hr />
 
         <p>“This is just Simpson’s Paradox,” Steveington says, brusquely. “The maths behind it is insanely boring. It’s just a mathematical fact that all of the following inequalities can be true simultaneously.” He scrawls some barely legible equations on a food-stained napkin:</p>
-        <p><img src="./simpsons-napkin.png" /></p>
+        <p><img src="./simpsons-napkin.png" alt="Simpson's Paradox inequalities"></p>
+        <div class="math-env math-env--subtle">
+            <span class="math-env__head"><span class="env-num">INEQUALITY</span>Subgroup Reversal under Aggregation</span>
+            $$\frac{a_1}{b_1} < \frac{c_1}{d_1} \quad \text{and} \quad \frac{a_2}{b_2} < \frac{c_2}{d_2}, \qquad \text{yet} \qquad \frac{a_1 + a_2}{b_1 + b_2} > \frac{c_1 + c_2}{d_1 + d_2}$$
+        </div>
         <p>“The only thing that I find interesting about Simpson’s Paradox is why people are always so surprised by it in the first place. It really shows how unintuitive and unhelpful statistics can be without a story to explain them. Take your kidney stone situation. I can tell you for certain that Dr. Beta was right, and Treatment B is simply the better treatment in all situations. The reason I am so confident about this is because I know the narrative behind the numbers.</p>
         <p>“I happen to know that Treatment A is cheaper than Treatment B. This means that doctors tend to recommend Treatment A for small kidney stones. Even though it’s a bit worse than Treatment B, Treatment A will still perform pretty well for a lot less money. Doctors therefore typically reserve Treatment B for only the larger, trickier stones.</p>
         <p>“This means that Treatment A gets to rack up a large number of easy wins on small kidney stones, whereas Treatment B performs admirably but relatively worse on the larger, more difficult ones. When you come to calculate overall rates, Treatment A’s success rate is dominated by all the easy stones it got to work on. Treatment B’s success rate is higher on both small and large stones, but since it is mostly used on larger, more difficult stones, its overall rate looks superficially worse.</p>
@@ -48,6 +59,10 @@
         <hr />
     
         <p>A year later you get a third kidney stone. Sadly there is still no Treatment C, with a 100% success rate for all stones, no questions asked. But you are at least able to choose Treatment B confidently. As the anesthetist puts you under yet again, you feel as content as it is possible to be, given the circumstances.</p>
-    </div>      
+    </article>
 <script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
 </body>
+</html>

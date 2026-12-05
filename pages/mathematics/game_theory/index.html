@@ -1,21 +1,35 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>game theory</title>
-    <link rel="shortcut icon" href="/favicon.ico" />        
-    
+    <title>Game Theory · Luffy's Space</title>
+    <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/assets/site/pages/mathematics__game_theory__index.css">
 </head>
-
 <body>
-    <div class="wrap">
-        一排n个石头，n为偶数，每一堆石头个数不确定，石头总数为奇数。<br><br>
-        A和B轮流拿石头，只能从最前面or最后面拿，A先拿，一次拿一堆。<br><br>
-        证明A必胜。<br><br>
-    </div>
-    
+
+<article class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 2.2 · Combinatorial Game Theory</span>
+        <h1>Game Theory</h1>
+        <p class="subtitle">端取石子博弈与奇偶不变量</p>
+    </header>
+
+    <section class="math-env">
+        <span class="math-env__head"><span class="env-num">PROPOSITION</span>首尾取石子先手必胜问题</span>
+        <p>设有一排共 $n$ 堆石头，其中 $n$ 为偶数；每一堆石头的具体个数 $a_1, a_2, \dots, a_n$ 不确定，但所有石头总数 $\sum_{i=1}^{n} a_i$ 为奇数。</p>
+        <p>甲（$A$）与乙（$B$）轮流取石头，每次只能从当前队列的<strong>最前端</strong>或<strong>最后端</strong>整堆拿走一堆，由 $A$ 先手。</p>
+        <p><strong>求证：</strong>先手 $A$ 存在必胜策略（总能拿到比 $B$ 更多的石头）。</p>
+    </section>
+</article>
+
 <script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
 </body>
+</html>

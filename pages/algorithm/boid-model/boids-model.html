@@ -1,29 +1,37 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boids Model · Luffy's Space</title>
-    <link rel="shortcut icon" href="/favicon.ico" />        
-    
+    <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
     <link rel="stylesheet" href="/assets/site/pages/algorithm__boid-model__boids-model.css">
 </head>
-
 <body>
-    <div class="wrap">
-        <h1>Boids Model</h1>
-        <ul>
-            
-            <li>separation: steer to avoid crowding local flockmates</li>
-            <li>alignment: steer towards the average heading of local flockmates</li>
-            <li>cohesion: steer to move towards the average position (center of mass) of local flockmates</li>
-        </ul>
-        <h1></h1>
-        <img src="./1.gif" alt="boids">
-        <img src="./2.gif" alt="boids">
-        <img src="./3.gif" alt="boids">
 
-    </div>
+<article class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 2.5 · Swarm Intelligence</span>
+        <h1>Boids Flocking Model</h1>
+        <p class="subtitle">局部三条简单规则涌现的群体运动秩序</p>
+    </header>
+
+    <section class="math-env">
+        <span class="math-env__head"><span class="env-num">AXIOMS</span>Reynolds 三条局部转向规则</span>
+        <ul>
+            <li><strong>Separation（排斥分离）：</strong>steer to avoid crowding local flockmates.</li>
+            <li><strong>Alignment（速度对齐）：</strong>steer towards the average heading of local flockmates.</li>
+            <li><strong>Cohesion（质心聚集）：</strong>steer to move towards the average position (center of mass) of local flockmates.</li>
+        </ul>
+    </section>
+
+    <img src="./1.gif" alt="Boids simulation stage 1">
+    <img src="./2.gif" alt="Boids simulation stage 2">
+    <img src="./3.gif" alt="Boids simulation stage 3">
+</article>
+
 <script src="/assets/js/nav.js"></script>
 </body>
-    
+</html>

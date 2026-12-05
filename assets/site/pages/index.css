@@ -1,120 +1,107 @@
-/* Home page — editorial masthead + section index */
+/* ==========================================================================
+   Home Page — Monograph Frontispiece Spread (Golden Ratio 1 : 1.618)
+   Left folio (38.2%): Masthead + §01–§04 Contents + Colophon
+   Right plate (61.8%): FIG. 1 · Fourier Epicycles + Harmonic & Audio Controls
+   ========================================================================== */
 
 .home-page {
   background: var(--paper);
 }
 
-.home-page .wrap {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-  max-width: var(--container-max);
+.home-spread {
+  min-height: calc(100vh - var(--nav-height));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+  align-items: center;
+  padding-block: clamp(1.75rem, 4vh, 3.25rem);
 }
 
-/* Masthead — centered, no glow */
-.home-page .cyber-hero,
-.home-page .page-hero {
-  text-align: center;
-  border-bottom: 1px solid var(--rule);
-  padding: var(--space-2xl) 0 var(--space-lg);
+/* ----- Left Folio: Title, Contents & Colophon ----- */
+.home-folio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.home-masthead {
   margin-bottom: var(--space-xl);
 }
 
-.home-page .cyber-hero h1,
-.home-page .page-hero h1 {
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-sm);
-}
-
-.home-page .cyber-hero .subtitle,
-.home-page .page-hero .subtitle {
-  letter-spacing: 0.22em;
-  font-size: 0.8rem;
-}
-
-.home-logo {
+.home-masthead__rule {
   display: block;
-  margin: 0 auto var(--space-xl);
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  border: 1px solid var(--rule-strong);
-  padding: 6px;
-  filter: grayscale(0.15);
-  transition: filter var(--transition-base), border-color var(--transition-base);
+  width: 2.5rem;
+  height: 1px;
+  background-color: var(--accent);
+  margin-bottom: var(--space-md);
 }
 
-.home-logo:hover {
-  filter: grayscale(0);
-  border-color: var(--accent-tint-strong);
+.home-masthead h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.05rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 var(--space-xs);
+  color: var(--ink);
 }
 
-/* Contact line */
-.home-contact {
-  text-align: center;
-  margin: 0 0 var(--space-3xl);
-  color: var(--ink-muted);
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-}
-
-.home-contact a {
-  color: var(--accent);
-  border-bottom: 1px solid var(--accent-tint-strong);
-  padding-bottom: 1px;
-}
-
-.home-contact a:hover {
-  border-bottom-color: var(--accent);
-  text-decoration: none;
-}
-
-/* Section index — four grouped entries on a 3-column hairline grid.
-   Row 1: 文章 (2 cols) + 笔记 (1)
-   Row 2: 作品 (1)      + 玩乐 (2)                              */
-.home-entries {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  list-style: none;
-  padding: 0;
+.home-masthead__sub {
   margin: 0;
-  background: transparent;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  letter-spacing: 0.015em;
+  color: var(--ink-muted);
+}
+
+/* ----- Table of Contents (§ 01 – § 04) ----- */
+.home-contents {
+  margin-block: var(--space-xs) var(--space-xl);
+}
+
+.home-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
 }
 
 .home-entries > li {
   margin: 0;
-  display: flex;
-}
-
-.entry {
-  display: flex;
-  flex: 1;
-}
-
-.entry--wide {
-  grid-column: span 2;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .entry > a {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  flex: 1;
-  padding: var(--space-xl) var(--space-lg);
+  display: block;
+  padding: 0.95rem 0.5rem;
   color: var(--ink);
   text-decoration: none;
-  /* Inset outline overlaps neighbours, so cells share a single hairline. */
-  outline: 1px solid var(--rule);
-  outline-offset: -1px;
-  transition: background var(--transition-base), color var(--transition-base);
+  transition: background-color var(--transition-base), padding-left var(--transition-base);
 }
 
 .entry > a:hover {
-  background: var(--accent-tint);
+  background-color: var(--accent-tint);
+  padding-left: 0.85rem;
   text-decoration: none;
+}
+
+.entry__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.entry__sec {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  transition: color var(--transition-fast);
 }
 
 .entry__title {
@@ -122,130 +109,334 @@
   padding: 0;
   border: 0;
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.3;
   color: var(--ink);
-  transition: color var(--transition-base);
+  transition: color var(--transition-fast);
 }
 
+.entry > a:hover .entry__sec,
 .entry > a:hover .entry__title {
   color: var(--accent);
 }
 
 .entry__meta {
-  margin: var(--space-sm) 0 0;
+  margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.entry__desc {
+  margin: 0.2rem 0 0 2.65rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ----- Colophon Footer ----- */
+.home-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--ink-muted);
 }
 
-.entry__desc {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.7;
+.home-colophon a {
   color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
-/* Closing line */
-.home-enjoy {
-  text-align: center;
-  margin: var(--space-3xl) 0 var(--space-xl);
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-style: italic;
+.home-colophon a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
+/* ----- Right Column: FIG. 1 Monograph Plate ----- */
+.fourier-stage {
+  min-width: 0;
+}
+
+.fourier-plate {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper-sunken) 42%, transparent);
+}
+
+/* Subtle corner registration ticks */
+.fourier-plate::before,
+.fourier-plate::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-color: var(--accent);
+  opacity: 0.55;
+}
+
+.fourier-plate::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+}
+
+.fourier-plate::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+}
+
+.fourier-plate__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
 
-/* ----- 主区：左入口 / 右图版 -----
-   四组入口竖排在左，傅里叶图版在右。两栏各自成块，
-   画布永远不与任何文字重叠；≤900px 收成单列（入口在上、图版在下）。 */
-.home-main {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-2xl);
+.fourier-plate__glyphs {
+  display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
 }
 
-/* 左栏：四组入口竖排，不再跨列 */
-.home-main .home-entries {
-  grid-template-columns: 1fr;
-  align-content: start;
+.glyph-tag {
+  color: var(--ink-muted);
+  opacity: 0.55;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
-.home-main .entry--wide {
-  grid-column: auto;
+.glyph-tag.is-active {
+  color: var(--accent);
+  opacity: 1;
 }
 
-/* 右栏：一块带发丝外框的图版 */
-.fourier-stage {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  margin: 0;
-  padding-top: 0;
-  border-top: 0;
+.glyph-sep {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.4;
 }
 
-/* 图版：外丝外框包住画布 */
-.fourier-stage__plate {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 1px solid var(--rule);
+.fourier-plate__canvas-wrap {
+  position: relative;
   overflow: hidden;
 }
 
 .fourier-bg {
   display: block;
   width: 100%;
-  height: clamp(320px, 44vh, 480px);
+  height: clamp(330px, 47vh, 490px);
   pointer-events: none;
 }
 
-@media (max-width: 900px) {
-  /* 单栏：图版在上、四组入口在下 */
-  .home-main {
+/* ----- Plate Caption & Controls Bar ----- */
+.fourier-plate__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.fourier-plate__formula {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.fourier-plate__formula .katex {
+  font-size: 0.96em;
+  color: var(--ink-soft);
+}
+
+.fourier-plate__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.plate-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.plate-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-right: 0.15rem;
+}
+
+.plate-divider {
+  width: 1px;
+  height: 0.95rem;
+  background-color: var(--rule);
+  margin-inline: 0.15rem;
+}
+
+.plate-chip,
+.plate-audio-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 1.55rem;
+  padding: 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.plate-chip:hover,
+.plate-audio-btn:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.plate-chip.is-active {
+  color: var(--accent);
+  border-color: var(--accent-tint-strong);
+  background-color: var(--accent-tint);
+}
+
+.plate-chip--icon {
+  padding-inline: 0.38rem;
+  font-size: 0.8rem;
+}
+
+.plate-audio-btn {
+  border-color: var(--rule);
+  padding-inline: 0.55rem;
+}
+
+.plate-audio-btn.is-playing {
+  color: var(--accent);
+  border-color: var(--accent-tint-strong);
+  background-color: var(--accent-tint);
+}
+
+/* 3-bar harmonic equalizer icon */
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.audio-bars i {
+  display: block;
+  width: 1.5px;
+  height: 3px;
+  background-color: currentColor;
+  transition: height 0.2s ease;
+}
+
+.audio-bars i:nth-child(2) { height: 6px; }
+.audio-bars i:nth-child(3) { height: 4px; }
+
+.plate-audio-btn.is-playing .audio-bars i {
+  animation: fourier-bar 1.1s ease-in-out infinite alternate;
+}
+.plate-audio-btn.is-playing .audio-bars i:nth-child(2) { animation-delay: 0.22s; }
+.plate-audio-btn.is-playing .audio-bars i:nth-child(3) { animation-delay: 0.45s; }
+
+@keyframes fourier-bar {
+  0%   { height: 2px; }
+  100% { height: 10px; }
+}
+
+/* ----- Responsive: Tablet & Mobile Book Stack ----- */
+@media (max-width: 940px) {
+  .home-spread {
+    min-height: auto;
     grid-template-columns: 1fr;
     gap: var(--space-xl);
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+
+  /* Display Masthead -> Plate -> Contents -> Colophon cleanly on narrow screens */
+  .home-folio {
+    display: contents;
+  }
+
+  .home-masthead {
+    order: 1;
+    margin-bottom: 0;
   }
 
   .fourier-stage {
-    order: -1;
-    /* 首页 .wrap 无横向内边距，窄屏这里补上，避免贴边/溢出 */
-    padding-inline: var(--space-md);
+    order: 2;
   }
 
-  .home-entries {
-    grid-template-columns: 1fr;
+  .home-contents {
+    order: 3;
+    margin-block: 0;
   }
 
-  .entry--wide {
-    grid-column: span 1;
-  }
-
-  .entry > a {
-    padding: var(--space-lg) var(--space-md);
-  }
-
-  .entry__title {
-    font-size: 1.3rem;
-  }
-
-  .home-enjoy {
-    font-size: 1.1rem;
-    margin-top: var(--space-2xl);
-  }
-
-  .home-logo {
-    width: 72px;
-    height: 72px;
+  .home-colophon {
+    order: 4;
+    padding-top: var(--space-xs);
   }
 }
 
-@media (max-width: 480px) {
-  /* 手机上图版独占一栏，给足高度，字纹不至于挤成一条 */
+@media (max-width: 520px) {
   .fourier-bg {
-    height: clamp(260px, 44vh, 400px);
+    height: clamp(250px, 42vh, 360px);
+  }
+
+  .fourier-plate__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fourier-plate__controls {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .plate-divider {
+    display: none;
+  }
+
+  .entry__desc {
+    margin-left: 0;
+    margin-top: 0.25rem;
   }
 }

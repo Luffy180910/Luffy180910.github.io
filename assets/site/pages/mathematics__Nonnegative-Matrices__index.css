@@ -1,17 +1,46 @@
-/* Nonnegative Matrices page */
-body {
-  background-image: url(/assets/genshin/琴.png), url(/assets/genshin/散兵.png);
-  background-position: right bottom, left bottom;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: 40% auto, 40% auto;
-}
-
+/* Nonnegative Matrices — Perron-Frobenius & Matrix Games */
 .wrap {
   max-width: var(--container-narrow);
-  margin: 0 auto var(--space-lg);
+  margin: 0 auto;
 }
 
-table {
-  font-size: 0.95rem;
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 var(--space-xl);
+  border-top: 1px solid var(--rule);
+}
+
+.toc-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.toc-list li::before {
+  content: none;
+}
+
+.toc-list .toc-page {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+table.payoff-matrix {
+  width: auto;
+  min-width: 16rem;
+  margin: var(--space-md) auto var(--space-lg);
+}
+
+table.payoff-matrix th,
+table.payoff-matrix td {
+  text-align: center;
+  padding: 0.5rem 1.1rem;
 }

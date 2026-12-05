@@ -1,25 +1,31 @@
-/* 滕王阁序 — classical Chinese poem */
-body {
-  background-image: url(/assets/genshin/琴.png), url(/assets/genshin/散兵.png);
-  background-position: right bottom, left bottom;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: 40% auto, 40% auto;
-}
-
+/* 滕王阁序 — Classical Prose */
 .wrap {
-  max-width: 650px;
+  max-width: 40rem;
   margin: 0 auto;
+}
+
+.classical-prose p {
+  text-indent: 2em;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 2.15;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  margin-bottom: var(--space-lg);
+}
+
+.classical-verse {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--rule);
   text-align: center;
-  line-height: 2;
 }
 
-.wrap b {
-  font-size: 1.4rem;
-  color: var(--neon-cyan);
-  text-shadow: var(--glow-cyan);
-}
-
-.wrap p {
-  font-size: 1.1rem;
+.classical-verse p {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  margin: 0.25rem 0;
+  max-width: none;
 }

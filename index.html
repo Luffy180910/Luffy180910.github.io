@@ -26,76 +26,198 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/assets/site/pages/index.css">
 </head>
 <body class="home-page">
 
-<div class="wrap">
-    <header class="cyber-hero">
-        <img class="home-logo" src="/assets/site/media/logo_site.png" width="200" height="200" alt="Luffy's Logo">
-        <h1>Luffy's Space</h1>
-    </header>
+<main class="wrap home-spread">
+    <div class="home-folio">
+        <header class="home-masthead">
+            <span class="home-masthead__rule" aria-hidden="true"></span>
+            <h1>Luffy's Space</h1>
+            <p class="home-masthead__sub">Essays, Mathematical Notes &amp; Interactive Works</p>
+        </header>
 
-    <p class="home-contact">联系 Host Luffy：<a href="mailto:luffydanbulao@gmail.com">luffydanbulao@gmail.com</a></p>
+        <nav class="home-contents" aria-label="站点主要板块">
+            <ul class="home-entries">
+                <li class="entry">
+                    <a href="/pages/blog/index.html">
+                        <div class="entry__row">
+                            <span class="entry__sec">§ 01</span>
+                            <h2 class="entry__title">文章</h2>
+                            <span class="entry__meta">12 篇</span>
+                        </div>
+                        <p class="entry__desc">随笔、数理散文与交互小品</p>
+                    </a>
+                </li>
+                <li class="entry">
+                    <a href="/pages/notes/index.html">
+                        <div class="entry__row">
+                            <span class="entry__sec">§ 02</span>
+                            <h2 class="entry__title">笔记</h2>
+                            <span class="entry__meta">数学 4 · 算法 2</span>
+                        </div>
+                        <p class="entry__desc">数论密码、博弈论、非负矩阵与群体智能</p>
+                    </a>
+                </li>
+                <li class="entry">
+                    <a href="/projects/webgl-coursework/WebGL.html">
+                        <div class="entry__row">
+                            <span class="entry__sec">§ 03</span>
+                            <h2 class="entry__title">作品</h2>
+                            <span class="entry__meta">WebGL · 双版本</span>
+                        </div>
+                        <p class="entry__desc">三维几何渲染与刚体物理模拟</p>
+                    </a>
+                </li>
+                <li class="entry">
+                    <a href="/pages/play/index.html">
+                        <div class="entry__row">
+                            <span class="entry__sec">§ 04</span>
+                            <h2 class="entry__title">玩乐</h2>
+                            <span class="entry__meta">9 视频 · 6 立绘 · 战绩</span>
+                        </div>
+                        <p class="entry__desc">LoL 集锦、角色画廊与德州牌局记录</p>
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
-    <div class="home-main">
-        <ul class="home-entries">
-            <li class="entry entry--wide">
-                <a href="/pages/blog/index.html">
-                    <h2 class="entry__title">文章</h2>
-                    <p class="entry__meta">12 篇</p>
-                    <p class="entry__desc">随笔、技术长文与交互页面</p>
-                </a>
-            </li>
-            <li class="entry">
-                <a href="/pages/notes/index.html">
-                    <h2 class="entry__title">笔记</h2>
-                    <p class="entry__meta">数学 4 · 算法 1 个演示</p>
-                    <p class="entry__desc">密码学、博弈论、群体智能</p>
-                </a>
-            </li>
-            <li class="entry">
-                <a href="/projects/webgl-coursework/WebGL.html">
-                    <h2 class="entry__title">作品</h2>
-                    <p class="entry__meta">WebGL · 2 个版本</p>
-                    <p class="entry__desc">三维渲染与物理模拟</p>
-                </a>
-            </li>
-            <li class="entry entry--wide">
-                <a href="/pages/play/index.html">
-                    <h2 class="entry__title">玩乐</h2>
-                    <p class="entry__meta">9 条视频 · 6 张立绘 · 1 份战绩</p>
-                    <p class="entry__desc">LoL 集锦、原神画廊与德州牌局</p>
-                </a>
-            </li>
-        </ul>
-
-        <section class="fourier-stage" aria-label="傅里叶级数绘制「烨神」">
-            <div class="fourier-stage__plate">
-                <canvas id="fourier-bg" class="fourier-bg" aria-hidden="true"></canvas>
-            </div>
-        </section>
+        <footer class="home-colophon">
+            <span>Host Luffy</span>
+            <span class="home-colophon__sep" aria-hidden="true">·</span>
+            <a href="mailto:luffydanbulao@gmail.com">luffydanbulao@gmail.com</a>
+        </footer>
     </div>
 
-    <p class="home-enjoy">Enjoy it!</p>
-</div>
+    <section class="fourier-stage" aria-label="图版一：傅里叶级数绘制「烨神」与泛音配乐">
+        <figure class="fourier-plate">
+            <div class="fourier-plate__head">
+                <span class="fourier-plate__id">FIG. 1 · FOURIER EPICYCLES</span>
+                <span class="fourier-plate__glyphs" aria-label="当前绘制字形">
+                    <span class="glyph-tag is-active" data-glyph-idx="0">烨</span>
+                    <span class="glyph-sep" aria-hidden="true">/</span>
+                    <span class="glyph-tag" data-glyph-idx="1">神</span>
+                </span>
+            </div>
+
+            <div class="fourier-plate__canvas-wrap">
+                <canvas id="fourier-bg" class="fourier-bg" aria-hidden="true"></canvas>
+            </div>
+
+            <figcaption class="fourier-plate__foot">
+                <div class="fourier-plate__formula">
+                    <span>$z(t) = \sum_{k=1}^{N} c_k e^{2\pi i f_k t}$</span>
+                </div>
+
+                <div class="fourier-plate__controls">
+                    <div class="plate-group" role="group" aria-label="傅里叶谐波项数 N">
+                        <span class="plate-label">N =</span>
+                        <button type="button" class="plate-chip" data-harmonics="12">12</button>
+                        <button type="button" class="plate-chip" data-harmonics="60">60</button>
+                        <button type="button" class="plate-chip is-active" data-harmonics="600">600</button>
+                        <button type="button" class="plate-chip plate-chip--icon" id="fourier-replay" title="从头重绘" aria-label="从头重绘">&#8635;</button>
+                    </div>
+
+                    <span class="plate-divider" aria-hidden="true"></span>
+
+                    <div class="plate-group" data-audio-control role="group" aria-label="傅里叶泛音配乐控制">
+                        <button type="button" class="plate-audio-btn" id="audio-toggle" aria-pressed="false" title="开启 / 静音傅里叶配乐">
+                            <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span id="audio-label">Audio</span>
+                        </button>
+                        <button type="button" class="plate-chip is-active" data-track="1" title="曲目 Ⅰ · 泛音毛毡钢琴">Ⅰ</button>
+                        <button type="button" class="plate-chip" data-track="2" title="曲目 Ⅱ · 古典巴洛克复调">Ⅱ</button>
+                        <button type="button" class="plate-chip" data-track="3" title="曲目 Ⅲ · 自然泛音列音景">Ⅲ</button>
+                    </div>
+                </div>
+            </figcaption>
+        </figure>
+    </section>
+</main>
 
 <script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
 <script src="/assets/js/fourier-bg.js"></script>
+<script src="/assets/js/fourier-audio.js"></script>
 <script>
-  // 首页背景：把「烨神」的傅里叶系数画成一层极淡的底纹。
-  // 延后到空闲时再挂载，避免 600×2 项的预采样拖慢首屏。
   (function () {
     var canvas = document.getElementById('fourier-bg');
-    if (!canvas || !window.FourierBackground) return;
-    var mount = function () {
-      // load() 负责 fetch + 解析；失败时静默返回 null，不影响页面
-      window.FourierBackground.load(canvas, '/assets/data/fourier-yeshen.json');
-    };
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(mount, { timeout: 1600 });
-    } else {
-      window.addEventListener('load', mount);
+    var glyphTags = document.querySelectorAll('[data-glyph-idx]');
+    var harmonicBtns = document.querySelectorAll('[data-harmonics]');
+    var replayBtn = document.getElementById('fourier-replay');
+    var stageApi = null;
+
+    function updateGlyphUI(state) {
+      if (!state) return;
+      for (var i = 0; i < glyphTags.length; i++) {
+        var idx = parseInt(glyphTags[i].getAttribute('data-glyph-idx'), 10);
+        glyphTags[i].classList.toggle('is-active', idx === state.index);
+      }
+    }
+
+    if (canvas && window.FourierBackground) {
+      var mountStage = function () {
+        window.FourierBackground.load(canvas, '/assets/data/fourier-yeshen.json', {
+          onStateChange: updateGlyphUI
+        }).then(function (inst) {
+          stageApi = inst;
+        });
+      };
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(mountStage, { timeout: 1200 });
+      } else {
+        window.addEventListener('load', mountStage);
+      }
+    }
+
+    for (var i = 0; i < harmonicBtns.length; i++) {
+      harmonicBtns[i].addEventListener('click', function () {
+        var n = parseInt(this.getAttribute('data-harmonics'), 10);
+        for (var j = 0; j < harmonicBtns.length; j++) {
+          harmonicBtns[j].classList.toggle('is-active', harmonicBtns[j] === this);
+        }
+        if (stageApi && stageApi.setHarmonics) stageApi.setHarmonics(n);
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        if (stageApi && stageApi.restart) stageApi.restart();
+      });
+    }
+
+    // Dual-mode Fourier soundtrack binding
+    var audioBtn = document.getElementById('audio-toggle');
+    var audioLabel = document.getElementById('audio-label');
+    var trackBtns = document.querySelectorAll('[data-track]');
+
+    if (window.FourierAudio && audioBtn) {
+      var player = window.FourierAudio.mount({
+        onChange: function (st) {
+          audioBtn.classList.toggle('is-playing', st.playing);
+          audioBtn.setAttribute('aria-pressed', st.playing ? 'true' : 'false');
+          if (audioLabel) audioLabel.textContent = st.playing ? 'Playing' : 'Audio';
+          for (var k = 0; k < trackBtns.length; k++) {
+            var tid = parseInt(trackBtns[k].getAttribute('data-track'), 10);
+            trackBtns[k].classList.toggle('is-active', tid === st.track);
+          }
+        }
+      });
+
+      audioBtn.addEventListener('click', function () {
+        player.toggle();
+      });
+
+      for (var t = 0; t < trackBtns.length; t++) {
+        trackBtns[t].addEventListener('click', function () {
+          var tid = parseInt(this.getAttribute('data-track'), 10);
+          player.setTrack(tid);
+        });
+      }
     }
   })();
 </script>
