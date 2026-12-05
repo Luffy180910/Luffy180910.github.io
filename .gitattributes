@@ -1,1 +1,18 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
+# No filters are configured for this repository.
+#
+# An earlier revision declared:
+#     *.mp4 filter=lfs diff=lfs merge=lfs -text
+# but Git LFS was never actually adopted here: `git lfs ls-files` is empty and
+# every MP4 is stored as a regular blob. The declaration was therefore
+# misleading, and worse, it meant anyone with git-lfs installed could start
+# committing LFS pointers alongside the existing real blobs, leaving the
+# history in a mixed state that is painful to untangle.
+#
+# The MP4s are large (the largest is ~79 MB), so the .git directory is heavy.
+# If you do want LFS, do it properly and migrate the existing history in one
+# go before adding the filter back:
+#
+#     git lfs install
+#     git lfs migrate import --include="*.mp4"
+#
+# Otherwise, consider storing large media outside the repository.

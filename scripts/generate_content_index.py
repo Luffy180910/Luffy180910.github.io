@@ -1,4 +1,29 @@
 #!/usr/bin/env python3
+"""Regenerate the content indexes and the two list pages.
+
+Design notes
+------------
+This script is **idempotent**: running it on a clean checkout rewrites the
+generated files identically, so `git status` stays clean.
+
+That property is deliberate and load-bearing. The blog/video list pages are
+hand-polished (they carry a `cyber-hero` block, a zh-CN `lang`, and curated
+display titles), and `assets/site/generated-list-pages.css` is hand-authored.
+An earlier revision of this script embedded plainer templates and overwrote all
+of that on every run, silently degrading the live site.
+
+Two rules keep it safe:
+
+1. The HTML templates below must reproduce the committed pages exactly. If you
+   restyle a list page, edit the page *and* the template together.
+2. `generated-list-pages.css` is written only when missing (the same convention
+   `extract_inline_css.py` uses for `base.css`), so the hand-authored
+   stylesheet is never clobbered.
+
+Display titles come from `extract_title` unless listed in the override maps
+below. The overrides are the single source of truth for both the JSON indexes
+and the rendered list pages, which is what keeps the two in sync.
+"""
 from __future__ import annotations
 
 import json
@@ -15,6 +40,22 @@ VIDEO_ASSETS_DIR = ROOT / "assets" / "video"
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 HEADING_RE = re.compile(r"<h[1-3][^>]*>(.*?)</h[1-3]>", re.IGNORECASE | re.DOTALL)
 TAG_RE = re.compile(r"<[^>]+>")
+
+
+# Curated display titles, keyed by path relative to the collection root.
+# Use these when the on-page heading is not the wording you want in a listing.
+BLOG_TITLE_OVERRIDES = {
+    "Hanoi/index.html": "Tower of Hanoi Solver",
+    "golden-ratio/index.html": "Luffy danbulao",
+    "radix/radix.html": "Radix",
+    "seu.bbq/seu.bbq.html": "SEU Love Story",
+    "simpsons-paradox/simpsons-paradox.html": "Simpson's Paradox",
+    "what-cs-majors-should-know.html": "What CS Majors Should Know",
+}
+
+VIDEO_TITLE_OVERRIDES = {
+    "yunzhong-tanhuashou.mp4": "云中探花手",
+}
 
 
 def extract_title(html: str, fallback: str) -> str:
@@ -44,7 +85,7 @@ def collect_blog_items() -> list[dict[str, str]]:
         if rel == "index.html":
             continue
         html = path.read_text(encoding="utf-8")
-        title = extract_title(html, path.stem)
+        title = BLOG_TITLE_OVERRIDES.get(rel) or extract_title(html, path.stem)
         items.append({"title": title, "href": f"/pages/blog/{rel}"})
     return items
 
@@ -55,7 +96,8 @@ def collect_video_items() -> list[dict[str, str]]:
         return items
     for path in sorted(VIDEO_ASSETS_DIR.glob("*.mp4")):
         rel = path.relative_to(ROOT).as_posix()
-        items.append({"title": humanize_filename(path.stem), "src": f"/{rel}"})
+        title = VIDEO_TITLE_OVERRIDES.get(path.name) or humanize_filename(path.stem)
+        items.append({"title": title, "src": f"/{rel}"})
     return items
 
 
@@ -69,26 +111,33 @@ def write_json(name: str, payload: list[dict[str, str]]) -> None:
 
 def render_blog_index(items: list[dict[str, str]]) -> str:
     lines = "\n".join(
-        f'        <li><a href="{item["href"]}" target="_blank" rel="noopener noreferrer">{item["title"]}</a></li>'
+        f'        <li><a href="{item["href"]}">{item["title"]}</a></li>'
         for item in items
     )
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>my blog</title>
+    <title>Blog · Luffy's Space</title>
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <link rel="stylesheet" href="/assets/site/generated-list-pages.css">
 </head>
 <body class="list-page blog-page">
-    <div class="wrap">
+
+<div class="wrap">
+    <div class="cyber-hero">
         <h1>Blog Articles</h1>
-        <ul>
-{lines}
-        </ul>
+        <p class="subtitle">随笔 · 技术 · 生活</p>
     </div>
+
+    <ul>
+{lines}
+    </ul>
+</div>
+
+<script src="/assets/js/nav.js"></script>
 </body>
 </html>
 """
@@ -96,36 +145,50 @@ def render_blog_index(items: list[dict[str, str]]) -> str:
 
 def render_video_index(items: list[dict[str, str]]) -> str:
     cards = "\n".join(
-        f"""        <section class="video-card">
-            <h2>{item["title"]}</h2>
-            <video controls preload="metadata">
-                <source src="{item["src"]}" type="video/mp4">
-            </video>
-        </section>"""
+        f"""    <section class="video-card">
+        <h2>{item["title"]}</h2>
+        <video controls preload="metadata">
+            <source src="{item["src"]}" type="video/mp4">
+        </video>
+    </section>"""
         for item in items
     )
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>video</title>
+    <title>Video · Luffy's Space</title>
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <link rel="stylesheet" href="/assets/site/generated-list-pages.css">
 </head>
 <body class="list-page video-page">
-    <div class="wrap">
+
+<div class="wrap">
+    <div class="cyber-hero">
         <h1>Video Gallery</h1>
-{cards}
+        <p class="subtitle">League of Legends · 精彩集锦</p>
     </div>
+
+{cards}
+</div>
+
+<script src="/assets/js/nav.js"></script>
 </body>
 </html>
 """
 
 
 def ensure_generated_css() -> None:
+    """Create the list-page stylesheet only if it is missing.
+
+    The committed stylesheet is hand-authored and must never be overwritten;
+    the fallback below only exists so a fresh checkout can still render.
+    """
     css_path = ROOT / "assets" / "site" / "generated-list-pages.css"
+    if css_path.exists():
+        return
     css_path.parent.mkdir(parents=True, exist_ok=True)
     css_path.write_text(
         """.list-page {
@@ -135,18 +198,11 @@ def ensure_generated_css() -> None:
 .list-page .wrap {
   max-width: 1080px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 10px;
   padding: 24px;
 }
 .list-page h1 { margin: 0 0 16px; }
-.blog-page { background: #f4f6fb; }
 .blog-page ul { margin: 0; padding-left: 20px; }
 .blog-page li { margin: 8px 0; }
-.blog-page a { color: #1651d1; text-decoration: none; }
-.blog-page a:hover { text-decoration: underline; }
-.video-page { background: #0f172a; color: #e5e7eb; }
-.video-page .wrap { background: rgba(2, 6, 23, 0.7); }
 .video-card { margin-bottom: 24px; }
 .video-card h2 { margin: 0 0 8px; font-size: 22px; }
 .video-card video { width: 100%; border-radius: 8px; background: #000; }
