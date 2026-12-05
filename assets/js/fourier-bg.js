@@ -314,8 +314,11 @@
       var wsum = 0, jj;
       for (jj = 0; jj < chars.length; jj++) wsum += chars[jj].w || 1;
       var spanUnits = wsum + (chars.length - 1) * gap;
-      var sizeW = (cw * 0.92) / spanUnits;  // 整组不超出版宽
-      layout.size = Math.min(cw * 0.30, ch * 0.50, 380, sizeW);
+      var sizeW = (cw * 0.80) / spanUnits;  // 整组不超出版宽；再留出圆环半径的余量
+      // 窄屏画布宽度本来就小，0.30 的占宽会让字缩得很小；放宽到 0.42，
+      // 让加高后的图版里字纹把上下留白填起来，而不是缩在中间
+      var wf = cw < 520 ? 0.46 : 0.30;
+      layout.size = Math.min(cw * wf, ch * 0.50, 380, sizeW);
       layout.adv = ((wsum / Math.max(1, chars.length - 1)) * 0.5 + gap) * layout.size;
       layout.x = cw * 0.5;
       layout.y = ch * 0.5;

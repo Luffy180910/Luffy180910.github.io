@@ -244,7 +244,8 @@
 }
 
 @media (max-width: 480px) {
+  /* 手机上图版独占一栏，给足高度，字纹不至于挤成一条 */
   .fourier-bg {
-    height: clamp(200px, 34vh, 260px);
+    height: clamp(260px, 44vh, 400px);
   }
 }
