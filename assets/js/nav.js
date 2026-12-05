@@ -1,12 +1,12 @@
 /**
- * Cyberpunk Navigation Bar Injector
+ * Navigation Bar Injector
  * Injects a fixed top nav into every page, highlights current section.
  */
 (function() {
   'use strict';
 
   var sections = [
-    { name: '首页',  path: '/pages/home/',     url: '/pages/home/index.html' },
+    { name: '首页',  path: '/',                url: '/' },
     { name: '博客',  path: '/pages/blog/',     url: '/pages/blog/index.html' },
     { name: '视频',  path: '/pages/video/',    url: '/pages/video/index.html' },
     { name: '算法',  path: '/pages/algorithm/',url: '/pages/algorithm/index.html' },
@@ -19,8 +19,10 @@
   var currentPath = window.location.pathname;
   var activeIndex = -1;
 
-  // Find the best matching section
+  // Find the best matching section. The home entry has path "/", which every
+  // URL contains, so it is resolved separately below instead of by substring.
   sections.forEach(function(s, i) {
+    if (s.path === '/') return;
     if (currentPath.indexOf(s.path) !== -1) {
       // Prefer longer (more specific) path matches
       if (activeIndex === -1 || s.path.length > sections[activeIndex].path.length) {
@@ -29,12 +31,9 @@
     }
   });
 
-  // Handle root redirect pages
-  if (currentPath === '/' || currentPath === '/index.html') {
+  // Home lives at the site root; the old /pages/home/ URL is a redirect stub.
+  if (currentPath === '/' || currentPath === '/index.html' || currentPath === '/pages/home/') {
     activeIndex = 0;
-  }
-  if (currentPath === '/texas.html') {
-    activeIndex = 6;
   }
 
   // Build nav HTML
@@ -45,7 +44,7 @@
   });
 
   var navHtml =
-    '<a href="/pages/home/index.html" class="nav-brand">&diams; LUFFY</a>' +
+    '<a href="/" class="nav-brand">&diams; LUFFY</a>' +
     '<div class="nav-right">' +
       '<div class="nav-links">' + linksHtml + '</div>' +
       '<button class="nav-theme" id="nav-theme" type="button" aria-label="切换亮/暗主题" title="切换亮/暗主题">&#9790;</button>' +

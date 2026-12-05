@@ -11,13 +11,15 @@
 
 | 板块 | 路径 | 内容简介 |
 | --- | --- | --- |
-| **首页** | `pages/home/index.html` | 站点门户与全站模块卡片导航（根路径 `/` 自动跳转至此） |
+| **首页** | `index.html` | 站点门户：按「文章 / 笔记 / 作品 / 玩乐」四组入口导航（`pages/home/index.html` 仅作为旧链接的 noindex 跳转壳保留） |
 | **博客** | `pages/blog/` | 随笔、技术文章与交互页面（汉诺塔求解器、数独游戏、黄金分割螺旋、基数变换、辛普森悖论、弗洛伊德纪念文、日常游记等 12 篇） |
 | **视频** | `pages/video/index.html` | League of Legends 精彩集锦视频画廊 |
 | **算法** | `pages/algorithm/` | 群体智能与最优化可视化：Boids 鸟群模型（含独立演示页）与 2D/3D TSP 模拟退火 |
 | **数学** | `pages/mathematics/` | RSA 加密算法、博弈论基础、苏格拉底的麦穗（最优停止问题）、非负矩阵（Perron-Frobenius 理论与矩阵博弈） |
+| **笔记** | `pages/notes/index.html` | 数学与算法两个目录的聚合索引页 |
+| **玩乐** | `pages/play/index.html` | 视频、原神与德州的聚合索引页 |
 | **原神** | `pages/genshin/index.html` | 原神角色立绘画廊（支持图片懒加载） |
-| **德州** | `pages/texas/index.html` | 德州扑克对局记录与战绩统计面板（兼容 `/texas.html` 跳转） |
+| **德州** | `pages/texas/index.html` | 德州扑克对局记录与战绩统计面板（入口在「玩乐」下） |
 | **WebGL** | `projects/webgl-coursework/` | 基于 Three.js 的 3D 模型渲染与交互课程项目，包含基础版 `WebGL.html` 与集成 `cannon-es` 物理引擎的进阶版 `CM-WebGL/WebGL-Coursework.html`（页面右下角可互相切换） |
 
 ---
@@ -35,8 +37,7 @@
 
 ```text
 .
-├── index.html                  # 根入口跳转页 -> pages/home/index.html
-├── texas.html                  # 德州快捷跳转页 -> pages/texas/index.html
+├── index.html                  # 真实首页（站点根即首页，无跳转）
 ├── CNAME                       # 自定义域名配置 (luffy-d.me)
 ├── favicon.ico                 # 全站图标
 ├── pages/                      # 核心内容页面
@@ -85,7 +86,7 @@ python3 -m http.server 8080
 启动后在浏览器访问：
 
 - **站点根入口**：<http://localhost:8080/>
-- **首页**：<http://localhost:8080/pages/home/index.html>
+- **首页**：<http://localhost:8080/>
 - **博客**：<http://localhost:8080/pages/blog/index.html>
 - **视频**：<http://localhost:8080/pages/video/index.html>
 - **算法**：<http://localhost:8080/pages/algorithm/index.html>

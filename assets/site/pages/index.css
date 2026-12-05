@@ -71,10 +71,12 @@
   text-decoration: none;
 }
 
-/* Section index — a hairline table, not glowing tiles */
-.home-grid {
+/* Section index — four grouped entries on a 3-column hairline grid.
+   Row 1: 文章 (2 cols) + 笔记 (1)
+   Row 2: 作品 (1)      + 玩乐 (2)                              */
+.home-entries {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 0;
   list-style: none;
   padding: 0;
@@ -82,43 +84,79 @@
   background: transparent;
 }
 
-.home-grid li {
+.home-entries > li {
   margin: 0;
+  display: flex;
 }
 
-.home-grid a {
+.entry {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-sm);
-  padding: var(--space-lg);
-  background: transparent;
-  /* Inset outline overlaps neighbours, so cells share one hairline and an
-     unfilled trailing cell stays paper-coloured instead of showing a gap. */
+  flex: 1;
+}
+
+.entry--wide {
+  grid-column: span 2;
+}
+
+.entry > a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+  padding: var(--space-xl) var(--space-lg);
+  color: var(--ink);
+  text-decoration: none;
+  /* Inset outline overlaps neighbours, so cells share a single hairline. */
   outline: 1px solid var(--rule);
   outline-offset: -1px;
-  color: var(--ink);
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: none;
   transition: background var(--transition-base), color var(--transition-base);
 }
 
-.home-grid a:hover {
+.entry > a:hover {
   background: var(--accent-tint);
-  color: var(--accent);
   text-decoration: none;
 }
 
-/* Section icon — small, monochrome, accent on hover */
-.home-grid .icon {
-  font-size: 1rem;
-  line-height: 1;
+/* Small caps group label: 写 / 做 / 玩 */
+.entry__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   color: var(--ink-muted);
   transition: color var(--transition-base);
 }
 
-.home-grid a:hover .icon {
+.entry > a:hover .entry__kicker {
   color: var(--accent);
+}
+
+.entry__title {
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color var(--transition-base);
+}
+
+.entry > a:hover .entry__title {
+  color: var(--accent);
+}
+
+.entry__meta {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.entry__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
 }
 
 /* Closing line */
@@ -131,15 +169,31 @@
   color: var(--ink-muted);
 }
 
-@media (max-width: 768px) {
-  .home-grid {
-    grid-template-columns: 1fr;
-    gap: 1px;
+@media (max-width: 900px) {
+  .home-entries {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .home-grid a {
-    padding: var(--space-md) var(--space-lg);
-    font-size: 0.92rem;
+  .entry--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-entries {
+    grid-template-columns: 1fr;
+  }
+
+  .entry--wide {
+    grid-column: span 1;
+  }
+
+  .entry > a {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .entry__title {
+    font-size: 1.3rem;
   }
 
   .home-enjoy {

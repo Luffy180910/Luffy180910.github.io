@@ -598,12 +598,14 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
    and shows as a floating dash. Suppress it only inside those lists.
    ------------------------------------------------------------------------- */
 ul.home-grid > li::before,
+ul.home-entries > li::before,
 ul.card-grid > li::before,
 .blog-page .wrap > ul > li::before {
   content: none;
 }
 
 ul.home-grid > li,
+ul.home-entries > li,
 ul.card-grid > li,
 .blog-page .wrap > ul > li {
   padding-left: 0;
