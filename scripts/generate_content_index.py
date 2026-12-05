@@ -60,12 +60,13 @@ TAG_RE = re.compile(r"<[^>]+>")
 # Curated display titles, keyed by path relative to the collection root.
 # Use these when the on-page heading is not the wording you want in a listing.
 BLOG_TITLE_OVERRIDES = {
-    "Hanoi/index.html": "Tower of Hanoi Solver",
-    "golden-ratio/index.html": "Luffy danbulao",
-    "radix/radix.html": "Radix",
     "seu.bbq/seu.bbq.html": "SEU Love Story",
-    "simpsons-paradox/simpsons-paradox.html": "Simpson's Paradox",
-    "what-cs-majors-should-know.html": "What CS Majors Should Know",
+    "what-cs-majors-should-know.html": "What CS Majors Should Know（节选摘译）",
+}
+
+# Pages kept alive for direct links but intentionally hidden from the public blog list.
+BLOG_UNLISTED = {
+    "daily.html",
 }
 
 VIDEO_TITLE_OVERRIDES = {
@@ -97,7 +98,7 @@ def collect_blog_items() -> list[dict[str, str]]:
     items: list[dict[str, str]] = []
     for path in sorted(BLOG_DIR.rglob("*.html")):
         rel = path.relative_to(BLOG_DIR).as_posix()
-        if rel == "index.html":
+        if rel == "index.html" or rel in BLOG_UNLISTED:
             continue
         html = path.read_text(encoding="utf-8")
         title = BLOG_TITLE_OVERRIDES.get(rel) or extract_title(html, path.stem)
@@ -144,9 +145,9 @@ def render_blog_index(items: list[dict[str, str]]) -> str:
 
 <div class="wrap">
     <div class="cyber-hero">
-        <span class="eyebrow">§ 01 · Essays &amp; Interactive Pieces</span>
+        <span class="eyebrow">§ 01 · Essays &amp; Archives</span>
         <h1>Blog Articles</h1>
-        <p class="subtitle">随笔 · 数理散文 · 交互小品</p>
+        <p class="subtitle">技术译文 · 影像随笔 · 古文收藏</p>
     </div>
 
     <ul>

@@ -42,6 +42,21 @@ def test_collect_video_items_humanizes_mp4_filenames(tmp_path, monkeypatch):
     ]
 
 
+def test_collect_blog_items_skips_unlisted_pages(tmp_path, monkeypatch):
+    module = load_script_module("generate_content_index")
+    blog_dir = tmp_path / "pages" / "blog"
+    blog_dir.mkdir(parents=True)
+    (blog_dir / "public.html").write_text("<h1>Public</h1>", encoding="utf-8")
+    (blog_dir / "daily.html").write_text("<h1>Private Diary</h1>", encoding="utf-8")
+
+    monkeypatch.setattr(module, "BLOG_DIR", blog_dir)
+    monkeypatch.setattr(module, "BLOG_UNLISTED", {"daily.html"})
+
+    assert module.collect_blog_items() == [
+        {"title": "Public", "href": "/pages/blog/public.html"}
+    ]
+
+
 def test_blog_title_overrides_beat_extracted_heading(tmp_path, monkeypatch):
     module = load_script_module("generate_content_index")
     blog_dir = tmp_path / "pages" / "blog"
