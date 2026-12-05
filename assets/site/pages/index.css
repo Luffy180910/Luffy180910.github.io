@@ -203,7 +203,9 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  /* the canvas paints its own very low alpha; no CSS opacity needed */
+  /* 径向蒙版：让字纹在视口边缘自然消失，而不是被硬切一刀 */
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 88%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 55%, transparent 88%);
 }
 
 /* keep the page content above the canvas */

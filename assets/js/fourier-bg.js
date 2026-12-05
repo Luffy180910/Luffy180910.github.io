@@ -1,46 +1,113 @@
-/* ── FourierBackground · 「烨神」笔迹底纹 ──────────────────────────────
-   位置：双字水平居中、垂直压在 42vh —— 标题与 2×2 网格之间的那条留白带，
-         既不压大标题，又能从卡片缝隙里透出笔画。
-   尺度：单字边长 min(30vw, 34vh, 420px)，整体约半屏宽；再大就会和正文抢注意力。
-   墨色：笔迹取 --text-muted、旋转向量取 --accent，整体不透明度 0.10–0.22，
-         暗色略高一点以补偿暖炭黑的低对比；全程无发光、无渐变堆积。
-   节奏：烨 0–16s → 停 0.9s → 神 16.9–32.9s → 静置 1s → 2s 干涸渐隐 → 循环；
-         两字共用一个循环而非各自独立，才有一口气写完一个词的整句感。
-   ────────────────────────────────────────────────────────────────── */
+/* ── FourierBackground · 「烨神」笔迹底纹 ─────────────────────────────
+   位置：双字水平居中、垂直压在 42vh —— 标题与 2×2 网格之间的留白带。
+   尺度：单字边长 min(30vw, 34vh, 420px)。
+   层级：笔迹(--text-muted) > 旋转圆(--accent) > 纸面。
+
+   ── 圆的分级（本次核心改动）────────────────────────────────────────
+   旧版 150 个圆一起画，alpha 再乘 0.7，实际落墨 = 0.13 × 0.7 ≈ 0.09，
+   等于没有。新版按归一化半径（字宽 = 1）降序排一次，分三级落墨：
+
+     级   数量   半径下限   alpha(× rigPeak)  线宽
+     A    ≤8     0.030      1.00              0.95px   骨架：慢速大圆
+     B   ≤24     0.011      0.50              0.80px   中景：看得出嵌套
+     C   ≤32     0.0045     0.30              0.65px   笔尖附近的「结」
+     丢弃  ∞     <0.0045    —                 —        420px 的字里不到 2px
+
+   依据：
+   1) 眼睛读的是 A 级那几个慢圈。把 64 个圆平均到 0.09 亮度，一个都看不见；
+      把同样的总落墨量集中到少数大圆上，信噪比高一个数量级。
+   2) 半径 < 2px 的圆叠在笔尖只是一团灰。删掉它们，画面反而更「干净地密」。
+   3) A 级第一号圆走虚线 [2,6]：读作星图上的轨道刻度，而不是随手一个大圈。
+      虚线在余光里是纹理，实线才是图形 —— 这是它不抢戏的关键。
+   4) 向量链只画最长的 18 节：再往后每节已短于一像素，画了只有噪点。
+
+   ── 为什么不会喧宾夺主 ─────────────────────────────────────────────
+   峰值不透明度：暗色 rigPeak 0.20（笔迹 0.24）、亮色 0.14（笔迹 0.16）。
+   圆线宽 0.95px < 笔迹 1.15px；B/C 级再乘 0.5 / 0.3。
+   位置压在 42vh 留白带，canvas z-index 0，标题与卡片始终在圆之上。
+   全屏只有 64 条 1px 细线，且它们连续地动 —— 会动的 1px 线在余光里比静止的
+   3px 线更容易被忽略：它不占「边缘」，只占「变化」。
+
+   ── 亮色为什么不脏 ──────────────────────────────────────────────────
+   亮色下 C 级整级关闭，B 级再乘 0.78，圆取 --accent（墨蓝），读作工程图；
+   暗色下才放出笔尖那团「结」，补偿暖炭黑的低对比。
+
+   ── 节奏 ───────────────────────────────────────────────────────────
+   烨 0–16s → 停 0.9s → 神 16.9–32.9s → 静置 1s → 2s 干涸渐隐 → 循环。
+   圆：随笔画 0.55s 淡入 → 写完后再站 0.35s → 0.5s 内退干净。
+   机构先撤、墨迹后干，顺序是「写完一个词，仪器收起来」。
+
+   ── 降级 ───────────────────────────────────────────────────────────
+   每 45 帧量一次平均帧时，>21ms（≈47fps）降一档，只降不升（避免抖动）：
+     0: A8/B24/C32, dpr≤2   1: A6/B14/C0, dpr≤1.5   2: A4/B8/C0, dpr≤1
+   ─────────────────────────────────────────────────────────────────── */
 (function (global) {
   'use strict';
 
   var TAU = Math.PI * 2;
+  var NO_DASH = [];
+
   var DEFAULTS = {
-    drawSeconds: 16,   // 每字书写时长
-    sampleRate: 6000,  // 轨迹采样率：1/6000 秒一个点
-    circles: 150,      // 实际绘制出来的圆 / 向量个数
-    beat: 0.9,         // 两字之间的停顿
-    hold: 1.0,         // 最后一字画完后的静置
-    fade: 2.0,         // 整幅干涸渐隐
-    minStep: 0.005,    // 归一化坐标下的抽稀阈值（约 1.5px）
+    drawSeconds: 16,
+    sampleRate: 6000,
+    circles: 220,      // 逐帧跟踪的关节数：必须覆盖半径排名前 64 的项，否则圆心缺失
+    beat: 0.9,
+    hold: 1.0,
+    fade: 2.0,
+    minStep: 0.005,
     maxPoints: 12000,
     dprCap: 2
   };
+
+  /* 圆的三级配置：minR 是归一化半径准入线，k 是相对 rigPeak 的倍数 */
+  var RING = {
+    a: { count: 8,  minR: 0.0300, k: 1.00, w: 0.95 },
+    b: { count: 24, minR: 0.0110, k: 0.50, w: 0.80 },
+    c: { count: 32, minR: 0.0045, k: 0.30, w: 0.65 }
+  };
+  var RING_CAP = RING.a.count + RING.b.count + RING.c.count;
+
+  var QUALITY = [
+    { a: 8, b: 24, c: 32, dpr: 2.0 },
+    { a: 6, b: 14, c: 0,  dpr: 1.5 },
+    { a: 4, b: 8,  c: 0,  dpr: 1.0 }
+  ];
+
+  /* 落墨峰值：圆永远比笔迹低半档 */
+  var INK = { dark: 0.24, light: 0.16 };
+  var RIG = { dark: 0.20, light: 0.14 };
+  var CHAIN_LINKS = 18;
+  var TIP_R = 1.6;
+
   var FALLBACK = {
     accent: { r: 200, g: 168, b: 105 },
     muted: { r: 138, g: 129, b: 116 },
     bg: { r: 22, g: 19, b: 15 }
   };
 
+  function clampByte(v) {
+    var s = String(v).trim(), n = parseFloat(s);
+    if (!isFinite(n)) n = 0;
+    if (s.indexOf('%') > -1) n *= 2.55;
+    return n < 0 ? 0 : (n > 255 ? 255 : n);
+  }
+
+  /* 计算后的自定义属性是「rgb(200 168 105)」空格语法（var() 已展开），
+     旧实现按逗号切分会读成 200,0,0。这里逗号 / 空格 / 斜杠三种都吃。 */
   function parseColor(raw, fb) {
     if (!raw) return fb;
-    var s = String(raw).trim(), m;
+    var s = String(raw).trim(), m, p;
     if (s.charAt(0) === '#') {
       s = s.slice(1);
       if (s.length === 3 || s.length === 4) s = s.slice(0, 3).replace(/./g, '$&$&');
       if (s.length < 6) return fb;
       return { r: parseInt(s.slice(0, 2), 16), g: parseInt(s.slice(2, 4), 16), b: parseInt(s.slice(4, 6), 16) };
     }
-    m = s.match(/rgba?\(([^)]+)\)/i);
+    m = s.match(/^rgba?\(([^)]+)\)/i);
     if (m) {
-      var p = m[1].split(',');
-      return { r: parseFloat(p[0]) || 0, g: parseFloat(p[1]) || 0, b: parseFloat(p[2]) || 0 };
+      p = m[1].trim().split(/[\s,\/]+/);
+      if (p.length >= 3) return { r: clampByte(p[0]), g: clampByte(p[1]), b: clampByte(p[2]) };
+      return fb;
     }
     return fb;
   }
@@ -55,7 +122,6 @@
   function css(c) { return 'rgb(' + Math.round(c.r) + ',' + Math.round(c.g) + ',' + Math.round(c.b) + ')'; }
   function ease(u) { return u * u * (3 - 2 * u); }
 
-  /* 朝目标色靠拢，返回 1 表示这一帧颜色有变化（用于刷新缓存的颜色字符串） */
   function mix(a, b, k) {
     var dr = b.r - a.r, dg = b.g - a.g, db = b.b - a.b;
     if (Math.abs(dr) + Math.abs(dg) + Math.abs(db) < 0.6) {
@@ -66,7 +132,7 @@
     return 1;
   }
 
-  /* 预计算：旋转相量、包围盒、归一化、起点 */
+  /* 预计算：旋转相量、包围盒、归一化、起点、可画的圆（按半径降序） */
   function prepChar(src, cfg) {
     if (!src || !src.terms || !src.terms.length) return null;
     var terms = src.terms, n = terms.length, i, t, th;
@@ -78,10 +144,11 @@
       r4Re: new Float64Array(n), r4Im: new Float64Array(n),
       curRe: new Float64Array(n), curIm: new Float64Array(n),
       rad: new Float64Array(n),
+      rings: [],
       jx: new Float64Array(nj), jy: new Float64Array(nj),
       px: new Float32Array(cfg.maxPoints), py: new Float32Array(cfg.maxPoints),
-      brk: new Uint8Array(cfg.maxPoints),          // 1 = 这一点是「抬笔跳线」的落点
-      bridges: src.bridges || [],                  // 归一化 t 区间，区间内不画
+      brk: new Uint8Array(cfg.maxPoints),          // 1 = 抬笔跳线的落点
+      bridges: src.bridges || [],                  // 归一化 t 区间，区间内不连
       count: 1, sample: 0, built: false, m2: cfg.minStep * cfg.minStep,
       total: Math.round(cfg.drawSeconds * cfg.sampleRate),
       ox: 0, oy: 0, ns: 1, slot: 0, start: 0,
@@ -95,6 +162,7 @@
       st.r4Re[i] = Math.cos(th * 4); st.r4Im[i] = Math.sin(th * 4);
       st.curRe[i] = t[1]; st.curIm[i] = t[2];
     }
+
     // 稀疏采样估包围盒，只为归一化，不参与动画
     var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
     var cr = st.cre.slice(0), ci = st.cim.slice(0);
@@ -120,7 +188,15 @@
     st.oy = (minY + maxY) / 2;
     st.ns = 1 / (Math.max(maxX - minX, maxY - minY) || 1);
     for (i = 0; i < n; i++) st.rad[i] = Math.sqrt(st.cre[i] * st.cre[i] + st.cim[i] * st.cim[i]) * st.ns;
-    // 起点（t = 0 的笔尖）先落一个点
+
+    // 圆的分级表：只留半径 ≥ RING.c.minR 的项，按半径降序排。
+    // 运行时只按 quality 切片，不再排序、不再判半径。
+    var ord = [];
+    for (i = 0; i < n && i < nj; i++) if (st.rad[i] >= RING.c.minR) ord.push(i);
+    ord.sort(function (p, q) { return st.rad[q] - st.rad[p]; });
+    st.rings = ord.slice(0, RING_CAP);
+
+    // 起点（t = 0 的笔尖）
     var sx = 0, sy = 0;
     for (i = 0; i < n; i++) { sx += st.cre[i]; sy += st.cim[i]; }
     st.px[0] = (sx - st.ox) * st.ns;
@@ -130,7 +206,7 @@
     return st;
   }
 
-  /* 前进一个采样点：600 项复数累加，顺带记下前 150 个关节 */
+  /* 前进一个采样点：600 项复数累加，顺带记下前 nj 个关节 */
   function step(st, rr, ri, inc) {
     var n = st.n, cr = st.curRe, ci = st.curIm, nj = st.joints;
     var jx = st.jx, jy = st.jy, ox = st.ox, oy = st.oy, ns = st.ns;
@@ -204,6 +280,7 @@
     var tgt = { accent: { r: 0, g: 0, b: 0 }, muted: { r: 0, g: 0, b: 0 }, bg: { r: 0, g: 0, b: 0 } };
     var cssAccent = '', cssMuted = '';
     var clock = 0, running = false, paused = false, dead = false, raf = 0, rz = 0, last = 0;
+    var darkNow = true, qual = 0, ftSum = 0, ftN = 0;
 
     function refresh(instant) {
       var cs = global.getComputedStyle(root);
@@ -223,7 +300,7 @@
       var rect = canvas.getBoundingClientRect();
       var cw = Math.round(rect.width) || global.innerWidth || 1;
       var ch = Math.round(rect.height) || global.innerHeight || 1;
-      dpr = Math.min(cfg.dprCap, global.devicePixelRatio || 1);
+      dpr = Math.min(QUALITY[qual].dpr, cfg.dprCap, global.devicePixelRatio || 1);
       W = cw; H = ch;
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
@@ -233,54 +310,95 @@
       layout.y = ch * 0.42;
     }
 
-    function drawChar(st, inkA, rigA) {
-      if (st.count < 2 || inkA < 0.004) return;
-      var s = layout.size;
-      var ox = layout.x + st.slot * layout.adv, oy = layout.y;
-      var n = st.count, i, r, cx, cy;
-
-      ctx.beginPath();
-      ctx.moveTo(ox + st.px[0] * s, oy + st.py[0] * s);
-      for (i = 1; i < n; i++) {
-        // 轮廓之间是抬笔跳线，断开而不是连过去
-        if (st.brk[i]) ctx.moveTo(ox + st.px[i] * s, oy + st.py[i] * s);
-        else ctx.lineTo(ox + st.px[i] * s, oy + st.py[i] * s);
-      }
-      ctx.globalAlpha = inkA;
-      ctx.strokeStyle = cssMuted;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      if (rigA < 0.004) return;
-      var nj = st.joints;
+    /* 一组圆：逐圆 arc，攒成一条 path 只 stroke 一次 */
+    function strokeRings(st, ox, oy, s, from, count, alpha, width) {
+      if (count <= 0 || alpha < 0.004) return;
+      var rings = st.rings, jx = st.jx, jy = st.jy;
+      var end = from + count, k, r, cx, cy, drew = 0;
+      ctx.globalAlpha = alpha;
       ctx.strokeStyle = cssAccent;
-
-      // 圆：攒成一条 path，只 stroke 一次
-      ctx.globalAlpha = rigA * 0.7;
-      ctx.lineWidth = 0.7;
+      ctx.lineWidth = width;
       ctx.beginPath();
-      for (i = 0; i < nj; i++) {
-        r = st.rad[i] * s;
-        if (r < 0.5) continue;
-        cx = i === 0 ? ox : ox + st.jx[i - 1] * s;
-        cy = i === 0 ? oy : oy + st.jy[i - 1] * s;
+      for (var m = from; m < end; m++) {
+        k = rings[m];
+        r = st.rad[k] * s;
+        if (r < 1.2) continue;                 // 亚像素圆不画，省的是脏不是像素
+        cx = k ? ox + jx[k - 1] * s : ox;
+        cy = k ? oy + jy[k - 1] * s : oy;
         ctx.moveTo(cx + r, cy);
         ctx.arc(cx, cy, r, 0, TAU);
+        drew = 1;
       }
-      ctx.stroke();
+      if (drew) ctx.stroke();
+    }
 
-      // 向量链
-      ctx.globalAlpha = rigA;
+    function drawChar(st, inkA, rigA) {
+      var s = layout.size;
+      var ox = layout.x + st.slot * layout.adv;
+      var oy = layout.y;
+      var i, n;
+
+      // ① 笔迹：轮廓之间是抬笔跳线，moveTo 断开而不是连过去
+      if (st.count > 1 && inkA > 0.004) {
+        var px = st.px, py = st.py;
+        n = st.count;
+        ctx.beginPath();
+        ctx.moveTo(ox + px[0] * s, oy + py[0] * s);
+        for (i = 1; i < n; i++) {
+          if (st.brk[i]) ctx.moveTo(ox + px[i] * s, oy + py[i] * s);
+          else ctx.lineTo(ox + px[i] * s, oy + py[i] * s);
+        }
+        ctx.globalAlpha = inkA;
+        ctx.strokeStyle = cssMuted;
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+      }
+
+      if (rigA < 0.004) return;
+
+      var jx = st.jx, jy = st.jy;
+      var links = Math.min(st.joints, CHAIN_LINKS);
+
+      // ② 向量链：只画最长的 18 节
+      ctx.globalAlpha = rigA * 0.85;
+      ctx.strokeStyle = cssAccent;
+      ctx.lineWidth = 0.7;
       ctx.beginPath();
       ctx.moveTo(ox, oy);
-      for (i = 0; i < nj; i++) ctx.lineTo(ox + st.jx[i] * s, oy + st.jy[i] * s);
+      for (i = 0; i < links; i++) ctx.lineTo(ox + jx[i] * s, oy + jy[i] * s);
       ctx.stroke();
 
-      // 笔尖
-      ctx.globalAlpha = Math.min(1, rigA * 3.5);
+      var rings = st.rings;
+      var q = QUALITY[qual];
+      var nA = Math.min(q.a, rings.length);
+      var nB = Math.max(0, Math.min(q.b, rings.length - nA));
+      var nC = darkNow ? Math.max(0, Math.min(q.c, rings.length - nA - nB)) : 0;
+      var themeK = darkNow ? 1 : 0.78;
+
+      // ③ A 级：一号圆走虚线，读作轨道刻度
+      if (nA > 0) {
+        var lead = rings[0];
+        var r0 = st.rad[lead] * s;
+        if (r0 > 8) {
+          ctx.setLineDash([2, 6]);
+          ctx.globalAlpha = rigA * RING.a.k;
+          ctx.strokeStyle = cssAccent;
+          ctx.lineWidth = RING.a.w;
+          ctx.beginPath();
+          ctx.arc(lead ? ox + jx[lead - 1] * s : ox, lead ? oy + jy[lead - 1] * s : oy, r0, 0, TAU);
+          ctx.stroke();
+          ctx.setLineDash(NO_DASH);
+        }
+        strokeRings(st, ox, oy, s, 1, nA - 1, rigA * RING.a.k, RING.a.w);
+      }
+      strokeRings(st, ox, oy, s, nA, nB, rigA * RING.b.k * themeK, RING.b.w);
+      strokeRings(st, ox, oy, s, nA + nB, nC, rigA * RING.c.k, RING.c.w);
+
+      // ④ 笔尖
+      ctx.globalAlpha = Math.min(1, rigA * 3.4);
       ctx.fillStyle = cssAccent;
       ctx.beginPath();
-      ctx.arc(ox + st.tipX * s, oy + st.tipY * s, 1.7, 0, TAU);
+      ctx.arc(ox + st.tipX * s, oy + st.tipY * s, TIP_R, 0, TAU);
       ctx.fill();
     }
 
@@ -289,18 +407,27 @@
       ctx.clearRect(0, 0, W, H);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      ctx.setLineDash(NO_DASH);
     }
 
+    function peaks() {
+      darkNow = luma(cur.bg) < 0.45;
+      return darkNow ? { ink: INK.dark, rig: RIG.dark } : { ink: INK.light, rig: RIG.light };
+    }
+
+    /* reduced-motion：不播动画，但保留一张「冻结的机构」静态图 ——
+       0.55× 峰值，圆和链都在终点位置，是设计签名而不是运动。
+       想只要笔迹，把这里的 rig 传 0 即可。 */
     function staticFrame() {
       for (var c = 0; c < chars.length; c++) {
         var st = chars[c];
         if (st.built) continue;
-        while (st.sample < st.total) step(st, st.r4Re, st.r4Im, 4); // 静态成图用粗采样换首屏速度
+        while (st.sample < st.total) step(st, st.r4Re, st.r4Im, 4);
         st.built = true;
       }
       clearAll();
-      var dark = luma(cur.bg) < 0.45;
-      for (var j = 0; j < chars.length; j++) drawChar(chars[j], dark ? 0.20 : 0.14, 0);
+      var pk = peaks();
+      for (var j = 0; j < chars.length; j++) drawChar(chars[j], pk.ink, pk.rig * 0.55);
       ctx.globalAlpha = 1;
     }
 
@@ -309,6 +436,17 @@
       var dt = last ? (now - last) / 1000 : 0;
       last = now;
       if (dt > 0.1) dt = 0.1;
+
+      // 帧时监测：只降不升，避免在阈值上来回抖
+      if (dt > 0) { ftSum += dt; ftN++; }
+      if (ftN >= 45) {
+        var avg = ftSum / ftN;
+        ftSum = 0; ftN = 0;
+        if (avg > 0.021 && qual < QUALITY.length - 1 && clock > 2) {
+          qual++;
+          resize();
+        }
+      }
 
       if (mix(cur.accent, tgt.accent, dt * 5) | mix(cur.muted, tgt.muted, dt * 5) | mix(cur.bg, tgt.bg, dt * 5)) {
         cssAccent = css(cur.accent);
@@ -323,9 +461,7 @@
       clock = t;
 
       clearAll();
-      var dark = luma(cur.bg) < 0.45;
-      var inkBase = dark ? 0.22 : 0.15;
-      var rigBase = dark ? 0.13 : 0.11;
+      var pk = peaks();
       var fu = (clock - fadeStart) / cfg.fade;
       var fadeK = fu > 0 ? 1 - ease(Math.min(1, fu)) : 1;
 
@@ -337,17 +473,19 @@
         var p = local / cfg.drawSeconds;
         if (p > 1) p = 1;
         var need = Math.round(p * st.total);
-        while (st.sample < need) step(st, st.rotRe, st.rotIm, 1);  // 每字每帧只累加一次
+        while (st.sample < need) step(st, st.rotRe, st.rotIm, 1);
 
         var dry = (local - cfg.drawSeconds) / 1.6;
         dry = dry < 0 ? 0 : (dry > 1 ? 1 : dry);
-        var inkA = inkBase * (1 - 0.42 * dry) * fadeK;
+        var inkA = pk.ink * (1 - 0.42 * dry) * fadeK;
 
+        // 圆的进退：0.55s 淡入 → 写完后再站 0.35s → 0.5s 退干净
         var rigA = 0;
-        if (local <= cfg.drawSeconds + 0.9) {
-          var ap = local < 0.3 ? local / 0.3 : 1;
-          var vp = local > cfg.drawSeconds ? 1 - (local - cfg.drawSeconds) / 0.9 : 1;
-          rigA = rigBase * ap * vp * fadeK;
+        var lt = local - cfg.drawSeconds;
+        if (lt <= 0.35) {
+          rigA = pk.rig * ease(Math.min(1, local / 0.55)) * fadeK;
+        } else if (lt < 0.85) {
+          rigA = pk.rig * (1 - ease((lt - 0.35) / 0.5)) * fadeK;
         }
         drawChar(st, inkA, rigA);
       }
@@ -356,6 +494,7 @@
 
     function start() {
       if (dead || paused || reduced || running) return;
+      if (!canvas.getClientRects().length) return;   // 窄屏 display:none 就别空转 rAF
       running = true; last = 0;
       raf = global.requestAnimationFrame(frame);
     }
@@ -375,6 +514,7 @@
         rz = 0;
         resize();
         if (reduced) staticFrame();
+        else if (!running) start();
       });
     }
     function onTheme() {
@@ -416,7 +556,6 @@
 
   global.FourierBackground = {
     mount: mount,
-    /* 方便直接按 URL 挂载；任何失败（404 / 网络 / JSON）都静默返回 null */
     load: function (canvas, url, options) {
       if (!global.fetch) return Promise.resolve(null);
       return global.fetch(url, { credentials: 'same-origin' })
