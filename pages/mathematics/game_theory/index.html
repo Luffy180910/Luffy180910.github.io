@@ -25,6 +25,24 @@
         <p>甲（$A$）与乙（$B$）轮流取石头，每次只能从当前队列的<strong>最前端</strong>或<strong>最后端</strong>整堆拿走一堆，由 $A$ 先手。</p>
         <p><strong>求证：</strong>先手 $A$ 存在必胜策略（总能拿到比 $B$ 更多的石头）。</p>
     </section>
+
+    <div class="proof">
+        <p><span class="proof__head">构造性证明（奇偶位染色）.</span>将 $n$ 堆石子按初始下标的奇偶性分为两组，分别记其总石子数为：</p>
+        $$S_{\text{odd}} = a_1 + a_3 + \dots + a_{n-1}, \qquad S_{\text{even}} = a_2 + a_4 + \dots + a_n$$
+        <p>由于所有石子总数 $S_{\text{odd}} + S_{\text{even}}$ 为奇数，两者必不相等，不妨设 $S_{\text{odd}} &gt; S_{\text{even}}$（若 $S_{\text{even}} &gt; S_{\text{odd}}$ 则策略完全对称）。</p>
+        <p>因为 $n$ 为偶数，初始队列的两端分别是第 $1$ 堆（奇数位）与第 $n$ 堆（偶数位）。先手 $A$ 采取如下策略：</p>
+        <ol>
+            <li>第一步，$A$ 取走最左端的 $a_1$（奇数位）。此时剩余队列为 $a_2, \dots, a_n$，两端下标均为<strong>偶数</strong>（$2$ 与 $n$）。</li>
+            <li>无论后手 $B$ 取走左端 $a_2$ 还是右端 $a_n$，$B$ 被迫拿走的必是一堆<strong>偶数位</strong>石子；且 $B$ 取走之后，新暴露出来的那一端必重新成为<strong>奇数位</strong>。</li>
+            <li>$A$ 只需紧跟着取走 $B$ 刚刚暴露出的那一端（即继续取奇数位）。如此循环往复，每轮 $A$ 都能保证只取奇数位，而把偶数位留给 $B$。</li>
+        </ol>
+        <p>游戏结束时，$A$ 恰好独占全部奇数位石子，总数为 $S_{\text{odd}}$；$B$ 仅获得全部偶数位石子，总数为 $S_{\text{even}}$。因 $S_{\text{odd}} &gt; S_{\text{even}}$，$A$ 必胜。<span class="proof__qed">&#8718;</span></p>
+    </div>
+
+    <section class="math-env math-env--subtle">
+        <span class="math-env__head"><span class="env-num">REMARK</span>为何“$n$ 为偶数”不可或缺？</span>
+        <p>若 $n$ 为奇数，初始队列两端同为奇数位，上述“强制逼迫对手取另一色”的对称性不再成立。例如 $n = 3$、石子序列为 $(1, 10, 1)$ 时，无论先手取左端还是右端的 $1$，后手都能立刻拿走中间的 $10$ 从而获胜（此时一般情形需用区间动态规划求解）。</p>
+    </section>
 </article>
 
 <script src="/assets/js/nav.js"></script>

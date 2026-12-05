@@ -1,42 +1,14 @@
 [
   {
-    "title": "Tower of Hanoi Solver",
-    "href": "/pages/blog/Hanoi/index.html"
-  },
-  {
-    "title": "数独游戏",
-    "href": "/pages/blog/Sudoku/index.html"
-  },
-  {
-    "title": "划水吐槽日记",
-    "href": "/pages/blog/daily.html"
-  },
-  {
     "title": "纪念罗伯特 W 弗洛伊德",
     "href": "/pages/blog/floyd/floyd.html"
-  },
-  {
-    "title": "Luffy danbulao",
-    "href": "/pages/blog/golden-ratio/index.html"
-  },
-  {
-    "title": "SVG Spiral Overlay",
-    "href": "/pages/blog/golden-ratio/test.html"
-  },
-  {
-    "title": "Radix",
-    "href": "/pages/blog/radix/radix.html"
   },
   {
     "title": "SEU Love Story",
     "href": "/pages/blog/seu.bbq/seu.bbq.html"
   },
   {
-    "title": "Simpson's Paradox",
-    "href": "/pages/blog/simpsons-paradox/simpsons-paradox.html"
-  },
-  {
-    "title": "What CS Majors Should Know",
+    "title": "What CS Majors Should Know（节选摘译）",
     "href": "/pages/blog/what-cs-majors-should-know.html"
   },
   {

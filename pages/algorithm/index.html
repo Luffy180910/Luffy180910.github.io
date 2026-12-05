@@ -7,6 +7,7 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/assets/site/pages/algorithm__index.css">
 </head>
 <body>
@@ -19,25 +20,32 @@
     </div>
 
     <div class="card">
-        <h2>Boids Model</h2>
+        <h2>Boids 群体智能模型</h2>
+        <p>Craig Reynolds（1986）提出的 Boids 模型表明，无需任何全局指挥者，每个个体仅依据邻域内三条简单局部转向规则，即可自发涌现出鸟群、鱼群般高度协调的宏观集群运动：</p>
         <ul>
-            <li><strong>体积排斥：</strong>每个模拟的个体都会占据一定的体积，而这些体积永远不会相交，即每个个体都会避免与最近的个体发生碰撞。</li>
-            <li><strong>速度对齐：</strong>每个个体与其近邻保持速度同步。</li>
-            <li><strong>聚集倾向：</strong>粒子不会倾向于独立行动，每个个体会尽量与附近个体靠近，以避免孤立。</li>
+            <li><strong>体积排斥（Separation）：</strong>避免与近邻个体过于拥挤或发生碰撞。</li>
+            <li><strong>速度对齐（Alignment）：</strong>使自身速度方向向邻域内个体的平均航向靠拢。</li>
+            <li><strong>聚集倾向（Cohesion）：</strong>向邻域内个体的质心位置缓慢移动，维持群体凝聚力。</li>
         </ul>
-        <img src="./boid-model/1.gif" alt="Boids simulation 1">
-        <img src="./boid-model/2.gif" alt="Boids simulation 2">
-        <img src="./boid-model/3.gif" alt="Boids simulation 3">
-        <p class="mt-lg"><a class="btn" href="./boid-model/boids-model.html">打开 Boids 演示页</a></p>
+        <img src="./boid-model/1.gif" alt="Boids 群体模拟阶段 1" loading="lazy">
+        <img src="./boid-model/2.gif" alt="Boids 群体模拟阶段 2" loading="lazy">
+        <img src="./boid-model/3.gif" alt="Boids 群体模拟阶段 3" loading="lazy">
+        <p class="mt-lg"><a class="btn" href="./boid-model/boids-model.html">打开 Boids 实时交互模拟 →</a></p>
     </div>
 
     <div class="card mt-xl">
-        <h2>Simulated Annealing</h2>
-        <img src="./TSP_simulated_annealing.gif" alt="TSP Simulated Annealing">
-        <img src="./3D_TSP——simulated_annealing.gif" alt="3D TSP Simulated Annealing">
+        <h2>模拟退火求解 2D / 3D 旅行商问题（TSP）</h2>
+        <p>旅行商问题要求在给定城市集合中寻找经过每个城市恰好一次并返回起点的最短闭合回路。模拟退火（Simulated Annealing）借用金属缓慢降温结晶的物理过程，通过 2-opt 邻域翻转扰动当前路径：若新路径总长更短（$\Delta L &lt; 0$）则直接接受；若更长（$\Delta L \ge 0$），仍以 <strong>Metropolis 概率</strong>接受劣解以跳出局部最优：</p>
+        $$P(\text{accept}) = \exp\!\left(-\frac{\Delta L}{T}\right)$$
+        <p>随着温度按几何退火调度 $T_{k+1} = \alpha T_k$（$0 &lt; \alpha &lt; 1$）逐步下降，算法从前期的全局大范围探索平滑过渡到后期的局部精细收敛：</p>
+        <img src="./TSP_simulated_annealing.gif" alt="2D TSP 模拟退火优化过程" loading="lazy">
+        <img src="./3D_TSP——simulated_annealing.gif" alt="3D TSP 模拟退火优化过程" loading="lazy">
     </div>
 </div>
 
 <script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
 </body>
 </html>

@@ -1,17 +1,57 @@
-/* What CS Majors Should Know — bilingual */
+/* What CS Majors Should Know — bilingual excerpt */
 .wrap {
   max-width: var(--container-narrow);
-  margin: 0 auto var(--space-lg);
+  margin: 0 auto var(--space-xl);
 }
 
-.english {
-  font-family: "Times New Roman", Georgia, serif;
-  font-size: 1.05rem;
+.translator-note {
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-xl);
+  border-left: 2px solid var(--accent);
+  background: var(--paper-sunken);
   color: var(--text-secondary);
-  line-height: 1.7;
+  font-size: 0.94rem;
+  line-height: 1.8;
 }
 
-.Chinese {
+.topic {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--rule);
+}
+
+.topic:first-of-type {
+  margin-top: var(--space-lg);
+  padding-top: 0;
+  border-top: none;
+}
+
+.topic h3 {
+  margin-top: var(--space-lg);
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.bi-pair {
+  margin: var(--space-md) 0 var(--space-lg);
+}
+
+.bi-pair .en {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.72;
+  margin-bottom: var(--space-xs);
+}
+
+.bi-pair .zh {
   font-size: 1rem;
   line-height: 1.9;
+  margin-top: 0;
+}
+
+.concept-list,
+.ref-list {
+  padding-left: 1.4rem;
+  line-height: 1.85;
 }

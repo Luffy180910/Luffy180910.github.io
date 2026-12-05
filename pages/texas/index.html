@@ -1,380 +1,654 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>刘烨 – 德州之神 · 真实战绩</title>
-  
-    <link rel="stylesheet" href="/assets/site/base.css">
-    <script src="/assets/js/theme.js"></script>
-    <link rel="stylesheet" href="/assets/site/pages/texas.css">
+  <title>德州概率与起手牌实验室 · Luffy's Space</title>
+  <meta name="description" content="德州扑克蒙特卡洛胜率模拟、13×13 起手牌范围热力图与底池赔率 / EV 速算实验室。">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/site/base.css">
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/site/pages/texas.css">
 </head>
 <body>
-<div class="container">
-  <!-- 头部 -->
-  <div class="header">
-    <div class="logo">♠️ GLOBAL POKER INDEX</div>
-    <div class="search">🔍 Name, Venue, Festival, etc.</div>
-    <div class="calculator">
-      <span>$</span><input type="text" placeholder="Buy-in" value="1000">
-      <span>+</span><input type="text" placeholder="Fee" value="100">
-      <span>Entries</span><input type="text" value="100">
-      <span>Place</span><input type="text" value="1">
-      <button style="background:var(--accent); color:var(--paper-raised); border:none; padding:5px 10px; border-radius:var(--radius-sm); letter-spacing:.08em; ">Calculate</button>
-    </div>
-  </div>
 
-  <!-- 个人信息 + 图表 -->
-  <div class="profile">
-    <div class="left">
-      <div class="avatar-section">
-        <div class="avatar">🎭</div>
-        <div class="info">
-          <h2>刘烨</h2>
-          <div class="title">德州之神 · The God of Texas</div>
-          <div style="display: flex; gap: 15px; margin-top: 5px;">
-            <span>🏆 Team</span> <span>📘 Facebook</span> <span>🐦 Twitter</span>
-          </div>
+<main class="wrap">
+  <header class="page-hero">
+    <span class="eyebrow">§ 4.3 · Probability &amp; Game Theory</span>
+    <h1>Texas Hold'em Equity Lab</h1>
+    <p class="subtitle">蒙特卡洛胜率模拟 · 13×13 起手牌范围热力图 · 底池赔率与期望值速算</p>
+  </header>
+
+  <!-- Module 1: Monte Carlo Equity Simulator -->
+  <section class="lab-card" aria-label="蒙特卡洛胜率模拟器">
+    <div class="lab-card__head">
+      <div>
+        <span class="lab-tag">MODULE 01</span>
+        <h2>手牌与公共牌胜率模拟</h2>
+      </div>
+      <div class="lab-actions">
+        <label class="opp-select">
+          <span>对手数</span>
+          <select id="opp-count">
+            <option value="1" selected>1 人（单挑）</option>
+            <option value="2">2 人（3人桌）</option>
+            <option value="3">3 人（4人桌）</option>
+            <option value="5">5 人（6人桌）</option>
+            <option value="8">8 人（9人满员）</option>
+          </select>
+        </label>
+        <button type="button" class="lab-btn" id="btn-random">随机发牌</button>
+        <button type="button" class="lab-btn" id="btn-clear">清空</button>
+      </div>
+    </div>
+
+    <div class="table-slots">
+      <div class="slot-group">
+        <span class="slot-label">我的手牌（必选 2 张）</span>
+        <div class="slot-row">
+          <button type="button" class="card-slot is-active" data-slot="h0" aria-label="手牌 1">?</button>
+          <button type="button" class="card-slot" data-slot="h1" aria-label="手牌 2">?</button>
         </div>
       </div>
-      <div class="nationality">🇨🇳 China · Beijing, China</div>
-      <div class="stats-grid">
-        <div class="stat-item"><span class="stat-label">GPI 世界排名</span><div class="stat-value">#1</div></div>
-        <div class="stat-item"><span class="stat-label">中国排名</span><div class="stat-value">#1</div></div>
-        <div class="stat-item"><span class="stat-label">总积分</span><div class="stat-value">2,847 pts</div></div>
-        <div class="stat-item"><span class="stat-label">最佳现金</span><div class="stat-value">$882,328</div></div>
-        <div class="stat-item"><span class="stat-label">生涯奖金</span><div class="stat-value">$4,492,439</div></div>
-      </div>
-    </div>
 
-    <div class="right">
-      <div style="display: flex; justify-content: space-between;">
-        <h3>RANKING HISTORY</h3>
-        <div class="legend"><span class="blue">GPI</span> <span class="red">POY 2026</span></div>
-      </div>
-      <div class="chart-placeholder">
-        <!-- 模拟折线图：可用 Canvas 绘制真实曲线，此处简化为占位 -->
-        <div style="width:90%; height:150px; background: var(--paper-sunken); border:1px solid var(--rule); position:relative;">
-          <svg width="100%" height="100%" viewBox="0 0 300 100" preserveAspectRatio="none">
-            <polyline points="0,80 30,60 70,30 120,45 180,20 240,35 300,15" stroke="#3498db" stroke-width="2" fill="none" />
-            <polyline points="0,70 30,65 70,50 120,60 180,40 240,55 300,30" stroke="#e74c3c" stroke-width="2" fill="none" />
-          </svg>
+      <div class="slot-group">
+        <span class="slot-label">公共牌（可选 0 / 3 / 4 / 5 张）</span>
+        <div class="slot-row">
+          <button type="button" class="card-slot" data-slot="b0" aria-label="翻牌 1">+</button>
+          <button type="button" class="card-slot" data-slot="b1" aria-label="翻牌 2">+</button>
+          <button type="button" class="card-slot" data-slot="b2" aria-label="翻牌 3">+</button>
+          <button type="button" class="card-slot" data-slot="b3" aria-label="转牌">+</button>
+          <button type="button" class="card-slot" data-slot="b4" aria-label="河牌">+</button>
         </div>
       </div>
-      <div style="display: flex; gap: 20px; justify-content: space-around;">
-        <div>🏆 #12 for 2 weeks</div><div>📊 #124</div><div>💯 #33</div><div>💰 #91</div>
+    </div>
+
+    <!-- 52-Card Picker -->
+    <div class="deck-picker" id="deck-picker" aria-label="52 张扑克牌选择器"></div>
+
+    <!-- Simulation Output -->
+    <div class="equity-result">
+      <div class="equity-metrics">
+        <div class="metric">
+          <span class="metric__label">总权益 Equity</span>
+          <strong class="metric__val metric__val--accent" id="res-equity">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric__label">净胜率 Win</span>
+          <strong class="metric__val" id="res-win">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric__label">平局率 Tie</span>
+          <strong class="metric__val" id="res-tie">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric__label">当前成牌 / 样本</span>
+          <strong class="metric__val metric__val--sm" id="res-hand">请选择 2 张手牌</strong>
+        </div>
       </div>
+
+      <div class="equity-bar" aria-hidden="true">
+        <div class="equity-bar__win" id="bar-win" style="width:0%"></div>
+        <div class="equity-bar__tie" id="bar-tie" style="width:0%"></div>
+      </div>
+
+      <div class="dist-grid" id="hand-dist"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- 比赛结果表格（真实数据） -->
-  <div class="tournament-table">
-    <h3>🏆 刘烨的比赛结果 (2025-2026)</h3>
-    <div class="table-header">
-      <span>日期</span>
-      <span>赛事</span>
-      <span>买入</span>
-      <span>名次</span>
-      <span>奖金</span>
+  <!-- Module 2: 13x13 Starting Hand Range Heatmap -->
+  <section class="lab-card mt-xl" aria-label="13×13 起手牌范围热力图">
+    <div class="lab-card__head">
+      <div>
+        <span class="lab-tag">MODULE 02</span>
+        <h2>13×13 起手牌范围热力图</h2>
+      </div>
+      <span class="lab-hint" id="matrix-hover">点击任意格子，直接载入上方胜率模拟器（右上同花 s · 对角对子 · 左下杂色 o）</span>
     </div>
 
-    <div id="results-container">
-      <!-- 由 JavaScript 动态生成表格行，确保数据完整 -->
+    <div class="range-legend">
+      <span class="legend-chip tier-5">顶级 Premium</span>
+      <span class="legend-chip tier-4">强牌 Strong</span>
+      <span class="legend-chip tier-3">可玩 Playable</span>
+      <span class="legend-chip tier-2">投机 Speculative</span>
+      <span class="legend-chip tier-1">边缘 Marginal</span>
     </div>
-  </div>
 
+    <div class="range-matrix" id="range-matrix" role="grid" aria-label="169 种德州起手牌矩阵"></div>
+  </section>
 
-</div>
+  <!-- Module 3: Pot Odds & EV Calculator -->
+  <section class="lab-card mt-xl" aria-label="底池赔率与期望值速算器">
+    <div class="lab-card__head">
+      <div>
+        <span class="lab-tag">MODULE 03</span>
+        <h2>底池赔率与期望值（Pot Odds &amp; EV）</h2>
+      </div>
+      <span class="lab-hint">自动同步上方模拟胜率，也可手动拖动试算</span>
+    </div>
 
+    <div class="ev-formula">
+      $$E_{\min} = \frac{C}{P + C}, \qquad \text{EV}_{\text{call}} = E \cdot (P + C) - C = E \cdot P - (1 - E) \cdot C$$
+    </div>
+
+    <div class="ev-inputs">
+      <label class="ev-field">
+        <span>当前底池 $P$（含对手下注）</span>
+        <input type="number" id="ev-pot" min="1" step="10" value="150">
+      </label>
+      <label class="ev-field">
+        <span>我需跟注 $C$</span>
+        <input type="number" id="ev-call" min="1" step="10" value="50">
+      </label>
+      <label class="ev-field">
+        <span>估计胜率 $E$：<strong><output id="ev-eq-label">35.0%</output></strong></span>
+        <input type="range" id="ev-eq" min="0" max="100" step="0.5" value="35">
+      </label>
+    </div>
+
+    <div class="ev-output">
+      <div class="ev-stat">
+        <span>盈亏平衡胜率 $E_{\min}$</span>
+        <strong id="out-breakeven">25.0%</strong>
+      </div>
+      <div class="ev-stat">
+        <span>底池赔率</span>
+        <strong id="out-odds">3.0 : 1</strong>
+      </div>
+      <div class="ev-stat">
+        <span>跟注期望值 $\text{EV}_{\text{call}}$</span>
+        <strong id="out-ev">+20.0</strong>
+      </div>
+      <div class="ev-verdict" id="out-verdict">+EV · 数学上值得跟注</div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
 <script>
-  // 将你提供的原始数据以字符串形式嵌入（经过整理，保留关键字段）
-  const rawData = `Asian Poker Tour - APT Jeju Classic 2026Jeju, South Korea 
-Pot Limit Omaha Hi Lo - 5 Card (Event #97)
-Feb 8, 2026 Landing Casino	₩700,000	5th	42	₩2,180,000	42.82 pts	42.82 pts
-No Limit Hold'em - High Roller (Event #52)
-Feb 4 - 5, 2026 Landing Casino	₩5,000,000	1st	174	₩174,770,000	337.42 pts	337.42 pts
-King Poker Cup SeriesJeju, South Korea 
-No Limit Hold'em - King's Debut Opener
-Jan 11, 2026 Landing Casino	$4,700 + 300	7th	362	$52,700	248.80 pts	248.80 pts
-K Poker CupJeju, South Korea 
-No Limit Hold'em - Fun Game - Flip Out
-Jan 6, 2026 Landing Casino	₩200,000	4th	304	₩3,560,000	68.08 pts	68.08 pts
-World Series of Poker - WSOP Paradise 2025Paradise Island, Bahamas 
-+ 1,000 No Limit Hold'em - The Closer Turbo Bounty (Bracelet Event #15)
-Dec 16 - 17, 2025 Atlantis Resort & Casino	$1,500 + 250	74th	509	$3,200	93.29 pts	—
-No Limit Hold'em - Daily Deepstack Turbo
-Dec 13, 2025 Atlantis Resort & Casino	$2,000 + 200	20th	213	$5,000	113.77 pts	—
-+1,250 No Limit Hold'em - WSOP Super Circuit Mystery Bounty (Bracelet Event #1)
-Dec 4, 2025 Atlantis Resort & Casino	$1,250 + 250	144th	2,396	$3,300	114.01 pts	—
-World Poker Tour - WPT Seminole Hard Rock Rock 'n' Roll Poker Open (RRPO)Hollywood, FL, United States 
-Pot Limit Omaha - Deep Stack (Event #47)
-Dec 1, 2025 Seminole Hard Rock Hotel & Casino	$3,000	4th	62	$15,350	141.04 pts	—
-No Limit Hold'em - WPT Championship (Event #32)
-Nov 28 - Dec 3, 2025 Seminole Hard Rock Hotel & Casino	$3,500	29th	1,224	$23,200	210.46 pts	—
-Jeju Poker Festival ft. RDPT, WPT Prime Korea, & K Poker CupJeju, South Korea 
-No Limit Hold'em - Red Dragon Prestige High Roller
-Nov 11 - 12, 2025 Landing Casino	₩5,460,000 + 540,000	32nd	232	₩12,900,000	123.28 pts	—
-No Limit Hold'em - Hyper Turbo High Roller
-Nov 7, 2025 Landing Casino	₩1,800,000 + 200,000	1st	71	₩36,188,000	185.20 pts	—
-Big O (5 Cards Pot Limit Omaha - HI/LO)
-Nov 6, 2025 Landing Casino	₩688,000 + 112,000	1st	37	₩8,748,000	82.91 pts	—
-No Limit Hold'em - Baby Dragon
-Nov 6 - 8, 2025 Landing Casino	₩1,350,000 + 150,000	80th	794	₩3,190,000	82.18 pts	—
-Pot Limit Omaha
-Nov 1, 2025 Landing Casino	₩688,000 + 112,000	1st	10	₩3,965,000	—	—
-WSOP International Circuit - WSOPC CyprusKyrenia, Cyprus 
-No Limit Hold'em - Hyper Turbo
-Oct 17, 2025 Merit Royal Hotel & Casino	$2,200	2nd	61	$29,300	162.37 pts	—
-No Limit Hold'em - Hyper Turbo
-Oct 14, 2025 Merit Royal Hotel & Casino	$1,100	9th	109	$2,572	89.72 pts	—
-+ 1,000 No Limit Hold'em - Mystery Bounty (Event #5)
-Oct 13 - 15, 2025 Merit Royal Hotel & Casino	$2,300	119th	701	$4,000	98.91 pts	—
-No Limit Hold'em - Mini Main Event (Event #3)
-Oct 11 - 14, 2025 Merit Royal Hotel & Casino	$2,200	82nd	1,257	$4,700	127.55 pts	—
-No Limit Hold'em - Opener (Event #1)
-Oct 9 - 10, 2025 Merit Royal Hotel & Casino	$1,650	60th	319	$3,000	86.05 pts	—
-World Series of Poker Europe - WSOPE 2025Rozvadov, Czech Republic 
-No Limit Hold'em - Closer (Bracelet Event #15)
-Oct 4 - 9, 2025 Kings Casino	€1,000	58th	645	€3,275	90.15 pts	—
-Pot Limit Omaha (Bracelet Event #8)
-Sep 27 - 29, 2025 Kings Casino	€5,000	1st	200	€213,600	403.70 pts	—
-Pot Limit Omaha - 8-Max (Bracelet Event #3)
-Sep 18 - 23, 2025 Kings Casino	€1,000	26th	811	€4,640	128.40 pts	—
-+ 500 No Limit Hold'em - Bounty Hunter Opener (Bracelet Event #1)
-Sep 17 - 19, 2025 Kings Casino	€700	27th	525	€1,635	89.69 pts	—
-Triton Poker Super High Roller Series Jeju II by WPT GlobalJeju, South Korea 
-No Limit Hold'em - Triton 8-Handed (Event #2)
-Sep 10 - 11, 2025 Landing Casino	$30,000 + 1,800	2nd	183	$882,328	406.55 pts	—
-Triton One JejuJeju, South Korea 
-No Limit Hold'em - Triton One NLHE 8-Handed (Event #13)
-Sep 6, 2025 Landing Casino	$1,840 + 160	19th	132	$3,200	98.10 pts	—
-+ 4,500 No Limit Hold'em - Triton One Mystery Bounty 8-Handed (Event #5)
-Sep 4 - 5, 2025 Landing Casino	$4,332 + 1,168	25th	273	$10,400	148.37 pts	—
-Asian Poker Tour - APT IncheonIncheon, South Korea 
-No Limit Hold'em - APT High Roller (Event #83)
-Aug 9 - 10, 2025 Paradise City Incheon	₩5,000,000	18th	245	₩12,330,000	106.81 pts	—
-No Limit Triple Draw Mix - Hyper Turbo (Event #39)
-Aug 4, 2025 Paradise City Incheon	₩400,000	5th	31	₩940,000	—	—
-Pot Limit Omaha Hi/Low - Masters (Event #30)
-Aug 4, 2025 Paradise City Incheon	₩1,500,000	5th	42	₩4,900,000	60.00 pts	—
-Pot Limit Omaha - Masters (Event #20)
-Aug 3, 2025 Paradise City Incheon	₩1,500,000	1st	48	₩19,598,000	108.01 pts	—
-Pot Limit Omaha - High Roller (Event #11)
-Aug 2, 2025 Paradise City Incheon	₩3,000,000	2nd	21	₩18,102,000	—	—
-Pot Limit Omaha - Turbo (Event #4)
-Aug 1, 2025 Paradise City Incheon	₩500,000	1st	29	₩4,400,464	—	—
-56th World Series of Poker - WSOP 2025Las Vegas, NV, United States 
-No Limit Hold'em - The Closer (Bracelet Event #97)
-Jul 14 - 16, 2025 Bally's Casino	$1,500	305th	4,297	$3,710	70.40 pts	—
-Pot Limit Omaha - 6-Handed (Bracelet Event #91)
-Jul 10 - 12, 2025 Bally's Casino	$1,500	21st	1,384	$12,730	139.93 pts	—
-No Limit Hold'em - Lucky 7's 7-Handed (Bracelet Event #90)
-Jul 10 - 14, 2025 Bally's Casino	$777	554th	8,012	$1,893	43.80 pts	—
-+ 300 Pot Limit Omaha - Mystery Bounty (Bracelet Event #86)
-Jul 8 - 11, 2025 Bally's Casino	$700	229th	5,284	$2,210	51.07 pts	—
-The Wynn Summer ClassicLas Vegas, NV, United States 
-No Limit Hold'em - Turbo
-Jul 2, 2025 Wynn Las Vegas	$1,100	38th	304	$2,212	59.75 pts	—
-56th World Series of Poker - WSOP 2025Las Vegas, NV, United States 
-+ 3,000 No Limit Hold'em - Super Turbo Bounty (Bracelet Event #72)
-Jun 27, 2025 Bally's Casino	$7,000	84th	809	$13,581	113.52 pts	—
-No Limit Hold'em (Bracelet Event #68)
-Jun 25 - 28, 2025 Bally's Casino	$3,000	226th	2,338	$6,310	93.21 pts	—
-No Limit Hold'em - 6-Handed (Bracelet Event #62)
-Jun 23 - 26, 2025 Bally's Casino	$5,000	9th	1,168	$83,095	255.45 pts	—
-The Wynn Summer ClassicLas Vegas, NV, United States 
-No Limit Hold'em - Turbo
-Jun 21, 2025 Wynn Las Vegas	$1,100	5th	189	$11,213	99.89 pts	—
-56th World Series of Poker - WSOP 2025Las Vegas, NV, United States 
-No Limit Hold'em - Freezeout (Bracelet Event #52)
-Jun 17, 2025 Bally's Casino	$1,500	229th	2,320	$3,173	73.14 pts	—
-World Series of Poker - WSOP Online at WSOP.com (MI/NJ/NV/PA)Online, International
-No Limit Hold'em - 6-Max (ONLINE Event #10)
-Jun 15, 2025 WSOP.com	$1,000	134th	 	$1,694	—	—
-Venetian DeepStack Championship Poker SeriesLas Vegas, NV, United States 
-+ 500 Pot Limit Big O Monster Bounty (Event #46)
-Jun 15, 2025 The Venetian Resort Hotel Casino	$1,100	24th	185	$2,575	59.17 pts	—
-World Series of Poker - WSOP Online at WSOP.com (MI/NJ/NV/PA)Online, International
-Pot Limit Omaha - PLOSSUS PKO 6-Max (ONLINE Event #9)
-Jun 14, 2025 WSOP.com	$400	247th	 	$414	—	—
-56th World Series of Poker - WSOP 2025Las Vegas, NV, United States 
-Pot Limit Omaha 8 or Better 8-Handed (Bracelet Event #36)
-Jun 10 - 13, 2025 Bally's Casino	$10,000	49th	386	$20,262	116.12 pts	—
-No Limit Hold'em - Deepstack - 8-Handed (Bracelet Event #31)
-Jun 9 - 10, 2025 Bally's Casino	$800	528th	4,481	$1,647	45.08 pts	—
-Pot Limit Omaha Double Board Bomb Pot - 8-Handed (Bracelet Event #24)
-Jun 6 - 8, 2025 Bally's Casino	$1,500	162nd	1,452	$3,027	70.64 pts	—
-Pot Limit Omaha Hi-Lo 8 or Better - 8-Handed (Bracelet Event #21)
-Jun 4 - 6, 2025 Bally's Casino	$1,500	38th	1,176	$6,773	106.48 pts	—
-World Series of Poker - WSOP Online at WSOP.com (MI/NJ/NV/PA)Online, International
-No Limit Hold'em - Mystery Bounty (ONLINE Event #2)
-Jun 1, 2025 WSOP.com	$555	267th	 	$853	—	—
-56th World Series of Poker - WSOP 2025Las Vegas, NV, United States 
-No Limit Hold'em - 8-Handed (Bracelet Event #3)
-May 28 - 31, 2025 Bally's Casino	$5,000	4th	693	$191,550	279.34 pts	—
-+ 300 No Limit Hold'em - Mystery Millions (Bracelet Event #1)
-May 27 - Jun 2, 2025 Bally's Casino	$700	839th	19,654	$2,130	37.87 pts	—
-The Lord Poker Tournament - TLPT JejuJeju, South Korea 
-No Limit Hold'em - TLPT Super High Roller Series AA Poker (Event #12)
-May 20, 2025 Landing Casino	$25,000	4th	15	$35,000	—	—
-No Limit Hold'em - TLPT Circuit Main Event (Event #2)
-May 13 - 16, 2025 Landing Casino	$500	27th	505	$6,900	43.53 pts	—
-Asia Pacific Poker Tour - APPT CambodiaPhnom Penh, Cambodia 
-No Limit Hold'em - High Roller Hyper Turbo (Event #56)
-May 10, 2025 NagaWorld Integrated Resort	$2,000	2nd	16	$3,383	—	—
-No Limit Hold'em - 20/15/10 (Event #51)
-May 10, 2025 NagaWorld Integrated Resort	$270	2nd	64	$3,196	37.42 pts	—
-No Limit Hold'em - APPT Main Event (Event #40)
-May 8 - 13, 2025 NagaWorld Integrated Resort	$1,750	44th	643	$3,572	86.92 pts	—
-No Limit Hold'em - APPT Super High Roller (Event #31)
-May 7 - 8, 2025 NagaWorld Integrated Resort	$10,000	2nd	7	$23,052	—	—
-No Limit Hold'em - APPT National (Event #19)
-May 5 - 8, 2025 NagaWorld Integrated Resort	$1,000	40th	309	$1,597	56.42 pts	—
-No Limit Hold'em - Warm-Up High Roller (Event #2)
-May 2, 2025 NagaWorld Integrated Resort	$1,500	2nd	14	$5,622	—	—
-Korea Poker Cup Series 2025Jeju, South Korea 
-No Limit Hold'em - High Roller
-Apr 12 - 13, 2025 Landing Casino	₩6,000,000	7th	109	₩20,300,000	116.21 pts	—
-Pot Limit Omaha - PLO High
-Apr 8, 2025 Landing Casino	₩600,000	1st	36	₩6,707,000	40.83 pts	—
-No Limit Hold'em - Main Event
-Apr 8 - 13, 2025 Landing Casino	₩1,240,000	72nd	1,228	₩3,570,000	65.23 pts	—
-No Limit Hold'em - Fun Game - Win The Button
-Apr 7, 2025 Landing Casino	₩300,000	1st	28	₩2,754,000	—	—
-No Limit Hold'em - Single Day High Roller
-Apr 7, 2025 Landing Casino	₩2,500,000	12th	79	₩5,000,000	68.69 pts	—
-MPT Macau Poker Open 2025Cotai, Macau 
-No Limit Hold'em - MPT Macau Poker Open Main Event
-Mar 20 - 23, 2025 MGM COTAI	HK$7,505 + 1,375	28th	1,293	HK$43,320	109.44 pts	—
-Triton Poker Super High Roller Series JejuJeju, South Korea 
-No Limit Hold'em - 8 Handed (Event #5)
-Mar 1, 2025 Landing Casino	$30,000	3rd	252	$737,000	296.20 pts	—
-No Limit Hold'em - 8 Handed (Event #2)
-Feb 27 - 28, 2025 Landing Casino	$20,000	16th	348	$76,000	182.54 pts	—
-Poker Dream 16 - JejuJeju, South Korea 
-Pot Limit Omaha - Turbo (Event #43)
-Feb 24, 2025 Landing Casino	₩500,000	1st	21	₩3,850,000	—	—
-No Limit Hold'em - Superstack (Event #31)
-Feb 22 - 23, 2025 Landing Casino	₩1,200,000	24th	203	₩2,010,000	54.15 pts	—
-Pot Limit Omaha - Hi-Lo - 5 Card (Big O) - Turbo (Event #25)
-Feb 20, 2025 Landing Casino	₩500,000	3rd	25	₩1,770,000	—	—
-No Limit Hold'em - Super High Roller (Event #24)
-Feb 20 - 22, 2025 Landing Casino	₩14,500,000	2nd	123	₩276,500,000	124.11 pts	—
-+ 1,700,000 No Limit Hold'em - Mystery Bounty High Roller (Event #17)
-Feb 19, 2025 Landing Casino	₩4,300,000	21st	159	₩6,700,000	45.55 pts	—
-No Limit Hold'em - Main Event (Event #3)
-Feb 15 - 21, 2025 Landing Casino	₩1,600,000	72nd	1,384	₩4,720,000	41.99 pts	—
-+ 240,000 No Limit Hold'em - Mystery Bounty (Event #1)
-Feb 15 - 17, 2025 Landing Casino	₩570,000	3rd	494	₩18,550,000	35.03 pts	—`;
+(function () {
+  'use strict';
 
-  // 解析函数：将原始文本转换为行数据
-  function parseRawData(text) {
-    const lines = text.split('\n').filter(l => l.trim() !== '');
-    const results = [];
-    let currentSeries = null;
-    let currentEvent = null;
+  var RANKS = ['2','3','4','5','6','7','8','9','T','J','Q','K','A'];
+  var SUITS = [
+    { sym: '♠', cls: 'suit-s' },
+    { sym: '♥', cls: 'suit-h' },
+    { sym: '♦', cls: 'suit-d' },
+    { sym: '♣', cls: 'suit-c' }
+  ];
+  var HAND_NAMES = [
+    '高牌', '一对', '两对', '三条', '顺子',
+    '同花', '葫芦', '四条', '同花顺'
+  ];
 
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
+  // Straight bitmasks (bit 12 = A .. bit 0 = 2)
+  var STRAIGHT_MASKS = [
+    [0x1F00, 12], [0x0F80, 11], [0x07C0, 10], [0x03E0, 9], [0x01F0, 8],
+    [0x00F8, 7],  [0x007C, 6],  [0x003E, 5],  [0x001F, 4], [0x100F, 3]
+  ];
 
-      // 检测系列赛行（通常包含地点和国家，且后面几行是具体比赛）
-      if (line.match(/[A-Za-z\s\-]+\d*[A-Za-z\s,]+(South Korea|Bahamas|United States|Cyprus|Czech Republic|Cambodia|Macau|Online)/)) {
-        currentSeries = line.replace(/\s+/g, ' ').trim();
-        continue;
-      }
-
-      // 检测具体赛事行（通常以No Limit Hold'em / Pot Limit Omaha等开头）
-      if (line.match(/^(No Limit|Pot Limit|Big O|\+ \d|Mixed|NLH|PLO)/i) && !line.match(/^\d/)) {
-        currentEvent = line.replace(/\s+/g, ' ').trim();
-        continue;
-      }
-
-      // 检测数据行（包含日期和买入）
-      if (line.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s\d{1,2},?\s\d{4}/)) {
-        // 提取数据字段
-        const parts = line.split('\t');
-        if (parts.length >= 5) {
-          const datePart = parts[0].trim();
-          // 提取日期（只取第一个日期，忽略范围）
-          const dateMatch = datePart.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})/);
-          let dateStr = '';
-          if (dateMatch) {
-            const month = dateMatch[1];
-            const day = dateMatch[2].padStart(2, '0');
-            // 从 datePart 中提取年份
-            const yearMatch = datePart.match(/\d{4}/);
-            const year = yearMatch ? yearMatch[0] : '2025';
-            dateStr = `${month} ${day}, ${year}`;
-          } else {
-            dateStr = datePart; // fallback
-          }
-
-          const buyinRaw = parts[1].trim();
-          // 移除 + 额外部分，只取基础买入
-          let buyin = buyinRaw.split('+')[0].trim();
-          // 如果包含空格（如 "$4,700 + 300"），取第一部分
-          if (buyin.includes(' ')) buyin = buyin.split(' ')[0];
-
-          const placeRaw = parts[2].trim();
-          const place = placeRaw.replace(/(st|nd|rd|th)/g, ''); // 移除序数后缀
-
-          const prizeRaw = parts[4] ? parts[4].trim() : '';
-          let prize = prizeRaw;
-          // 如果奖金包含多段，取第一段
-          if (prize.includes(' ')) prize = prize.split(' ')[0];
-
-          // 构造赛事名称：系列赛 + 具体赛事（简化）
-          let eventName = '';
-          if (currentSeries && currentEvent) {
-            // 提取系列赛的核心名称，例如 "Asian Poker Tour - APT Jeju Classic 2026" -> "APT Jeju Classic"
-            let seriesCore = currentSeries.replace(/\d{4}/, '').replace(/[-,]/g, ' ').replace(/\s+/g, ' ').trim();
-            // 移除常见后缀
-            seriesCore = seriesCore.replace(/(South Korea|Bahamas|United States|Cyprus|Czech Republic|Cambodia|Macau|Online)$/i, '').trim();
-            // 取前几个词
-            const words = seriesCore.split(' ');
-            if (words.length > 4) seriesCore = words.slice(0,4).join(' ');
-            eventName = seriesCore + ' · ' + currentEvent;
-          } else {
-            eventName = currentEvent || 'Unknown Event';
-          }
-
-          results.push({
-            date: dateStr,
-            event: eventName,
-            buyin: buyin,
-            place: place,
-            prize: prize
-          });
-        }
+  function topStraight(mask) {
+    for (var i = 0; i < STRAIGHT_MASKS.length; i++) {
+      if ((mask & STRAIGHT_MASKS[i][0]) === STRAIGHT_MASKS[i][0]) {
+        return STRAIGHT_MASKS[i][1];
       }
     }
-    return results;
+    return -1;
   }
 
-  const rows = parseRawData(rawData);
+  function topNBits(mask, n) {
+    var score = 0;
+    var found = 0;
+    for (var r = 12; r >= 0 && found < n; r--) {
+      if (mask & (1 << r)) {
+        score = (score << 4) | r;
+        found++;
+      }
+    }
+    return score;
+  }
 
-  // 渲染到表格
-  const container = document.getElementById('results-container');
-  rows.forEach(r => {
-    const rowDiv = document.createElement('div');
-    rowDiv.className = 'table-row';
-    rowDiv.innerHTML = `
-      <span>${r.date}</span>
-      <span>${r.event}</span>
-      <span>${r.buyin}</span>
-      <span>${r.place}</span>
-      <span>${r.prize}</span>
-    `;
-    container.appendChild(rowDiv);
+  // Exact 5-to-7 card evaluator: returns comparable integer score
+  function evalCards(cards) {
+    var rc = [0,0,0,0,0,0,0,0,0,0,0,0,0];
+    var sc = [0,0,0,0];
+    var sm = [0,0,0,0];
+    var allMask = 0;
+
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var r = c >> 2;
+      var s = c & 3;
+      rc[r]++;
+      sc[s]++;
+      sm[s] |= (1 << r);
+      allMask |= (1 << r);
+    }
+
+    var flushSuit = -1;
+    for (var sIdx = 0; sIdx < 4; sIdx++) {
+      if (sc[sIdx] >= 5) { flushSuit = sIdx; break; }
+    }
+
+    if (flushSuit !== -1) {
+      var sfHigh = topStraight(sm[flushSuit]);
+      if (sfHigh !== -1) return (8 << 20) | sfHigh;
+    }
+
+    var quad = -1, trip1 = -1, trip2 = -1, pair1 = -1, pair2 = -1;
+    for (var rIdx = 12; rIdx >= 0; rIdx--) {
+      var cnt = rc[rIdx];
+      if (cnt === 4) { quad = rIdx; }
+      else if (cnt === 3) {
+        if (trip1 === -1) trip1 = rIdx;
+        else if (trip2 === -1) trip2 = rIdx;
+      } else if (cnt === 2) {
+        if (pair1 === -1) pair1 = rIdx;
+        else if (pair2 === -1) pair2 = rIdx;
+      }
+    }
+
+    if (quad !== -1) {
+      var qk = topNBits(allMask & ~(1 << quad), 1);
+      return (7 << 20) | (quad << 16) | (qk << 12);
+    }
+
+    if (trip1 !== -1 && (trip2 !== -1 || pair1 !== -1)) {
+      var fhPair = trip2 > pair1 ? trip2 : pair1;
+      return (6 << 20) | (trip1 << 16) | (fhPair << 12);
+    }
+
+    if (flushSuit !== -1) {
+      return (5 << 20) | topNBits(sm[flushSuit], 5);
+    }
+
+    var stHigh = topStraight(allMask);
+    if (stHigh !== -1) {
+      return (4 << 20) | stHigh;
+    }
+
+    if (trip1 !== -1) {
+      var tk = topNBits(allMask & ~(1 << trip1), 2);
+      return (3 << 20) | (trip1 << 16) | (tk << 8);
+    }
+
+    if (pair1 !== -1 && pair2 !== -1) {
+      var p2k = topNBits(allMask & ~((1 << pair1) | (1 << pair2)), 1);
+      return (2 << 20) | (pair1 << 16) | (pair2 << 12) | (p2k << 8);
+    }
+
+    if (pair1 !== -1) {
+      var p1k = topNBits(allMask & ~(1 << pair1), 3);
+      return (1 << 20) | (pair1 << 16) | (p1k << 4);
+    }
+
+    return topNBits(allMask, Math.min(5, cards.length));
+  }
+
+  // State
+  var SLOT_ORDER = ['h0','h1','b0','b1','b2','b3','b4'];
+  var slots = { h0: null, h1: null, b0: null, b1: null, b2: null, b3: null, b4: null };
+  var activeSlot = 'h0';
+
+  var slotBtns = {};
+  SLOT_ORDER.forEach(function (id) {
+    slotBtns[id] = document.querySelector('[data-slot="' + id + '"]');
   });
 
-  // 如果解析结果很少，显示提示（但应该很多）
-  if (rows.length === 0) {
-    container.innerHTML = '<div style="padding:20px; text-align:center;">未能解析数据，请检查原始格式</div>';
-  } else {
-    console.log(`成功解析 ${rows.length} 条记录`);
+  var deckEl = document.getElementById('deck-picker');
+  var oppEl = document.getElementById('opp-count');
+  var resEquity = document.getElementById('res-equity');
+  var resWin = document.getElementById('res-win');
+  var resTie = document.getElementById('res-tie');
+  var resHand = document.getElementById('res-hand');
+  var barWin = document.getElementById('bar-win');
+  var barTie = document.getElementById('bar-tie');
+  var distEl = document.getElementById('hand-dist');
+
+  var evPot = document.getElementById('ev-pot');
+  var evCall = document.getElementById('ev-call');
+  var evEq = document.getElementById('ev-eq');
+  var evEqLabel = document.getElementById('ev-eq-label');
+  var outBreakeven = document.getElementById('out-breakeven');
+  var outOdds = document.getElementById('out-odds');
+  var outEv = document.getElementById('out-ev');
+  var outVerdict = document.getElementById('out-verdict');
+
+  function formatCardHTML(c) {
+    var r = RANKS[c >> 2];
+    var s = SUITS[c & 3];
+    return '<span class="' + s.cls + '">' + r + s.sym + '</span>';
   }
+
+  function usedSet() {
+    var set = {};
+    SLOT_ORDER.forEach(function (id) {
+      if (slots[id] !== null) set[slots[id]] = true;
+    });
+    return set;
+  }
+
+  function renderDeck() {
+    var used = usedSet();
+    var html = '';
+    for (var s = 0; s < 4; s++) {
+      html += '<div class="deck-row">';
+      for (var r = 12; r >= 0; r--) {
+        var cid = (r << 2) | s;
+        var dis = used[cid] ? ' disabled' : '';
+        html += '<button type="button" class="deck-card ' + SUITS[s].cls + '"' + dis + ' data-card="' + cid + '">' + RANKS[r] + SUITS[s].sym + '</button>';
+      }
+      html += '</div>';
+    }
+    deckEl.innerHTML = html;
+  }
+
+  function renderSlots() {
+    SLOT_ORDER.forEach(function (id) {
+      var btn = slotBtns[id];
+      var val = slots[id];
+      btn.classList.toggle('is-active', id === activeSlot);
+      btn.classList.toggle('is-filled', val !== null);
+      if (val !== null) {
+        btn.innerHTML = formatCardHTML(val);
+      } else {
+        btn.textContent = id.charAt(0) === 'h' ? '?' : '+';
+      }
+    });
+  }
+
+  function nextEmptySlot(afterId) {
+    var start = SLOT_ORDER.indexOf(afterId);
+    for (var i = 1; i <= SLOT_ORDER.length; i++) {
+      var id = SLOT_ORDER[(start + i) % SLOT_ORDER.length];
+      if (slots[id] === null) return id;
+    }
+    return afterId;
+  }
+
+  function runSimulation() {
+    if (slots.h0 === null || slots.h1 === null) {
+      resEquity.textContent = '—';
+      resWin.textContent = '—';
+      resTie.textContent = '—';
+      resHand.textContent = '请选择 2 张手牌';
+      barWin.style.width = '0%';
+      barTie.style.width = '0%';
+      distEl.innerHTML = '';
+      return;
+    }
+
+    var hero = [slots.h0, slots.h1];
+    var board = [];
+    ['b0','b1','b2','b3','b4'].forEach(function (id) {
+      if (slots[id] !== null) board.push(slots[id]);
+    });
+
+    var opps = parseInt(oppEl.value, 10) || 1;
+    var used = usedSet();
+    var deck = [];
+    for (var c = 0; c < 52; c++) {
+      if (!used[c]) deck.push(c);
+    }
+
+    var needBoard = 5 - board.length;
+    var needTotal = needBoard + opps * 2;
+    var trials = 3000;
+    var wins = 0;
+    var ties = 0;
+    var eqSum = 0;
+    var catCounts = [0,0,0,0,0,0,0,0,0];
+
+    var hero7 = new Array(7);
+    var opp7 = new Array(7);
+    hero7[0] = hero[0];
+    hero7[1] = hero[1];
+
+    for (var t = 0; t < trials; t++) {
+      // Partial Fisher-Yates shuffle for only needTotal cards
+      for (var k = 0; k < needTotal; k++) {
+        var j = k + Math.floor(Math.random() * (deck.length - k));
+        var tmp = deck[k];
+        deck[k] = deck[j];
+        deck[j] = tmp;
+      }
+
+      var bIdx = 0;
+      for (var bi = 0; bi < board.length; bi++) {
+        hero7[2 + bIdx] = board[bi];
+        opp7[2 + bIdx] = board[bi];
+        bIdx++;
+      }
+      for (var nb = 0; nb < needBoard; nb++) {
+        hero7[2 + bIdx] = deck[nb];
+        opp7[2 + bIdx] = deck[nb];
+        bIdx++;
+      }
+
+      var hScore = evalCards(hero7);
+      catCounts[hScore >> 20]++;
+
+      var bestOpp = -1;
+      var tieCount = 0;
+      for (var o = 0; o < opps; o++) {
+        opp7[0] = deck[needBoard + o * 2];
+        opp7[1] = deck[needBoard + o * 2 + 1];
+        var oScore = evalCards(opp7);
+        if (oScore > bestOpp) bestOpp = oScore;
+        if (oScore === hScore) tieCount++;
+      }
+
+      if (hScore > bestOpp) {
+        wins++;
+        eqSum += 1;
+      } else if (hScore === bestOpp) {
+        ties++;
+        eqSum += 1 / (tieCount + 1);
+      }
+    }
+
+    var winPct = (wins / trials) * 100;
+    var tiePct = (ties / trials) * 100;
+    var eqPct = (eqSum / trials) * 100;
+
+    resEquity.textContent = eqPct.toFixed(1) + '%';
+    resWin.textContent = winPct.toFixed(1) + '%';
+    resTie.textContent = tiePct.toFixed(1) + '%';
+    barWin.style.width = winPct.toFixed(1) + '%';
+    barTie.style.width = tiePct.toFixed(1) + '%';
+
+    var curCards = hero.concat(board);
+    var curCat = evalCards(curCards) >> 20;
+    resHand.textContent = HAND_NAMES[curCat] + ' · ' + trials + ' 次模拟';
+
+    // Sync EV slider
+    evEq.value = Math.round(eqPct * 2) / 2;
+    updateEV();
+
+    // Render final hand distribution
+    var distHtml = '';
+    for (var h = 8; h >= 0; h--) {
+      var pct = (catCounts[h] / trials) * 100;
+      if (pct < 0.1) continue;
+      distHtml +=
+        '<div class="dist-item">' +
+          '<span class="dist-name">' + HAND_NAMES[h] + '</span>' +
+          '<div class="dist-track"><div class="dist-fill" style="width:' + Math.min(100, pct).toFixed(1) + '%"></div></div>' +
+          '<span class="dist-pct">' + pct.toFixed(1) + '%</span>' +
+        '</div>';
+    }
+    distEl.innerHTML = distHtml;
+  }
+
+  // Chen formula score -> 1..5 tier for 13x13 matrix
+  function chenScore(r1, r2, suited) {
+    var hi = Math.max(r1, r2);
+    var lo = Math.min(r1, r2);
+    var baseMap = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 10];
+    var score = baseMap[hi];
+    if (hi === lo) {
+      score = Math.max(5, score * 2);
+    } else {
+      if (suited) score += 2;
+      var gap = hi - lo - 1;
+      if (gap === 1) score -= 1;
+      else if (gap === 2) score -= 2;
+      else if (gap === 3) score -= 4;
+      else if (gap >= 4) score -= 5;
+      if (gap <= 1 && hi < 10) score += 1;
+    }
+    return score;
+  }
+
+  function scoreToTier(score) {
+    if (score >= 10) return 5;
+    if (score >= 7.5) return 4;
+    if (score >= 5.5) return 3;
+    if (score >= 3.5) return 2;
+    return 1;
+  }
+
+  function renderMatrix() {
+    var matrixEl = document.getElementById('range-matrix');
+    var hoverEl = document.getElementById('matrix-hover');
+    var html = '';
+    for (var row = 0; row < 13; row++) {
+      var r1 = 12 - row;
+      for (var col = 0; col < 13; col++) {
+        var r2 = 12 - col;
+        var suited = row < col;
+        var pair = row === col;
+        var label = pair
+          ? RANKS[r1] + RANKS[r2]
+          : (suited ? RANKS[r1] + RANKS[r2] + 's' : RANKS[r2] + RANKS[r1] + 'o');
+        var sc = chenScore(r1, r2, suited);
+        var tier = scoreToTier(sc);
+        html += '<button type="button" class="m-cell tier-' + tier + '" data-r1="' + Math.max(r1, r2) + '" data-r2="' + Math.min(r1, r2) + '" data-suited="' + (suited ? '1' : '0') + '" data-label="' + label + '" data-score="' + sc.toFixed(1) + '">' + label + '</button>';
+      }
+    }
+    matrixEl.innerHTML = html;
+
+    matrixEl.addEventListener('mouseover', function (e) {
+      var cell = e.target.closest('.m-cell');
+      if (!cell) return;
+      hoverEl.textContent = cell.dataset.label + ' · 陈氏牌力评分 ' + cell.dataset.score + '（点击载入上方模拟）';
+    });
+
+    matrixEl.addEventListener('click', function (e) {
+      var cell = e.target.closest('.m-cell');
+      if (!cell) return;
+      var r1 = parseInt(cell.dataset.r1, 10);
+      var r2 = parseInt(cell.dataset.r2, 10);
+      var suited = cell.dataset.suited === '1';
+      slots.h0 = (r1 << 2) | 0; // Spade
+      slots.h1 = (r2 << 2) | (suited ? 0 : 1); // Spade if suited, Heart if offsuit/pair
+      slots.b0 = slots.b1 = slots.b2 = slots.b3 = slots.b4 = null;
+      activeSlot = 'b0';
+      renderSlots();
+      renderDeck();
+      runSimulation();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function updateEV() {
+    var P = Math.max(0.01, parseFloat(evPot.value) || 0);
+    var C = Math.max(0.01, parseFloat(evCall.value) || 0);
+    var E = (parseFloat(evEq.value) || 0) / 100;
+    evEqLabel.textContent = (E * 100).toFixed(1) + '%';
+
+    var breakeven = C / (P + C);
+    var odds = P / C;
+    var ev = E * (P + C) - C;
+
+    outBreakeven.textContent = (breakeven * 100).toFixed(1) + '%';
+    outOdds.textContent = odds.toFixed(2) + ' : 1';
+    outEv.textContent = (ev >= 0 ? '+' : '') + ev.toFixed(1);
+
+    if (ev > 0.05) {
+      outVerdict.textContent = '+EV · 胜率高于盈亏平衡点，数学上建议跟注';
+      outVerdict.className = 'ev-verdict is-pos';
+    } else if (ev < -0.05) {
+      outVerdict.textContent = '−EV · 胜率低于底池赔率要求，建议弃牌';
+      outVerdict.className = 'ev-verdict is-neg';
+    } else {
+      outVerdict.textContent = '0 EV · 恰好处于盈亏平衡边缘';
+      outVerdict.className = 'ev-verdict';
+    }
+  }
+
+  // Event bindings
+  SLOT_ORDER.forEach(function (id) {
+    slotBtns[id].addEventListener('click', function () {
+      if (slots[id] !== null && activeSlot === id) {
+        slots[id] = null;
+        renderSlots();
+        renderDeck();
+        runSimulation();
+      } else {
+        activeSlot = id;
+        renderSlots();
+      }
+    });
+  });
+
+  deckEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.deck-card');
+    if (!btn || btn.disabled) return;
+    slots[activeSlot] = parseInt(btn.dataset.card, 10);
+    activeSlot = nextEmptySlot(activeSlot);
+    renderSlots();
+    renderDeck();
+    runSimulation();
+  });
+
+  oppEl.addEventListener('change', runSimulation);
+
+  document.getElementById('btn-random').addEventListener('click', function () {
+    var pool = [];
+    for (var c = 0; c < 52; c++) pool.push(c);
+    for (var i = 0; i < 5; i++) {
+      var j = i + Math.floor(Math.random() * (52 - i));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    slots.h0 = pool[0];
+    slots.h1 = pool[1];
+    slots.b0 = pool[2];
+    slots.b1 = pool[3];
+    slots.b2 = pool[4];
+    slots.b3 = null;
+    slots.b4 = null;
+    activeSlot = 'b3';
+    renderSlots();
+    renderDeck();
+    runSimulation();
+  });
+
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    SLOT_ORDER.forEach(function (id) { slots[id] = null; });
+    activeSlot = 'h0';
+    renderSlots();
+    renderDeck();
+    runSimulation();
+  });
+
+  evPot.addEventListener('input', updateEV);
+  evCall.addEventListener('input', updateEV);
+  evEq.addEventListener('input', updateEV);
+
+  // Init with classic A♠ K♠ preflop
+  slots.h0 = (12 << 2) | 0; // A♠
+  slots.h1 = (11 << 2) | 0; // K♠
+  activeSlot = 'b0';
+  renderMatrix();
+  renderSlots();
+  renderDeck();
+  runSimulation();
+})();
 </script>
-<script src="/assets/js/nav.js"></script>
 </body>
 </html>

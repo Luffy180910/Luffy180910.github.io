@@ -8,24 +8,32 @@
     <link rel="stylesheet" href="/assets/site/base.css">
     <script src="/assets/js/theme.js"></script>
     <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-    <link rel="stylesheet" href="/assets/site/pages/blog__radix__radix.css">
+    <link rel="stylesheet" href="/assets/site/pages/mathematics__radix__radix.css">
 </head>
 <body>
 
 <article class="wrap">
     <header class="page-hero">
-        <span class="eyebrow">§ 1 · Complex Number Systems &amp; Fractals</span>
+        <span class="eyebrow">§ 2.4 · Complex Number Systems &amp; Fractals</span>
         <h1>Radix $(-1 + i)$</h1>
         <p class="subtitle">高斯整数复基底展开与双龙分形（Twindragon） · <a href="./radix.py">下载源码 radix.py</a></p>
     </header>
 
     <section class="math-env">
         <span class="math-env__head"><span class="env-num">DEFINITION</span>从实数进制到复平面进制</span>
-        <p>在实数轴上，二进制以 $2$ 为底展开 $(1010\,1110)_2$，十进制以 $10$ 为底展开 $(123456789)_{10}$。若在复平面上取高斯整数基底 $b = -1 + i$（满足 $|b| = \sqrt{2}$，$b^2 = -2i$），任意高斯整数 $z \in \mathbb{Z}[i]$ 均可仅用数字集合 $d_k \in \{0, 1\}$ 唯一表示为：</p>
+        <p>在实数轴上，二进制以 $2$ 为底展开 $(1010\,1110)_2$，十进制以 $10$ 为底展开 $(123456789)_{10}$。若在复平面上取高斯整数基底 $b = -1 + i$（满足 $|b| = \sqrt{2}$，$b^2 = -2i$，$b^3 = 2 + 2i$，$b^4 = -4$），任意高斯整数 $z \in \mathbb{Z}[i]$ 均可仅用数字集合 $d_k \in \{0, 1\}$（且<strong>无需负号与虚数单位</strong>）唯一表示为：</p>
         $$z = \sum_{k=0}^{m-1} d_k (-1 + i)^k, \qquad d_k \in \{0, 1\}$$
     </section>
 
-    <p>遍历有限位二进制串并在复平面 $(\operatorname{Re} z, \operatorname{Im} z)$ 上描点，点集边界随位数增加自相似地收敛为著名的<strong>双龙分形（Davis–Knuth Twindragon）</strong>：</p>
+    <section class="math-env math-env--subtle">
+        <span class="math-env__head"><span class="env-num">EXAMPLES</span>几个直观展开与几何自相似</span>
+        <ul>
+            <li>$i = (-1 + i) + 1 = (11)_{-1+i}$</li>
+            <li>$2 = (2 + 2i) + (-2i) = b^3 + b^2 = (1100)_{-1+i}$</li>
+            <li>$-1 = -4 + (2 + 2i) + (-2i) + 1 = b^4 + b^3 + b^2 + b^0 = (11101)_{-1+i}$</li>
+        </ul>
+        <p>由于乘以基底 $b = -1 + i$ 在复平面上等价于<strong>逆时针旋转 $135^\circ$ 并放大 $\sqrt{2}$ 倍</strong>，因此 $(m+1)$ 位点集恰好由两个全等的 $m$ 位点集平移拼接而成。当位数 $m$ 不断增大并按比例归一化后，这片点集便自相似地收敛为著名的<strong>双龙分形（Davis–Knuth Twindragon）</strong>，且能够无缝密铺整个复平面：</p>
+    </section>
 
     <h2>8-bit · <code>0000 0000</code> – <code>1111 1111</code> ($2^8 = 256$ 点)</h2>
     <img src="./8.png" alt="8-bit (-1+i) radix complex plane plot">

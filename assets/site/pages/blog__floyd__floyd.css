@@ -1,16 +1,90 @@
 /* Floyd memorial page */
 .wrap {
   max-width: var(--container-narrow);
-  margin: 0 auto;
+  margin: 0 auto var(--space-2xl);
 }
 
-.Chinese {
-  font-size: 1.05rem;
+.translator-note {
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-xl);
+  border-left: 2px solid var(--accent);
+  background: var(--paper-sunken);
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.wrap section {
+  margin-top: var(--space-xl);
+}
+
+.wrap p {
+  font-size: 1.03rem;
+  line-height: 1.95;
+  margin-bottom: var(--space-md);
+}
+
+.wrap blockquote {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid var(--border-subtle);
+  background: var(--paper-sunken);
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.floyd-portrait {
+  margin: var(--space-xl) auto;
+  text-align: center;
+}
+
+.floyd-portrait img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.floyd-portrait figcaption {
+  margin-top: var(--space-sm);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.anecdote-list {
+  padding-left: 1.4rem;
   line-height: 1.9;
 }
 
-.english {
-  font-family: "Times New Roman", Georgia, serif;
-  font-size: 1.05rem;
+.anecdote-list li {
+  margin-bottom: var(--space-sm);
+}
+
+.thanks {
   color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.publications {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--rule);
+}
+
+.pub-note {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.pub-list {
+  padding-left: 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.pub-list li {
+  margin-bottom: 0.35rem;
 }
