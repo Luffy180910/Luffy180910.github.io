@@ -51,9 +51,9 @@
   --text-secondary: var(--ink-soft);
   --text-muted: var(--ink-muted);
 
-  --border-subtle: 1px solid var(--rule);
-  --border-cyan: 1px solid var(--accent-tint-strong);
-  --border-magenta: 1px solid var(--accent-tint-strong);
+  --border-subtle: var(--rule);
+  --border-cyan: var(--accent-tint-strong);
+  --border-magenta: var(--accent-tint-strong);
 
   /* Spacing */
   --space-xs: 4px;

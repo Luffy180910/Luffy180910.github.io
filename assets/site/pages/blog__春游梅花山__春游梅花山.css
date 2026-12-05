@@ -8,7 +8,7 @@
 .wrap img {
   margin: var(--space-sm);
   border-radius: var(--radius-md);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 

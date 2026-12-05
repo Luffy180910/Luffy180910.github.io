@@ -13,7 +13,7 @@ body {
   background: var(--bg-secondary);
   padding: var(--space-lg);
   border-radius: var(--radius-md);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .header {
@@ -37,7 +37,7 @@ body {
   padding: 8px 16px;
   border-radius: 20px;
   color: var(--text-muted);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .calculator {
@@ -48,13 +48,13 @@ body {
   gap: 8px;
   align-items: center;
   flex-wrap: wrap;
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .calculator input {
   width: 55px;
   background: var(--bg-secondary);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   padding: 4px 6px;
   border-radius: var(--radius-sm);
@@ -86,7 +86,7 @@ body {
   background: var(--bg-card);
   padding: var(--space-lg);
   border-radius: var(--radius-md);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .right {
@@ -95,7 +95,7 @@ body {
   background: var(--bg-card);
   padding: var(--space-lg);
   border-radius: var(--radius-md);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .avatar-section {
@@ -149,7 +149,7 @@ body {
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
   text-align: center;
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .stat-label {
@@ -172,7 +172,7 @@ body {
   align-items: center;
   justify-content: center;
   margin-bottom: var(--space-lg);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .legend {
@@ -199,7 +199,7 @@ body {
   border-radius: var(--radius-md);
   margin-top: var(--space-lg);
   overflow-x: auto;
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .tournament-table h3 {

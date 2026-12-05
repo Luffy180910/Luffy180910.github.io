@@ -8,7 +8,7 @@
 
 .genshin-card {
   background: var(--bg-card);
-  border: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow: hidden;
   transition: all var(--transition-base);
