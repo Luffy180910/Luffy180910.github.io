@@ -117,20 +117,8 @@
   text-decoration: none;
 }
 
-/* Small caps group label: 写 / 做 / 玩 */
-.entry__kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  color: var(--ink-muted);
-  transition: color var(--transition-base);
-}
-
-.entry > a:hover .entry__kicker {
-  color: var(--accent);
-}
-
 .entry__title {
-  margin: var(--space-xs) 0 0;
+  margin: 0;
   padding: 0;
   border: 0;
   font-family: var(--font-display);

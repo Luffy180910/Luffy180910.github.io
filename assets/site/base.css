@@ -578,8 +578,10 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
   --rule: var(--border-subtle);
   --rule-strong: rgb(var(--accent-rgb) / 0.34);
 
-  /* accent family */
-  --accent: var(--neon-cyan);
+  /* accent family — --accent itself is defined by variant-b.css above.
+     Do NOT alias it to --neon-cyan here: variant-b sets --neon-cyan to
+     var(--accent), so aliasing both ways is a cycle and invalidates the
+     variable, silently dropping every accent colour on the dark theme. */
   --accent-hover: var(--neon-yellow);
   --accent-tint: rgb(var(--accent-rgb) / 0.08);
   --accent-tint-strong: rgb(var(--accent-rgb) / 0.22);
