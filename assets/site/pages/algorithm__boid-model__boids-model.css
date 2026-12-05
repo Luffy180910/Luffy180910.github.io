@@ -1,14 +1,90 @@
-/* Boids model page */
+/* Boids interactive flocking lab */
 .wrap {
   max-width: var(--container-narrow);
-  margin: 0 auto;
+  margin: 0 auto var(--space-2xl);
 }
 
-.wrap img {
+.boids-stage {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  padding: var(--space-md);
+}
+
+.boids-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.boids-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.boids-btn {
+  padding: 0.38rem 0.8rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--paper-sunken);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+
+.boids-btn:hover {
+  border-color: var(--accent);
+}
+
+.boids-btn--primary {
+  background: var(--accent);
+  color: var(--paper-raised);
+  border-color: var(--accent);
+}
+
+.boids-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.boids-canvas {
   display: block;
-  margin: var(--space-md) auto;
+  width: 100%;
+  height: 440px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  cursor: crosshair;
+  touch-action: none;
 }
 
-.wrap p {
-  line-height: 1.8;
+.boids-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--rule);
+}
+
+.boids-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.boids-slider span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.boids-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
 }

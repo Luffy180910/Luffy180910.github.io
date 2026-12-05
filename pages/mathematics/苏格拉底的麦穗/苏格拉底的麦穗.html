@@ -35,11 +35,18 @@
     </ul>
 
     <div class="proof">
-        <p><span class="proof__head">概率分析.</span>全场最大麦穗出现在任意位置 $k \in \{1, \dots, n\}$ 的先验概率均等，均为 $\frac{1}{n}$。对于 $k \in [r+1, n]$，成功在第 $k$ 株摘得全场最大麦穗的充要条件是：前 $k-1$ 株（即区间 $[1, k)$）中的最大者恰好落在观察期 $[1, r]$ 内。该条件概率为</p>
+        <p><span class="proof__head">概率分析与 $1/e$ 极值推导.</span>全场最大麦穗出现在任意位置 $k \in \{1, \dots, n\}$ 的先验概率均等，均为 $\frac{1}{n}$。对于 $k \in [r+1, n]$，成功在第 $k$ 株摘得全场最大麦穗的充要条件是：前 $k-1$ 株（即区间 $[1, k)$）中的最大者恰好落在观察期 $[1, r]$ 内。该条件概率为</p>
         $$P(\text{于第 } k \text{ 株成功}\mid \text{最大在 } k) = \frac{r}{k - 1}$$
-        <p>对所有 $k = r+1, \dots, n$ 求全概率并取连续近似极值（如下方推导图所示），即可求得最优阈值 $r^* \approx \frac{n}{e}$。<span class="proof__qed">&#8718;</span></p>
+        <p>由全概率公式，采用阈值 $r$ 时的总成功概率为：</p>
+        $$P(r) = \sum_{k=r+1}^{n} \frac{1}{n} \cdot \frac{r}{k - 1} = \frac{r}{n} \sum_{k=r+1}^{n} \frac{1}{k - 1}$$
+        <p>令观察比例 $x = \frac{r}{n} \in (0, 1)$，当 $n \to \infty$ 时，黎曼和收敛为定积分：</p>
+        $$P(x) = x \int_{x}^{1} \frac{1}{t}\,dt = -x \ln x$$
+        <p>对 $P(x)$ 求导并令 $P'(x) = -\ln x - 1 = 0$，解得唯一极大值点：</p>
+        $$x^* = \frac{1}{e} \approx 0.3679, \qquad P(x^*) = \frac{1}{e} \approx 36.8\%$$
+        <p>也就是说，只需先观察前约 $36.8\%$ 的麦穗建立参照基准，再在余下麦穗中果断摘取第一株打破纪录者，便能以同样约 $36.8\%$ 的最优概率摘得全场最大的一株。<span class="proof__qed">&#8718;</span></p>
     </div>
 
+    <h2>手写推导对照</h2>
     <img src="./function.png" alt="最优停止全概率求和推导">
     <img src="./function2.png" alt="连续化积分与 1/e 极值求解">
 </article>

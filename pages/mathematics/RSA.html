@@ -16,7 +16,7 @@
     <header class="page-hero">
         <span class="eyebrow">§ 2.1 · Number Theory &amp; Cryptography</span>
         <h1>RSA 加密算法与数论基础</h1>
-        <p class="subtitle">从费马小定理、欧拉函数到现代公钥密码体制</p>
+        <p class="subtitle">从费马小定理、欧拉函数到现代公钥密码体制 · <a href="./RSA.py">下载源码 RSA.py</a></p>
     </header>
 
     <section class="math-env">
@@ -39,8 +39,9 @@
 
     <section class="math-env">
         <span class="math-env__head"><span class="env-num">THEOREM 2</span>欧拉定理（Euler's Theorem）</span>
-        <p>设正整数 $a$ 与 $n$ 互质（特别地，当 $p$ 为质数且 $p \nmid a$ 时），有：</p>
-        $$a^{\varphi(p)} \equiv 1 \pmod{p}$$
+        <p>设正整数 $a$ 与 $n$ 互质（$\gcd(a, n) = 1$），则有：</p>
+        $$a^{\varphi(n)} \equiv 1 \pmod{n}$$
+        <p>特别地，当 $n = p$ 为质数且 $p \nmid a$ 时，$\varphi(p) = p - 1$，上式退化为费马小定理 $a^{p-1} \equiv 1 \pmod{p}$。</p>
     </section>
 
     <h2>RSA 公钥加密算法原理</h2>
@@ -51,7 +52,7 @@
         <ol>
             <li>随机选取两个大质数 $p$ 和 $q$，计算模数 $n = p q$；</li>
             <li>计算模数对应的欧拉函数值 $\varphi(n) = (p - 1)(q - 1)$；</li>
-            <li>选取整数 $e$，满足 $1 \le e \le \varphi(n)$ 且 $\gcd(e, \varphi(n)) = 1$；</li>
+            <li>选取整数 $e$，满足 $1 &lt; e &lt; \varphi(n)$ 且 $\gcd(e, \varphi(n)) = 1$；</li>
             <li>计算模反元素 $d$，使得 $e d \equiv 1 \pmod{\varphi(n)}$；</li>
             <li>公开<strong>公钥</strong> $(n, e)$，妥善保存<strong>私钥</strong> $(n, d)$。</li>
         </ol>
@@ -66,8 +67,17 @@
     <div class="proof">
         <p><span class="proof__head">正确性说明.</span>由 $e d \equiv 1 \pmod{\varphi(n)}$ 可设 $e d = k\,\varphi(n) + 1$（$k \in \mathbb{Z}_{\ge 0}$），于是</p>
         $$c^d \equiv m^{e d} = m^{k\varphi(n) + 1} \pmod{n}$$
-        <p>由欧拉定理 $m^{\varphi(n)} \equiv 1 \pmod{n}$（及中国剩余定理对不互质情形的推广），即得 $m^{k\varphi(n)+1} \equiv m \pmod{n}$。RSA 的安全性依赖于大合数 $n = pq$ 分解为质因数 $p, q$ 的计算困难性以及指数 $e$ 的选取。<span class="proof__qed">&#8718;</span></p>
+        <p>当 $\gcd(m, n) = 1$ 时由欧拉定理 $m^{\varphi(n)} \equiv 1 \pmod{n}$ 即得 $m^{k\varphi(n)+1} \equiv m \pmod{n}$；若 $m$ 与 $n$ 不互质（即 $p \mid m$ 或 $q \mid m$），利用中国剩余定理对模 $p$、模 $q$ 分别验证同样成立。RSA 的安全性依赖于大合数 $n = pq$ 质因数分解的计算困难性。<span class="proof__qed">&#8718;</span></p>
     </div>
+
+    <section class="math-env math-env--subtle">
+        <span class="math-env__head"><span class="env-num">EXAMPLE</span>手算数值示例</span>
+        <ol>
+            <li>取两个质数 $p = 61,\; q = 53$，则 $n = pq = 3233$，$\varphi(n) = 60 \times 52 = 3120$。</li>
+            <li>取公钥指数 $e = 17$（与 $3120$ 互质），由扩展欧几里得算法求得私钥指数 $d = 2753$（验证 $17 \times 2753 = 46801 = 15 \times 3120 + 1$）。</li>
+            <li>设明文 $m = 65$，加密得密文 $c = 65^{17} \bmod 3233 = 2790$；解密还原 $2790^{2753} \bmod 3233 = 65$。</li>
+        </ol>
+    </section>
 </article>
 
 <script src="/assets/js/nav.js"></script>
