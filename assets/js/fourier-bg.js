@@ -32,6 +32,8 @@
    4) 向量链只画最长的 18 节：再往后每节已短于一像素，画了只有噪点。
 
    ── 节奏 ───────────────────────────────────────────────────────
+   一个字的完整笔迹用 samples=6000 步走完（每步相位增量 TAU*f/samples），
+   这 6000 步均匀摊在 drawSeconds 秒里 —— 即 24s 一个字，不是每秒一遍。
    烨 0–24s → 停 1.1s → 神 25.1–49.1s → 静置 1.4s → 2.4s 干涸渐隐 → 循环（≈53s）。
    圆：随笔画 0.55s 淡入 → 写完后再站 0.35s → 0.5s 内退干净。
    机构先撤、墨迹后干：写完一个字，仪器收起来。
@@ -47,7 +49,8 @@
 
   var DEFAULTS = {
     drawSeconds: 24,   // 每字 24s
-    sampleRate: 6000,
+    samples: 6000,     // 一个字的总采样步数：每步相位增量 TAU*f/samples，
+                       // 走满 samples 步正好 t=1，即一个字画完一遍
     circles: 220,      // 逐帧跟踪的关节数：必须覆盖半径排名前 56 的项，否则圆心缺失
     beat: 1.1,
     hold: 1.4,
@@ -149,13 +152,13 @@
       brk: new Uint8Array(cfg.maxPoints),          // 1 = 抬笔跳线的落点
       bridges: src.bridges || [],                  // 归一化 t 区间，区间内不连
       count: 1, sample: 0, built: false, m2: cfg.minStep * cfg.minStep,
-      total: Math.round(cfg.drawSeconds * cfg.sampleRate),
+      total: cfg.samples,        // 一个字走完一遍所需的总步数（与 drawSeconds 无关）
       ox: 0, oy: 0, ns: 1, slot: 0, start: 0,
       tipX: 0, tipY: 0, lastX: 0, lastY: 0
     };
     for (i = 0; i < n; i++) {
       t = terms[i];
-      th = TAU * t[0] / cfg.sampleRate;
+      th = TAU * t[0] / cfg.samples;
       st.cre[i] = t[1]; st.cim[i] = t[2];
       st.rotRe[i] = Math.cos(th); st.rotIm[i] = Math.sin(th);
       st.r4Re[i] = Math.cos(th * 4); st.r4Im[i] = Math.sin(th * 4);
@@ -167,7 +170,7 @@
     var cr = st.cre.slice(0), ci = st.cim.slice(0);
     var sr = new Float64Array(n), si = new Float64Array(n), a12;
     for (i = 0; i < n; i++) {
-      a12 = TAU * terms[i][0] * 12 / cfg.sampleRate;
+      a12 = TAU * terms[i][0] * 12 / cfg.samples;
       sr[i] = Math.cos(a12); si[i] = Math.sin(a12);
     }
     for (var s = 0; s <= st.total; s += 12) {
