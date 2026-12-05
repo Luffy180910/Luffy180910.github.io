@@ -62,7 +62,9 @@
   border-color: var(--text-muted);
 }
 
-/* ----- poster grid ----- */
+/* ----- poster grid -----
+   Uniform cards. Mixed landscape/portrait sources are handled inside
+   .vthumb (blurred fill + contained frame), so the grid stays aligned. */
 .vgrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
@@ -71,6 +73,8 @@
 
 .vcard {
   display: block;
+  width: 100%;
+  margin: 0;
   padding: 0;
   font: inherit;
   text-align: left;
@@ -104,16 +108,31 @@
   overflow: hidden;
 }
 
-.vthumb img {
-  display: block;
+/* Blurred backdrop (same image) fills the letterbox area so portrait clips
+   show their full frame inside a uniform 16:9 card instead of being cropped.
+   Both imgs share one URL, so it is still a single network request. */
+.vthumb-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .3s ease, opacity .3s ease;
+  filter: blur(22px) saturate(1.15);
+  transform: scale(1.25);
+  opacity: .62;
 }
 
-.vcard:hover .vthumb img {
-  transform: scale(1.03);
+.vthumb-fg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .3s ease;
+}
+
+.vcard:hover .vthumb-fg {
+  transform: scale(1.02);
 }
 
 /* play affordance */

@@ -56,11 +56,19 @@
     var thumb = document.createElement('span');
     thumb.className = 'vthumb';
 
+    // blurred fill + contained frame: portrait clips stay uncropped
+    var backdrop = document.createElement('img');
+    backdrop.className = 'vthumb-bg';
+    backdrop.src = item.poster;
+    backdrop.alt = '';
+    backdrop.loading = 'lazy';
+    backdrop.decoding = 'async';
+    backdrop.setAttribute('aria-hidden', 'true');
+
     var img = document.createElement('img');
+    img.className = 'vthumb-fg';
     img.src = item.poster;
     img.alt = '';
-    img.width = 640;
-    img.height = 360;
     img.loading = 'lazy';
     img.decoding = 'async';
 
@@ -68,6 +76,7 @@
     play.className = 'vplay';
     play.setAttribute('aria-hidden', 'true');
 
+    thumb.appendChild(backdrop);
     thumb.appendChild(img);
     thumb.appendChild(play);
 
