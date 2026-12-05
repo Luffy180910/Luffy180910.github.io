@@ -16,7 +16,7 @@
     <header class="page-hero">
         <span class="eyebrow">§ 2.5 · Interactive Swarm Simulation</span>
         <h1>Boids Flocking Lab</h1>
-        <p class="subtitle">基于 <a href="./scripts/2.py">scripts/2.py</a> 力学方程与默认参数复现 · 实时可调参</p>
+        <p class="subtitle">局部三条简单规则涌现的群体运动秩序 · 实时交互调参</p>
     </header>
 
     <section class="boids-stage" aria-label="Boids 实时模拟画布与参数控制">
@@ -26,7 +26,7 @@
                 <button type="button" class="boids-btn" id="btn-reset">重置默认</button>
                 <button type="button" class="boids-btn" id="btn-predator">捕食者：自动巡航</button>
             </div>
-            <span class="boids-hint">默认参数与 2.py 一致（Na=30, s=5, dt=0.01）；悬停画布可用鼠标接管捕食者</span>
+            <span class="boids-hint">悬停画布可用鼠标实时引导/驱散鸟群</span>
         </div>
 
         <canvas id="boids-canvas" class="boids-canvas" aria-label="Boids 群体运动画布"></canvas>
@@ -60,7 +60,7 @@
     </section>
 
     <section class="math-env mt-xl">
-        <span class="math-env__head"><span class="env-num">AXIOMS</span>Reynolds 三条局部转向规则与 2.py 力学实现</span>
+        <span class="math-env__head"><span class="env-num">AXIOMS</span>Reynolds 三条局部转向规则与动力学模型</span>
         <ul>
             <li><strong>Separation（排斥分离）：</strong>在平方距离阈值 <code>radius_repulsion = 1</code> 内按 $1 / \|x_i - x_j\|^2$ 施加排斥力（默认权重 <code>0.5</code>）。</li>
             <li><strong>Alignment（速度对齐）：</strong>在平方距离阈值 <code>radius_alignment = 0.1</code> 内与邻域个体同步速度（默认权重 <code>1.0</code>）。</li>
