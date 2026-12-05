@@ -122,6 +122,7 @@ def render_blog_index(items: list[dict[str, str]]) -> str:
     <title>Blog · Luffy's Space</title>
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
+    <script src="/assets/js/theme.js"></script>
     <link rel="stylesheet" href="/assets/site/generated-list-pages.css">
 </head>
 <body class="list-page blog-page">
@@ -161,6 +162,7 @@ def render_video_index(items: list[dict[str, str]]) -> str:
     <title>Video · Luffy's Space</title>
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site/base.css">
+    <script src="/assets/js/theme.js"></script>
     <link rel="stylesheet" href="/assets/site/generated-list-pages.css">
 </head>
 <body class="list-page video-page">

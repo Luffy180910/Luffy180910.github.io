@@ -1,24 +1,15 @@
 /* Daily diary page — long-form reading surface */
 
-/* Character art stays, but as a faint watermark behind the paper. */
+/* Character art stays, but as a faint watermark behind the paper/ink. */
 body {
   background-image:
-    linear-gradient(rgba(250, 248, 244, 0.78), rgba(250, 248, 244, 0.78)),
+    linear-gradient(var(--veil), var(--veil)),
     url(/assets/genshin/琴.png),
     url(/assets/genshin/散兵.png);
   background-position: center, right bottom, left bottom;
   background-attachment: fixed, fixed, fixed;
   background-repeat: no-repeat, no-repeat, no-repeat;
   background-size: cover, 30% auto, 30% auto;
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background-image:
-      linear-gradient(rgba(19, 19, 21, 0.82), rgba(19, 19, 21, 0.82)),
-      url(/assets/genshin/琴.png),
-      url(/assets/genshin/散兵.png);
-  }
 }
 
 /* Prose sits on the page itself, no card */

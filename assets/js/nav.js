@@ -46,8 +46,11 @@
 
   var navHtml =
     '<a href="/pages/home/index.html" class="nav-brand">&diams; LUFFY</a>' +
-    '<button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">&#9776;</button>' +
-    '<div class="nav-links">' + linksHtml + '</div>';
+    '<div class="nav-right">' +
+      '<div class="nav-links">' + linksHtml + '</div>' +
+      '<button class="nav-theme" id="nav-theme" type="button" aria-label="切换亮/暗主题" title="切换亮/暗主题">&#9790;</button>' +
+      '<button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Menu">&#9776;</button>' +
+    '</div>';
 
   // Create nav element
   var nav = document.createElement('nav');
@@ -109,9 +112,37 @@
     });
   }
 
+  // Light / dark theme toggle (state lives in assets/js/theme.js)
+  function setupThemeToggle() {
+    var btn = document.getElementById('nav-theme');
+    if (!btn) return;
+
+    var api = window.DSHTheme;
+
+    function paint(theme) {
+      // Moon shown while dark, sun while light.
+      btn.innerHTML = theme === 'light' ? '&#9728;' : '&#9790;';
+      btn.setAttribute('data-theme-state', theme);
+    }
+
+    paint(api ? api.get() : 'dark');
+
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (!api) return;
+      paint(api.toggle());
+    });
+
+    document.addEventListener('dsh:themechange', function(e) {
+      if (e && e.detail) paint(e.detail.theme);
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setupHamburger);
+    document.addEventListener('DOMContentLoaded', setupThemeToggle);
   } else {
     setupHamburger();
+    setupThemeToggle();
   }
 })();
