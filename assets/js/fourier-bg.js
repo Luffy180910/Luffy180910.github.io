@@ -1,56 +1,54 @@
-/* ── FourierBackground · 「烨神」笔迹底纹 ─────────────────────────────
-   位置：双字水平居中、垂直压在 42vh —— 标题与 2×2 网格之间的留白带。
-   尺度：单字边长 min(30vw, 34vh, 420px)。
-   层级：笔迹(--text-muted) > 旋转圆(--accent) > 纸面。
+/* ── FourierBackground · 「烨神」字纹 ─────────────────────────────
+   位置：首页「图版」右侧的版心；宽高由 CSS 决定，笔迹、圆、笔尖全部画在
+         canvas 内部，页面上任何文字都不与之重叠。
+   尺度：单字边长 min(版宽 30%, 版高 50%, 380px)，双字水平并排、居中。
+   层级：笔迹(--text-muted) > 向量链 / 旋转圆(--accent) > 纸面。
 
-   ── 圆的分级（本次核心改动）────────────────────────────────────────
-   旧版 150 个圆一起画，alpha 再乘 0.7，实际落墨 = 0.13 × 0.7 ≈ 0.09，
-   等于没有。新版按归一化半径（字宽 = 1）降序排一次，分三级落墨：
+   ── 圆的分级 ───────────────────────────────────────────────────
+   按归一化半径（字宽 = 1）降序排一次，分三级落墨：
 
      级   数量   半径下限   alpha(× rigPeak)  线宽
-     A    ≤8     0.030      1.00              0.95px   骨架：慢速大圆
-     B   ≤24     0.011      0.50              0.80px   中景：看得出嵌套
-     C   ≤32     0.0045     0.30              0.65px   笔尖附近的「结」
-     丢弃  ∞     <0.0045    —                 —        420px 的字里不到 2px
+     A    ≤8     0.030      1.00              1.05px   骨架：慢速大圆
+     B   ≤22     0.012      0.55              0.85px   中景：看得出嵌套
+     C   ≤26     0.0065     0.28              0.70px   笔尖附近的「结」
+     丢弃  ∞     <0.0065    —                 —        亚像素圆只会糊成一团灰
 
-   依据：
-   1) 眼睛读的是 A 级那几个慢圈。把 64 个圆平均到 0.09 亮度，一个都看不见；
-      把同样的总落墨量集中到少数大圆上，信噪比高一个数量级。
-   2) 半径 < 2px 的圆叠在笔尖只是一团灰。删掉它们，画面反而更「干净地密」。
-   3) A 级第一号圆走虚线 [2,6]：读作星图上的轨道刻度，而不是随手一个大圈。
-      虚线在余光里是纹理，实线才是图形 —— 这是它不抢戏的关键。
+   所有圆一律实线：没有 setLineDash，也没有任何开关。两字同屏时不会再出现
+   两层虚线互相咬合。分级本身是信噪比的选择——眼睛读的只是 A 级那几个慢圈，
+   把落墨量集中到少数大圆上，比把 100 个圆平均到 0.1 亮一个数量级。
+
+   ── 亮度（本次核心改动）────────────────────────────────────────
+       暗色：笔迹 0.44 · 圆 0.30
+       亮色：笔迹 0.30 · 圆 0.22
+   依据：炭黑 #16130f 的亮度约 7%，暖墨 #8a8174 约 51%，落地对比只有 0.43；
+         白纸 #faf8f4 约 98%，正文墨 #1b1a18 约 1%，对比 0.96。同一个 alpha
+         在暗色下只拿到四成多的观感亮度，所以暗色要抬高近一半；亮色本来就是
+         高对比的深墨（--accent 是深墨蓝），压到 0.30/0.22 足够，再高会在纸上
+         糊成一片灰雾。
+   不糊的四条保证：
+   1) 三级 1.00 / 0.55 / 0.28 的落差始终保留，提亮是整条曲线一起抬，不是拉平。
+   2) 半径 < 1.2px 的圆整只跳过；C 级在亮色下整级关闭。
+   3) 圆线宽 ≤ 笔迹 1.30px；全场唯一的实心圆是 1.8px 的笔尖。
    4) 向量链只画最长的 18 节：再往后每节已短于一像素，画了只有噪点。
 
-   ── 为什么不会喧宾夺主 ─────────────────────────────────────────────
-   峰值不透明度：暗色 rigPeak 0.20（笔迹 0.24）、亮色 0.14（笔迹 0.16）。
-   圆线宽 0.95px < 笔迹 1.15px；B/C 级再乘 0.5 / 0.3。
-   位置压在 42vh 留白带，canvas z-index 0，标题与卡片始终在圆之上。
-   全屏只有 64 条 1px 细线，且它们连续地动 —— 会动的 1px 线在余光里比静止的
-   3px 线更容易被忽略：它不占「边缘」，只占「变化」。
-
-   ── 亮色为什么不脏 ──────────────────────────────────────────────────
-   亮色下 C 级整级关闭，B 级再乘 0.78，圆取 --accent（墨蓝），读作工程图；
-   暗色下才放出笔尖那团「结」，补偿暖炭黑的低对比。
-
-   ── 节奏 ───────────────────────────────────────────────────────────
-   烨 0–16s → 停 0.9s → 神 16.9–32.9s → 静置 1s → 2s 干涸渐隐 → 循环。
+   ── 节奏 ───────────────────────────────────────────────────────
+   烨 0–24s → 停 1.1s → 神 25.1–49.1s → 静置 1.4s → 2.4s 干涸渐隐 → 循环（≈53s）。
    圆：随笔画 0.55s 淡入 → 写完后再站 0.35s → 0.5s 内退干净。
-   机构先撤、墨迹后干，顺序是「写完一个词，仪器收起来」。
+   机构先撤、墨迹后干：写完一个字，仪器收起来。
 
-   ── 降级 ───────────────────────────────────────────────────────────
+   ── 降级 ───────────────────────────────────────────────────────
    每 45 帧量一次平均帧时，>21ms（≈47fps）降一档，只降不升（避免抖动）：
-     0: A8/B24/C32, dpr≤2   1: A6/B14/C0, dpr≤1.5   2: A4/B8/C0, dpr≤1
-   ─────────────────────────────────────────────────────────────────── */
+     0: A8/B22/C26, dpr≤2   1: A6/B13/C0, dpr≤1.5   2: A4/B7/C0, dpr≤1
+   ─────────────────────────────────────────────────────────────── */
 (function (global) {
   'use strict';
 
   var TAU = Math.PI * 2;
-  var NO_DASH = [];
 
   var DEFAULTS = {
-    drawSeconds: 24,   // 放慢：每字 24s（原 16s）
+    drawSeconds: 24,   // 每字 24s
     sampleRate: 6000,
-    circles: 220,      // 逐帧跟踪的关节数：必须覆盖半径排名前 64 的项，否则圆心缺失
+    circles: 220,      // 逐帧跟踪的关节数：必须覆盖半径排名前 56 的项，否则圆心缺失
     beat: 1.1,
     hold: 1.4,
     fade: 2.4,
@@ -59,25 +57,26 @@
     dprCap: 2
   };
 
-  /* 圆的三级配置：minR 是归一化半径准入线，k 是相对 rigPeak 的倍数 */
+  /* 圆的三级配置：minR 是归一化半径准入线，k 是相对 rigPeak 的倍数，w 是线宽 */
   var RING = {
-    a: { count: 8,  minR: 0.0300, k: 1.00, w: 0.95 },
-    b: { count: 24, minR: 0.0110, k: 0.50, w: 0.80 },
-    c: { count: 32, minR: 0.0045, k: 0.30, w: 0.65 }
+    a: { count: 8,  minR: 0.0300, k: 1.00, w: 1.05 },
+    b: { count: 22, minR: 0.0120, k: 0.55, w: 0.85 },
+    c: { count: 26, minR: 0.0065, k: 0.28, w: 0.70 }
   };
   var RING_CAP = RING.a.count + RING.b.count + RING.c.count;
 
   var QUALITY = [
-    { a: 8, b: 24, c: 32, dpr: 2.0 },
-    { a: 6, b: 14, c: 0,  dpr: 1.5 },
-    { a: 4, b: 8,  c: 0,  dpr: 1.0 }
+    { a: 8, b: 22, c: 26, dpr: 2.0 },
+    { a: 6, b: 13, c: 0,  dpr: 1.5 },
+    { a: 4, b: 7,  c: 0,  dpr: 1.0 }
   ];
 
-  /* 落墨峰值：圆永远比笔迹低半档 */
-  var INK = { dark: 0.24, light: 0.16 };
-  var RIG = { dark: 0.20, light: 0.14 };
+  /* 落墨峰值：圆永远比笔迹低一档（依据见文件头「亮度」） */
+  var INK = { dark: 0.44, light: 0.30 };
+  var RIG = { dark: 0.30, light: 0.22 };
   var CHAIN_LINKS = 18;
-  var TIP_R = 1.6;
+  var TIP_R = 1.8;
+  var INK_W = 1.30;
 
   var FALLBACK = {
     accent: { r: 200, g: 168, b: 105 },
@@ -187,6 +186,7 @@
     st.ox = (minX + maxX) / 2;
     st.oy = (minY + maxY) / 2;
     st.ns = 1 / (Math.max(maxX - minX, maxY - minY) || 1);
+    st.w = (maxX - minX) * st.ns;          // 归一化宽度，排版时按实际字宽留间距
     for (i = 0; i < n; i++) st.rad[i] = Math.sqrt(st.cre[i] * st.cre[i] + st.cim[i] * st.cim[i]) * st.ns;
 
     // 圆的分级表：只留半径 ≥ RING.c.minR 的项，按半径降序排。
@@ -304,14 +304,21 @@
       W = cw; H = ch;
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
-      // 画布已是独立版块：字形按版块高宽取，圆的最大外接半径约为字形的 0.56 倍
-      layout.size = Math.min(cw * 0.34, ch * 0.46, 400);
-      layout.adv = layout.size * 1.04;
+      // 画布是「图版」的版心：字宽取宽高的小者，
+      // 但字间距按每个字的**实际宽度**算——草书字形宽高比差异大，
+      // 固定 1.06 倍字高的步进会让相邻两字重叠。
+      var gap = 0.16;                       // 字距（相对字高）
+      var wsum = 0, jj;
+      for (jj = 0; jj < chars.length; jj++) wsum += chars[jj].w || 1;
+      var spanUnits = wsum + (chars.length - 1) * gap;
+      var sizeW = (cw * 0.92) / spanUnits;  // 整组不超出版宽
+      layout.size = Math.min(cw * 0.30, ch * 0.50, 380, sizeW);
+      layout.adv = ((wsum / Math.max(1, chars.length - 1)) * 0.5 + gap) * layout.size;
       layout.x = cw * 0.5;
-      layout.y = ch * 0.52;
+      layout.y = ch * 0.5;
     }
 
-    /* 一组圆：逐圆 arc，攒成一条 path 只 stroke 一次 */
+    /* 一组圆：逐圆 arc，攒成一条 path 只 stroke 一次。全部实线。 */
     function strokeRings(st, ox, oy, s, from, count, alpha, width) {
       if (count <= 0 || alpha < 0.004) return;
       var rings = st.rings, jx = st.jx, jy = st.jy;
@@ -351,7 +358,7 @@
         }
         ctx.globalAlpha = inkA;
         ctx.strokeStyle = cssMuted;
-        ctx.lineWidth = 1.15;
+        ctx.lineWidth = INK_W;
         ctx.stroke();
       }
 
@@ -361,9 +368,9 @@
       var links = Math.min(st.joints, CHAIN_LINKS);
 
       // ② 向量链：只画最长的 18 节
-      ctx.globalAlpha = rigA * 0.85;
+      ctx.globalAlpha = rigA * 0.9;
       ctx.strokeStyle = cssAccent;
-      ctx.lineWidth = 0.7;
+      ctx.lineWidth = 0.75;
       ctx.beginPath();
       ctx.moveTo(ox, oy);
       for (i = 0; i < links; i++) ctx.lineTo(ox + jx[i] * s, oy + jy[i] * s);
@@ -374,24 +381,10 @@
       var nA = Math.min(q.a, rings.length);
       var nB = Math.max(0, Math.min(q.b, rings.length - nA));
       var nC = darkNow ? Math.max(0, Math.min(q.c, rings.length - nA - nB)) : 0;
-      var themeK = darkNow ? 1 : 0.78;
+      var themeK = darkNow ? 1 : 0.8;
 
-      // ③ A 级：一号圆走虚线，读作轨道刻度
-      if (nA > 0) {
-        var lead = rings[0];
-        var r0 = st.rad[lead] * s;
-        if (r0 > 8) {
-          ctx.setLineDash([2, 6]);
-          ctx.globalAlpha = rigA * RING.a.k;
-          ctx.strokeStyle = cssAccent;
-          ctx.lineWidth = RING.a.w;
-          ctx.beginPath();
-          ctx.arc(lead ? ox + jx[lead - 1] * s : ox, lead ? oy + jy[lead - 1] * s : oy, r0, 0, TAU);
-          ctx.stroke();
-          ctx.setLineDash(NO_DASH);
-        }
-        strokeRings(st, ox, oy, s, 1, nA - 1, rigA * RING.a.k, RING.a.w);
-      }
+      // ③ 圆：三级、一律实线，一级一条 path
+      strokeRings(st, ox, oy, s, 0, nA, rigA * RING.a.k, RING.a.w);
       strokeRings(st, ox, oy, s, nA, nB, rigA * RING.b.k * themeK, RING.b.w);
       strokeRings(st, ox, oy, s, nA + nB, nC, rigA * RING.c.k, RING.c.w);
 
@@ -408,7 +401,6 @@
       ctx.clearRect(0, 0, W, H);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.setLineDash(NO_DASH);
     }
 
     function peaks() {
@@ -495,7 +487,7 @@
 
     function start() {
       if (dead || paused || reduced || running) return;
-      if (!canvas.getClientRects().length) return;   // 窄屏 display:none 就别空转 rAF
+      if (!canvas.getClientRects().length) return;   // 画布被隐藏就别空转 rAF
       running = true; last = 0;
       raf = global.requestAnimationFrame(frame);
     }
