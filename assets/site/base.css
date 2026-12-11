@@ -22,6 +22,84 @@
              11 utilities · 12 responsive · 13 light mode · 14 motion
    ========================================================================== */
 
+/* @type-scale:begin ---------------------------------------------------------
+   Harmonic type scale & Computer Modern. Keep this block identical in
+   base.css and base-light.css (tests/test_type_scale.py checks it).
+
+   Every font size is an integer multiple of one fundamental, --f. Body text
+   is the 8th partial, so the sizes climb the harmonic series: 5 : 6 : 7 : 8
+   for small text, then 9, 10, 12 (a fifth above the body), 16 (an octave)
+   and 24 (an octave and a fifth). Narrow screens change only --f, so every
+   ratio stays exact.
+
+   Latin text is set in Computer Modern, reusing KaTeX's own font files, so
+   prose and formulas share one face. Text and formulas are both scaled by
+   1.1 (size-adjust below; `:root .katex` overrides KaTeX's own 1.21em, which
+   is tuned for sans text and looks oversized next to Song), so a letter in
+   prose and the same letter in a formula come out identical. Chinese falls
+   through to Song.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "CM Serif";
+  src: url("/assets/vendor/katex/fonts/KaTeX_Main-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 110%;
+  unicode-range: U+0000-024F, U+0370-03FF;
+}
+@font-face {
+  font-family: "CM Serif";
+  src: url("/assets/vendor/katex/fonts/KaTeX_Main-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 110%;
+  unicode-range: U+0000-024F, U+0370-03FF;
+}
+@font-face {
+  font-family: "CM Serif";
+  src: url("/assets/vendor/katex/fonts/KaTeX_Main-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 110%;
+  unicode-range: U+0000-024F, U+0370-03FF;
+}
+@font-face {
+  font-family: "CM Serif";
+  src: url("/assets/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 110%;
+  unicode-range: U+0000-024F, U+0370-03FF;
+}
+
+:root {
+  --f: calc(1.0625rem / 8);          /* fundamental: 17px body / 8 */
+  --partial-4: calc(var(--f) * 4);
+  --partial-5: calc(var(--f) * 5);
+  --partial-6: calc(var(--f) * 6);
+  --partial-7: calc(var(--f) * 7);
+  --partial-8: calc(var(--f) * 8);   /* body */
+  --partial-9: calc(var(--f) * 9);
+  --partial-10: calc(var(--f) * 10);
+  --partial-12: calc(var(--f) * 12);
+  --partial-16: calc(var(--f) * 16);
+  --partial-24: calc(var(--f) * 24);
+
+  --font-serif: "CM Serif", "Songti SC", "Source Han Serif SC", "Noto Serif SC",
+    "Songti TC", "STSong", serif;
+}
+
+:root .katex { font-size: 1.1em; }  /* must match size-adjust */
+
+@media (max-width: 768px) {
+  :root { --f: calc(1rem / 8); }     /* 16px body; the scale follows */
+}
+/* @type-scale:end ---------------------------------------------------------- */
+
 /* 01 · TOKENS ------------------------------------------------------------- */
 :root {
   /* surfaces — warm charcoal, never blue-black */
@@ -72,10 +150,8 @@
   --nav-height: 4rem;
 
   /* type */
-  --font-body: "Inter", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Songti SC",
-    "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-body: var(--font-serif);
+  --font-display: var(--font-serif);
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo,
     Consolas, "Noto Sans Mono", monospace;
 
@@ -105,7 +181,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: var(--partial-8);
   line-height: 1.85;
   letter-spacing: .01em;
   text-rendering: optimizeLegibility;
@@ -122,14 +198,14 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 0 var(--space-md);
   letter-spacing: 0;
 }
-h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
-h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
-h3 { font-size: clamp(1.25rem, 1.9vw, 1.5rem); }
-h4 { font-size: 1.125rem; }
-h5 { font-size: 1rem; letter-spacing: .04em; }
+h1 { font-size: var(--partial-16); }
+h2 { font-size: var(--partial-12); }
+h3 { font-size: var(--partial-10); }
+h4 { font-size: var(--partial-9); }
+h5 { font-size: var(--partial-8); letter-spacing: .04em; }
 h6 {
   font-family: var(--font-body);
-  font-size: .8125rem;
+  font-size: var(--partial-6);
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -152,7 +228,7 @@ a:hover {
 }
 
 strong { font-weight: 600; color: #fff; }
-small { font-size: .8125rem; color: var(--text-muted); letter-spacing: .02em; }
+small { font-size: var(--partial-6); color: var(--text-muted); letter-spacing: .02em; }
 
 hr {
   border: 0;
@@ -165,7 +241,7 @@ blockquote {
   padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
   border-left: 2px solid var(--border-cyan);
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: var(--partial-8);
   line-height: 1.9;
   color: var(--text-secondary);
 }
@@ -182,7 +258,7 @@ img, video {
 
 code {
   font-family: var(--font-mono);
-  font-size: .875em;
+  font-size: .875em;              /* 7/8: the 7th partial over the body's 8th */
   padding: .12em .4em;
   border-radius: var(--radius-sm);
   background-color: var(--bg-secondary);
@@ -193,7 +269,7 @@ code {
 
 pre {
   font-family: var(--font-mono);
-  font-size: .875rem;
+  font-size: var(--partial-7);
   line-height: 1.7;
   padding: var(--space-md) var(--space-lg);
   margin: var(--space-lg) 0;
@@ -256,7 +332,7 @@ pre code {
   display: block;
   margin: 0 0 var(--space-sm);
   font-family: var(--font-mono);
-  font-size: .75rem;
+  font-size: var(--partial-6);
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--accent);
@@ -274,7 +350,7 @@ pre code {
   display: block;
   margin: 0;
   max-width: 62ch;
-  font-size: .95rem;
+  font-size: var(--partial-7);
   line-height: 1.75;
   color: var(--text-muted);
   letter-spacing: .06em;
@@ -322,7 +398,7 @@ pre code {
   counter-increment: catalog;
   content: "§ " counter(catalog, decimal-leading-zero);
   font-family: var(--font-mono);
-  font-size: .72rem;
+  font-size: var(--partial-5);
   letter-spacing: .1em;
   color: var(--text-muted);
   margin-bottom: var(--space-xs);
@@ -346,14 +422,14 @@ pre code {
   margin: 0 0 var(--space-xs);
   padding: 0;
   border: 0;
-  font-size: 1.2rem;
+  font-size: var(--partial-9);
   font-weight: 500;
   color: var(--text-primary);
   transition: color var(--transition-base);
 }
 .card p {
   margin: 0;
-  font-size: .9375rem;
+  font-size: var(--partial-7);
   line-height: 1.8;
   color: var(--text-secondary);
 }
@@ -365,7 +441,7 @@ pre code {
   gap: var(--space-sm);
   padding: .625rem 1.25rem;
   font-family: var(--font-body);
-  font-size: .9375rem;
+  font-size: var(--partial-7);
   font-weight: 500;
   letter-spacing: .03em;
   line-height: 1.4;
@@ -409,14 +485,14 @@ table {
   width: 100%;
   margin-block: var(--space-lg) var(--space-xl);
   border-collapse: collapse;
-  font-size: .9375rem;
+  font-size: var(--partial-7);
   font-variant-numeric: tabular-nums;
 }
 th {
   padding: var(--space-sm) var(--space-md);
   text-align: left;
   font-family: var(--font-body);
-  font-size: .75rem;
+  font-size: var(--partial-6);
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -455,7 +531,7 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
 
 .nav-brand {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: var(--partial-8);
   font-weight: 500;
   letter-spacing: .02em;
   color: var(--text-primary);
@@ -466,7 +542,7 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
 
 .nav-num {
   font-family: var(--font-mono);
-  font-size: .7rem;
+  font-size: var(--partial-5);
   letter-spacing: .04em;
   color: var(--text-muted);
   margin-right: .32em;
@@ -486,7 +562,7 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
 }
 .nav-links a {
   position: relative;
-  font-size: .875rem;
+  font-size: var(--partial-7);
   letter-spacing: .05em;
   color: var(--text-secondary);
   padding-block: .35rem;
@@ -516,7 +592,7 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
   width: 2.5rem;
   height: 2.5rem;
   margin-left: auto;
-  font-size: 1.125rem;
+  font-size: var(--partial-8);
   line-height: 1;
   color: var(--text-secondary);
   background: transparent;
@@ -556,7 +632,7 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
   display: block;
   padding-block: var(--space-sm);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: var(--partial-9);
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -577,8 +653,6 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
 
 /* 12 · RESPONSIVE --------------------------------------------------------- */
 @media (max-width: 768px) {
-  body { font-size: 16px; }
-
   .card-grid { grid-template-columns: 1fr; gap: var(--space-md); }
 
   .nav-links { display: none; }
@@ -587,15 +661,15 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
   .page-hero,
   .cyber-hero { padding-block: var(--space-xl); margin-bottom: var(--space-xl); }
   .page-hero .subtitle,
-  .cyber-hero .subtitle { font-size: 1rem; }
+  .cyber-hero .subtitle { font-size: var(--partial-8); }
 
   .wrap + .wrap { margin-top: var(--space-xl); }
 
-  table { font-size: .875rem; }
+  table { font-size: var(--partial-7); }
   th, td { padding: var(--space-sm) var(--space-sm); }
-  th { font-size: .6875rem; letter-spacing: .06em; }
+  th { font-size: var(--partial-5); letter-spacing: .06em; }
 
-  pre { padding: var(--space-sm) var(--space-md); font-size: .8125rem; }
+  pre { padding: var(--space-sm) var(--space-md); font-size: var(--partial-6); }
 }
 
 /* 13 · LIGHT MODE (inverted scheme, same warmth) -------------------------- */
@@ -702,7 +776,7 @@ ul.card-grid > li,
   width: 32px;
   height: 32px;
   padding: 0;
-  font-size: 0.95rem;
+  font-size: var(--partial-7);
   line-height: 1;
   color: var(--text-secondary);
   background: transparent;
@@ -737,15 +811,15 @@ ul.card-grid > li,
   display: block;
   margin: 0 0 var(--space-xs);
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--partial-8);
+  font-weight: 400;               /* amsthm: the theorem's name is upright, not bold */
   letter-spacing: .02em;
   color: var(--ink);
 }
 
 .math-env__head .env-num {
   font-family: var(--font-mono);
-  font-size: .78rem;
+  font-size: var(--partial-6);
   font-weight: 500;
   letter-spacing: .08em;
   color: var(--accent);
@@ -777,13 +851,13 @@ ul.card-grid > li,
 
 .proof__qed {
   float: right;
-  font-size: .85rem;
+  font-size: var(--partial-6);
   line-height: 1.8;
   color: var(--accent);
   user-select: none;
 }
 
-.katex { font-size: 1.05em; color: var(--ink); }
+.katex { color: var(--ink); }
 .katex-display {
   margin: var(--space-lg) 0;
   padding: var(--space-xs) 0;

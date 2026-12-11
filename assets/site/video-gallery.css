@@ -39,7 +39,7 @@
   padding: 0;
   border: 0;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: var(--partial-8);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -48,7 +48,7 @@
   flex: none;
   padding: 4px 10px;
   font: inherit;
-  font-size: .82rem;
+  font-size: var(--partial-6);
   color: var(--text-muted);
   background: transparent;
   border: 1px solid var(--border-subtle);
@@ -161,7 +161,7 @@
   padding-left: 3px; /* optically centre the glyph */
   border-radius: 50%;
   color: #fff;
-  font-size: .9rem;
+  font-size: var(--partial-7);
   line-height: 1;
   background: rgb(0 0 0 / .5);
   border: 1px solid rgb(255 255 255 / .7);
@@ -177,14 +177,14 @@
 }
 
 .vtitle {
-  font-size: .95rem;
+  font-size: var(--partial-7);
   line-height: 1.4;
   color: var(--text-primary);
 }
 
 .vdur {
   flex: none;
-  font-size: .78rem;
+  font-size: var(--partial-6);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -192,7 +192,7 @@
 /* ----- hint line ----- */
 .vhint {
   margin: var(--space-xl) 0 0;
-  font-size: .82rem;
+  font-size: var(--partial-6);
   color: var(--text-muted);
 }
 
@@ -216,7 +216,7 @@
   }
 
   .vtitle {
-    font-size: .85rem;
+    font-size: var(--partial-6);
   }
 
   .vplayer video {

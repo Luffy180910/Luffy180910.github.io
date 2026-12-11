@@ -7,7 +7,7 @@
 .classical-prose p {
   text-indent: 2em;
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: var(--partial-8);
   line-height: 2.15;
   letter-spacing: 0.03em;
   color: var(--ink);
@@ -23,7 +23,7 @@
 
 .classical-verse p {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: var(--partial-9);
   line-height: 2.1;
   letter-spacing: 0.08em;
   margin: 0.25rem 0;

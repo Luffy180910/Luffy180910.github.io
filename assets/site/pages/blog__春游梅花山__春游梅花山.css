@@ -37,7 +37,7 @@
 .photo-plate figcaption {
   margin-top: var(--space-xs);
   font-family: var(--font-mono, monospace);
-  font-size: 0.78rem;
+  font-size: var(--partial-6);
   letter-spacing: 0.08em;
   color: var(--text-muted);
   text-align: right;

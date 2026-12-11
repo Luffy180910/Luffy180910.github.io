@@ -83,10 +83,9 @@ def encode(src: Path, out_dir: Path, crf: int) -> Path:
     return dst
 
 
-def poster(src: Path, slug: str) -> Path:
+def poster(src: Path, slug: str, duration: float) -> Path:
     POSTER_DIR.mkdir(parents=True, exist_ok=True)
     dst = POSTER_DIR / f"{slug}.jpg"
-    duration = probe(src)["dur"]
     # a quarter in (capped at 6s) usually lands on actual content, not a title card
     t = min(duration * 0.25, 6.0)
     subprocess.run(
@@ -118,7 +117,7 @@ def main() -> None:
 
     info = probe(src)
     dst = encode(src, args.out_dir, args.crf)
-    cover = poster(src, args.slug)
+    cover = poster(src, args.slug, info["dur"])
     encoded = probe(dst)
 
     src_kb = src.stat().st_size // 1024

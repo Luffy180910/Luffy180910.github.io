@@ -8,7 +8,7 @@ body { margin: 0; overflow: hidden; }
 	bottom: 16px;
 	z-index: 10000;
 	padding: 8px 14px;
-	font-size: 0.85rem;
+	font-size: var(--partial-6);
 	color: var(--neon-cyan);
 	background: color-mix(in srgb, var(--paper) 92%, transparent);
 	border: 1px solid var(--border-cyan);
@@ -34,7 +34,7 @@ body { margin: 0; overflow: hidden; }
   background: rgba(20, 20, 22, 0.82);
   color: #f3f1ec;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 12px;
+  font-size: var(--partial-6);
   line-height: 1.6;
   backdrop-filter: blur(6px);
 }
