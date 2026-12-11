@@ -40,7 +40,7 @@
 
 .deck-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--partial-5);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -64,7 +64,7 @@
   height: 1.85rem;
   padding: 0 0.68rem;
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: var(--partial-6);
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   background: transparent;
@@ -111,7 +111,7 @@
 
 .deck-status {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: var(--partial-6);
   color: var(--ink-muted);
   letter-spacing: 0.03em;
   overflow: hidden;
@@ -146,7 +146,7 @@
 
 .seek-time {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--partial-5);
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
   white-space: nowrap;
@@ -208,14 +208,14 @@
   padding: 0.55rem 0.95rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--partial-5);
   letter-spacing: 0.1em;
   color: var(--ink-muted);
 }
 
 .plate__readout {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--partial-5);
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
@@ -257,12 +257,12 @@
   gap: 0.4rem 1rem;
   padding: 0.5rem 0.95rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.78rem;
+  font-size: var(--partial-6);
   color: var(--ink-muted);
 }
 
 .plate__foot code {
-  font-size: 0.75rem;
+  font-size: var(--partial-6);
 }
 
 /* ----- Section Subheaders & Jump Nav ----- */
@@ -281,12 +281,12 @@
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 1.35rem;
+  font-size: var(--partial-10);
 }
 
 .section-bar__meta {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--partial-5);
   letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
@@ -323,7 +323,7 @@
   height: 1.45rem;
   padding: 0 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--partial-5);
   letter-spacing: 0.03em;
   color: var(--ink-muted);
   background: transparent;
@@ -371,12 +371,12 @@
 }
 
 .notes-col h3 {
-  font-size: 1.08rem;
+  font-size: var(--partial-8);
   margin-bottom: var(--space-xs);
 }
 
 .notes-col p {
-  font-size: 0.92rem;
+  font-size: var(--partial-7);
   line-height: 1.82;
   color: var(--ink-soft);
 }

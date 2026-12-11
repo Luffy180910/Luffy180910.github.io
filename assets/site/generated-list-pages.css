@@ -39,7 +39,7 @@
   padding: var(--space-lg) var(--space-sm);
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-size: var(--partial-9);
   line-height: 1.5;
   text-decoration: none;
   transition: color var(--transition-fast), padding-left var(--transition-base);
@@ -50,7 +50,7 @@
   content: counter(post, decimal-leading-zero);
   flex: 0 0 2.2rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--partial-5);
   letter-spacing: 0.08em;
   color: var(--ink-muted);
   transition: color var(--transition-fast);
@@ -90,7 +90,7 @@
   margin: 0 0 var(--space-md);
   padding: 0 0 var(--space-xs);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--partial-9);
   font-weight: 600;
   color: var(--ink);
   border: 0;
@@ -112,7 +112,7 @@
 /* ----- Responsive ----- */
 @media (max-width: 768px) {
   .blog-page .wrap li a {
-    font-size: 1.08rem;
+    font-size: var(--partial-8);
     gap: var(--space-sm);
     padding: var(--space-md) 0;
   }
@@ -126,6 +126,6 @@
   }
 
   .video-card h2 {
-    font-size: 1rem;
+    font-size: var(--partial-8);
   }
 }

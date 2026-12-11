@@ -10,7 +10,7 @@
   border-left: 2px solid var(--accent);
   background: var(--paper-sunken);
   color: var(--text-secondary);
-  font-size: 0.94rem;
+  font-size: var(--partial-7);
   line-height: 1.8;
 }
 
@@ -19,7 +19,7 @@
 }
 
 .wrap p {
-  font-size: 1.03rem;
+  font-size: var(--partial-8);
   line-height: 1.95;
   margin-bottom: var(--space-md);
 }
@@ -30,7 +30,7 @@
   border-left: 2px solid var(--border-subtle);
   background: var(--paper-sunken);
   color: var(--text-secondary);
-  font-size: 0.98rem;
+  font-size: var(--partial-7);
   line-height: 1.85;
 }
 
@@ -47,7 +47,7 @@
 
 .floyd-portrait figcaption {
   margin-top: var(--space-sm);
-  font-size: 0.88rem;
+  font-size: var(--partial-7);
   line-height: 1.7;
   color: var(--text-muted);
   text-align: left;
@@ -64,7 +64,7 @@
 
 .thanks {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--partial-7);
 }
 
 .publications {
@@ -74,13 +74,13 @@
 
 .pub-note {
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: var(--partial-7);
   line-height: 1.75;
 }
 
 .pub-list {
   padding-left: 1.5rem;
-  font-size: 0.92rem;
+  font-size: var(--partial-7);
   line-height: 1.75;
   color: var(--text-secondary);
 }

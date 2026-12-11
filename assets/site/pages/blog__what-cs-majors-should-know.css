@@ -10,7 +10,7 @@
   border-left: 2px solid var(--accent);
   background: var(--paper-sunken);
   color: var(--text-secondary);
-  font-size: 0.94rem;
+  font-size: var(--partial-7);
   line-height: 1.8;
 }
 
@@ -28,7 +28,7 @@
 
 .topic h3 {
   margin-top: var(--space-lg);
-  font-size: 1rem;
+  font-size: var(--partial-8);
   color: var(--text-secondary);
 }
 
@@ -38,14 +38,14 @@
 
 .bi-pair .en {
   font-family: "Times New Roman", Georgia, serif;
-  font-size: 1.02rem;
+  font-size: var(--partial-8);
   color: var(--text-secondary);
   line-height: 1.72;
   margin-bottom: var(--space-xs);
 }
 
 .bi-pair .zh {
-  font-size: 1rem;
+  font-size: var(--partial-8);
   line-height: 1.9;
   margin-top: 0;
 }
