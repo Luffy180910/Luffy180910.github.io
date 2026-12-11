@@ -14,7 +14,7 @@
 | 板块 | 路径 | 内容简介 |
 | --- | --- | --- |
 | **首页** | `index.html` | 站点门户：四组核心入口 + 「烨神」傅里叶级数动态手写图版 |
-| **文章** | `pages/blog/` | 随笔、技术文章与交互小应用（汉诺塔求解器、数独游戏、黄金分割螺旋、基数变换、辛普森悖论、弗洛伊德纪念文、日常游记等 12 篇） |
+| **文章** | `pages/blog/` | 随笔、技术译文与古文收藏（弗洛伊德纪念文、SEU Love Story、What CS Majors Should Know、春游梅花山、滕王阁序等） |
 | **笔记** | `pages/notes/index.html` | 数学与算法两个专题目录的聚合索引页 |
 | ↳ 数学 | `pages/mathematics/` | RSA 加密算法、博弈论基础、苏格拉底的麦穗（最优停止问题）、非负矩阵（Perron-Frobenius 理论与矩阵博弈） |
 | ↳ 算法 | `pages/algorithm/` | 群体智能与最优化可视化：Boids 鸟群模型（含独立交互演示页 `boid-model/boids-model.html`）与 2D/3D TSP 模拟退火 |
@@ -51,7 +51,7 @@
 - **首页交互傅里叶图版（`FIG. 1`）**：`assets/js/fourier-bg.js` 空闲加载 `assets/data/fourier-yeshen.json`（由 Manim 工程导出的「烨神」二字各 600 项傅里叶系数），通过三级旋转圆（A/B/C 按归一化半径分级落墨）与 18 节向量链实时绘制笔迹（单字 24s，完整双字循环约 53s）。图版支持 **`N = 12 / 60 / 600` 三档谐波阶数实时切换**与重绘控制，笔墨对比度随亮/暗主题自适应，内置帧率监测降级策略及 `prefers-reduced-motion` 静态成图兜底。
 - **智能双模傅里叶配乐（`fourier-audio.js`）**：主页内置 `Ⅰ（泛音毛毡钢琴）`、`Ⅱ（古典巴洛克复调）`、`Ⅲ（自然泛音列音景）` 三首曲目切换，首次页内交互自动轻柔淡入并记忆静音偏好。播放器优先按需流式加载 `assets/audio/fourier-{1,2,3}.mp3`（Google Flow Music 导出音轨）；当音频文件尚未放入时，自动无缝回退至内置 Web Audio 正弦泛音合成引擎实时演奏。
 - **本地化 KaTeX 数学排版**：`assets/vendor/katex/` 本地托管精简版 KaTeX 样式、核心脚本与 WOFF2 数学字体（无外部 CDN 依赖），配合 `assets/js/math.js` 与专著学术环境样式（`.math-env` 定理/定义/推论块与 `.proof` 证明块）渲染标准公式。
-- **弱网友好的视频点播与本地化资源**：针对 GitHub Pages 国内访问带宽限制，视频画廊（`pages/video/videos.js` + `gallery.js`）采用 `preload="none"` 封面网格，点击后按需流式加载 `assets/video/480p/` 下的 480p H.264（`~870kbps`、`+faststart`）副本，并在 `localStorage` 中按片段记忆播放位置（1080p 原始母带保留在 `assets/video/` 下不直接对外加载）。全站第三方脚本与模型（jQuery、Three.js、`OBJLoader`、`dat.gui`、`bunny-5000.obj`）均随仓库本地托管，仅进阶版 WebGL 通过 ES Module 按需从 CDN 加载 `cannon-es`。
+- **弱网友好的视频点播与本地化资源**：针对 GitHub Pages 国内访问带宽限制，视频画廊（`pages/video/videos.js` + `gallery.js`）采用 `preload="none"` 封面网格，点击后按需流式加载 `assets/video/480p/` 下的 480p H.264（`~870kbps`、`+faststart`）副本，并在 `localStorage` 中按片段记忆播放位置（1080p 原始母带保留在 `assets/video/` 下不直接对外加载）。全站第三方脚本与模型（Three.js、`OBJLoader`、`dat.gui`、`bunny-5000.obj`）均随仓库本地托管，仅进阶版 WebGL 通过 ES Module 按需从 CDN 加载 `cannon-es`。
 
 ---
 
@@ -64,7 +64,7 @@
 ├── favicon.ico                     # 全站图标
 ├── pages/                          # 核心内容与聚合页面
 │   ├── home/                       # 旧版首页 URL 的 noindex 跳转壳
-│   ├── blog/                       # 文章列表页与 12 篇博文/交互页面
+│   ├── blog/                       # 文章列表页与博文页面
 │   ├── notes/                      # 「笔记」聚合页（数学 + 算法）
 │   ├── mathematics/                # 数学专题笔记（4 篇）
 │   ├── algorithm/                  # 算法可视化与 Boids 交互演示页
@@ -90,13 +90,10 @@
 │   │   ├── math.js                 # KaTeX 行内与块级公式自动渲染引导
 │   │   ├── fourier-bg.js           # 首页「烨神」傅里叶级数绘制引擎（支持 N=12/60/600 切换）
 │   │   ├── fourier-audio.js        # 智能双模傅里叶配乐播放器（MP3 探测 + Web Audio 泛音合成）
-│   │   ├── music-analyzer.js       # 通用音乐频谱分析引擎（对数语谱图 / FFT 寻峰 / 色度圆）
-│   │   ├── golden-ratio-*.js       # 黄金分割专题交互脚本
-│   │   └── vendor/                 # 本地第三方脚本 (jquery.min.js)
+│   │   └── music-analyzer.js       # 通用音乐频谱分析引擎（对数语谱图 / FFT 寻峰 / 色度圆）
 │   ├── vendor/
 │   │   └── katex/                  # 本地化 KaTeX 公式引擎与 WOFF2 字体
 │   ├── audio/                      # 主页 Google Flow 配乐存放目录 (fourier-{1,2,3}.mp3)
-│   ├── css/                        # 专题附加样式 (golden-ratio.css)
 │   ├── data/
 │   │   └── fourier-yeshen.json     # 「烨神」二字傅里叶系数数据（每字 600 项）
 │   ├── blog/                       # 博文配图 (images/) 与内嵌视频 (videos/)
@@ -174,7 +171,7 @@ python3 scripts/normalize_filenames.py
 
 ### 运行测试
 
-`tests/` 下包含 16 个 `pytest` 单元测试与回归测试，覆盖标题提取、列表页模板幂等一致性、CSS 抽取及文件名回写逻辑：
+`tests/` 下包含 17 个 `pytest` 单元测试与回归测试，覆盖标题提取、列表页模板幂等一致性、CSS 抽取及文件名回写逻辑：
 
 ```bash
 pip install -r requirements-dev.txt

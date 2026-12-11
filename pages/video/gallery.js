@@ -47,6 +47,21 @@
     }
   }
 
+  // Remember where the open clip is, if any.
+  function saveCurrent(seconds) {
+    if (current !== -1) writePos(list[current], seconds);
+  }
+
+  function posterImg(src, className) {
+    var img = document.createElement('img');
+    img.className = className;
+    img.src = src;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+
   function buildCard(item, index) {
     var card = document.createElement('button');
     card.type = 'button';
@@ -57,20 +72,9 @@
     thumb.className = 'vthumb';
 
     // blurred fill + contained frame: portrait clips stay uncropped
-    var backdrop = document.createElement('img');
-    backdrop.className = 'vthumb-bg';
-    backdrop.src = item.poster;
-    backdrop.alt = '';
-    backdrop.loading = 'lazy';
-    backdrop.decoding = 'async';
+    var backdrop = posterImg(item.poster, 'vthumb-bg');
     backdrop.setAttribute('aria-hidden', 'true');
-
-    var img = document.createElement('img');
-    img.className = 'vthumb-fg';
-    img.src = item.poster;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
+    var img = posterImg(item.poster, 'vthumb-fg');
 
     var play = document.createElement('span');
     play.className = 'vplay';
@@ -121,9 +125,7 @@
       return;
     }
 
-    if (current !== -1) {
-      writePos(list[current], video.currentTime);
-    }
+    saveCurrent(video.currentTime);
     current = index;
     lastSaved = 0;
 
@@ -151,9 +153,7 @@
   }
 
   function close() {
-    if (current !== -1) {
-      writePos(list[current], video.currentTime);
-    }
+    saveCurrent(video.currentTime);
     video.pause();
     video.removeAttribute('src');
     video.load();
@@ -170,11 +170,11 @@
   });
 
   video.addEventListener('pause', function () {
-    if (current !== -1) writePos(list[current], video.currentTime);
+    saveCurrent(video.currentTime);
   });
 
   video.addEventListener('ended', function () {
-    if (current !== -1) writePos(list[current], 0);
+    saveCurrent(0);
     markActive(-1);
   });
 

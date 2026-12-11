@@ -74,19 +74,17 @@ VIDEO_TITLE_OVERRIDES = {
 }
 
 
+def _squash(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def extract_title(html: str, fallback: str) -> str:
     heading = HEADING_RE.search(html)
-    if heading:
-        text = TAG_RE.sub("", heading.group(1))
-        text = re.sub(r"\s+", " ", text).strip()
-        if text:
-            return text
-
+    if heading and (text := _squash(TAG_RE.sub("", heading.group(1)))):
+        return text
     match = TITLE_RE.search(html)
-    if match:
-        title = re.sub(r"\s+", " ", match.group(1)).strip()
-        if title:
-            return title
+    if match and (title := _squash(match.group(1))):
+        return title
     return fallback
 
 

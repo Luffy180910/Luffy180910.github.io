@@ -42,11 +42,11 @@
       : s.name;
   }
 
-  var linksHtml = '';
-  sections.forEach(function(s, i) {
+  // Same links for the top bar and the mobile overlay.
+  var linksHtml = sections.map(function(s, i) {
     var cls = (i === activeIndex) ? ' class="active"' : '';
-    linksHtml += '<a href="' + s.url + '"' + cls + '>' + renderLabel(s) + '</a>';
-  });
+    return '<a href="' + s.url + '"' + cls + '>' + renderLabel(s) + '</a>';
+  }).join('');
 
   var navHtml =
     '<a href="/" class="nav-brand">Luffy&#39;s Space</a>' +
@@ -63,12 +63,7 @@
   var overlay = document.createElement('div');
   overlay.className = 'nav-overlay';
   overlay.id = 'nav-overlay';
-  var overlayLinks = '';
-  sections.forEach(function(s, i) {
-    var cls = (i === activeIndex) ? ' class="active"' : '';
-    overlayLinks += '<a href="' + s.url + '"' + cls + '>' + renderLabel(s) + '</a>';
-  });
-  overlay.innerHTML = overlayLinks;
+  overlay.innerHTML = linksHtml;
 
   function mountNav() {
     document.body.insertBefore(overlay, document.body.firstChild);
@@ -87,24 +82,23 @@
     var ov = document.getElementById('nav-overlay');
     if (!btn || !ov) return;
 
+    function setOpen(open) {
+      ov.classList.toggle('open', open);
+      btn.innerHTML = open ? '&#10005;' : '&#9776;';
+    }
+
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
-      ov.classList.toggle('open');
-      btn.innerHTML = ov.classList.contains('open') ? '&#10005;' : '&#9776;';
+      setOpen(!ov.classList.contains('open'));
     });
 
     ov.querySelectorAll('a').forEach(function(a) {
-      a.addEventListener('click', function() {
-        ov.classList.remove('open');
-        btn.innerHTML = '&#9776;';
-      });
+      a.addEventListener('click', function() { setOpen(false); });
     });
 
     document.addEventListener('click', function(e) {
-      if (!ov.classList.contains('open')) return;
-      if (!ov.contains(e.target) && e.target !== btn) {
-        ov.classList.remove('open');
-        btn.innerHTML = '&#9776;';
+      if (ov.classList.contains('open') && !ov.contains(e.target) && e.target !== btn) {
+        setOpen(false);
       }
     });
   }

@@ -13,6 +13,8 @@ TARGET_DIRS = [
     ROOT / "assets" / "video",
     ROOT / "assets" / "genshin",
 ]
+# Asset folders referenced by root-relative URLs ("/assets/...").
+URL_PREFIXES = [d.relative_to(ROOT).as_posix() + "/" for d in TARGET_DIRS]
 ASSET_EXTS = {".jpg", ".jpeg", ".png", ".gif", ".mp4", ".webm", ".ico"}
 TEXT_EXTS = {".html", ".md", ".js", ".css", ".json", ".py"}
 
@@ -75,29 +77,19 @@ def build_replacements(mapping: dict[str, str]) -> dict[str, str]:
         old_name = Path(old_rel).name
         new_name = Path(new_rel).name
 
-        if old_rel.startswith("assets/blog/images/"):
-            replacements[f"/assets/blog/images/{old_name}"] = f"/assets/blog/images/{new_name}"
-        if old_rel.startswith("assets/blog/videos/"):
-            replacements[f"/assets/blog/videos/{old_name}"] = f"/assets/blog/videos/{new_name}"
-        if old_rel.startswith("assets/video/"):
-            replacements[f"/assets/video/{old_name}"] = f"/assets/video/{new_name}"
+        for prefix in URL_PREFIXES:
+            if old_rel.startswith(prefix):
+                replacements[f"/{prefix}{old_name}"] = f"/{prefix}{new_name}"
         if old_rel.startswith("assets/genshin/"):
             replacements[f"./{old_name}"] = f"./{new_name}"
-            replacements[f"/assets/genshin/{old_name}"] = f"/assets/genshin/{new_name}"
 
     return replacements
 
 
 def replace_in_text_files(replacements: dict[str, str]) -> int:
     changed = 0
-    text_files = []
-    for ext in TEXT_EXTS:
-        text_files.extend(ROOT.rglob(f"*{ext}"))
-
-    for path in sorted(set(text_files)):
-        if ".git" in path.parts:
-            continue
-        if not path.is_file():
+    for path in sorted(ROOT.rglob("*")):
+        if path.suffix not in TEXT_EXTS or ".git" in path.parts or not path.is_file():
             continue
         text = path.read_text(encoding="utf-8")
         updated = text

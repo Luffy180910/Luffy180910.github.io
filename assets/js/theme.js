@@ -36,6 +36,12 @@
     return null;
   }
 
+  function persist(theme) {
+    try {
+      localStorage.setItem(KEY, theme);
+    } catch (e) {}
+  }
+
   function currentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'light'
       ? 'light'
@@ -60,21 +66,16 @@
   }
 
   // Resolve and apply before the first paint.
-  var initial = paramTheme() || storedTheme() || 'dark';
+  var forced = paramTheme();
+  var initial = forced || storedTheme() || 'dark';
   apply(initial);
-  if (paramTheme()) {
-    try {
-      localStorage.setItem(KEY, initial);
-    } catch (e) {}
-  }
+  if (forced) persist(forced);
 
   window.DSHTheme = {
     get: currentTheme,
     set: function (theme) {
       apply(theme);
-      try {
-        localStorage.setItem(KEY, theme);
-      } catch (e) {}
+      persist(theme);
       dispatch(theme);
       return theme;
     },

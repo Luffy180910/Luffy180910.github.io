@@ -10,10 +10,6 @@ ROOT = Path(__file__).resolve().parent.parent
 STYLE_RE = re.compile(r"<style[^>]*>(.*?)</style>", re.IGNORECASE | re.DOTALL)
 
 
-def to_posix(path: Path) -> str:
-    return path.as_posix()
-
-
 def ensure_base_css() -> Path:
     base_css = ROOT / "assets" / "site" / "base.css"
     base_css.parent.mkdir(parents=True, exist_ok=True)
@@ -36,7 +32,7 @@ img, video { max-width: 100%; height: auto; }
 
 def css_output_path(html_path: Path) -> Path:
     rel = html_path.relative_to(ROOT)
-    safe_stem = to_posix(rel.with_suffix("")).replace("/", "__")
+    safe_stem = rel.with_suffix("").as_posix().replace("/", "__")
     return ROOT / "assets" / "site" / "pages" / f"{safe_stem}.css"
 
 
@@ -64,10 +60,8 @@ def extract_from_file(html_path: Path, base_css: Path) -> bool:
     out_css.write_text(css_content + "\n", encoding="utf-8")
 
     content = STYLE_RE.sub("", original)
-    rel_base = os.path.relpath(base_css, html_path.parent).replace("\\", "/")
-    rel_page_css = os.path.relpath(out_css, html_path.parent).replace("\\", "/")
-    content = ensure_link(content, rel_base)
-    content = ensure_link(content, rel_page_css)
+    for css in (base_css, out_css):
+        content = ensure_link(content, Path(os.path.relpath(css, html_path.parent)).as_posix())
     html_path.write_text(content, encoding="utf-8")
     return True
 
