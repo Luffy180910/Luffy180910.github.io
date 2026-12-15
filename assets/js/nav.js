@@ -7,12 +7,12 @@
 
   // Top-level entries mirror the four groups on the home page.
   // `paths` lists every URL prefix that belongs to an entry, so nested pages
-  // under 笔记 (maths / algorithms) and 玩乐 (video / genshin / texas)
+  // under 笔记 (maths / algorithms / hots) and 玩乐 (video / genshin / texas)
   // still highlight the right tab.
   var sections = [
     { name: '首页', url: '/' },
     { num: '§1', name: '文章', url: '/pages/blog/index.html',  paths: ['/pages/blog/'] },
-    { num: '§2', name: '笔记', url: '/pages/notes/index.html', paths: ['/pages/notes/', '/pages/mathematics/', '/pages/algorithm/'] },
+    { num: '§2', name: '笔记', url: '/pages/notes/index.html', paths: ['/pages/notes/', '/pages/mathematics/', '/pages/algorithm/', '/pages/hots/'] },
     { num: '§3', name: '作品', url: '/projects/index.html', paths: ['/projects/'] },
     { num: '§4', name: '玩乐', url: '/pages/play/index.html', paths: ['/pages/play/', '/pages/video/', '/pages/genshin/', '/pages/texas/'] }
   ];

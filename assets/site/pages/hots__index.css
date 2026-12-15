@@ -1,0 +1,551 @@
+/* Quant interview notes (pages/hots/index.html).
+   The views are built by pages/hots/hots.js; every class it adds is
+   prefixed hots-, apart from the shared .page-hero, .math-env, .proof and
+   .btn. Colours and fonts come from the base tokens, so both themes work.
+   hots.js sets body[data-view] to home, index or entry; the column narrows
+   for the index and for one problem. */
+
+.hots-page[data-view="index"] .wrap { max-width: 52rem; }
+.hots-page[data-view="entry"] .wrap { max-width: var(--container-narrow); }
+
+/* base-light.css caps .wrap > p / ul at a reading measure (and outranks a
+   lone class); these span the column. */
+.hots-page .hots-list,
+.hots-page .hots-jump,
+.hots-page .hots-colophon { max-width: none; }
+
+/* ----- Shared pieces ----- */
+.hots-kick {
+  display: block;
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hots-empty {
+  padding: var(--space-md) 0;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.hots-level {
+  font-family: var(--font-mono);
+  font-size: var(--partial-6);
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.hots-level--1 { color: var(--neon-green); }
+.hots-level--2 { color: var(--neon-yellow); }
+.hots-level--3 { color: var(--neon-red); }
+
+.hots-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .06em;
+  color: var(--ink-muted);
+}
+.hots-crumbs a { color: var(--ink-soft); }
+.hots-crumbs a:hover { color: var(--accent); }
+.hots-crumbs + .page-hero { padding-top: var(--space-lg); }
+
+/* Hairline lists: base.css draws a dash before every ul > li; not here. */
+.hots-topics,
+.hots-list,
+.hots-noted,
+.hots-hints {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.hots-topics > li,
+.hots-list > li,
+.hots-noted > li,
+.hots-hints > li {
+  margin: 0;
+  padding-left: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hots-topics > li::before,
+.hots-list > li::before { content: none; }
+
+/* ----- Opening puzzle (a plate, like FIG. 1 on the home page) ----- */
+.hots-puzzle {
+  position: relative;
+  margin: 0 0 var(--space-md);
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper-sunken) 42%, transparent);
+}
+.hots-puzzle::before,
+.hots-puzzle::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  opacity: .55;
+}
+.hots-puzzle::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+}
+.hots-puzzle::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+}
+
+.hots-puzzle__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding: .45rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .12em;
+  color: var(--ink-muted);
+}
+
+.hots-puzzle__dots { display: flex; flex-wrap: wrap; gap: 2px; }
+.hots-puzzle__dots button {
+  min-width: 30px;
+  min-height: 28px;
+  padding: 0 .3rem;
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .04em;
+  color: var(--ink-muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.hots-puzzle__dots button:hover { color: var(--ink); border-color: var(--rule-strong); }
+.hots-puzzle__dots button[aria-current="true"] {
+  color: var(--accent);
+  border-color: var(--accent-tint-strong);
+  background: var(--accent-tint);
+}
+
+.hots-puzzle__body {
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.hots-puzzle__title {
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  border: 0;                      /* the light theme rules every h2 */
+  font-size: var(--partial-12);
+}
+
+.hots-puzzle__q {
+  max-width: 40em;
+  margin: 0 0 var(--space-lg);
+  font-family: var(--font-display);
+  font-size: var(--partial-10);
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.hots-puzzle .hots-hints { max-width: 44em; margin-bottom: var(--space-lg); }
+.hots-puzzle .hots-hints > li { animation: hots-rise .26s var(--ease-out); }
+
+.hots-puzzle__ans {
+  max-width: 44em;
+  margin: 0 0 var(--space-lg);
+  padding: .8rem 1.25rem .9rem;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-tint);
+  animation: hots-rise .26s var(--ease-out);
+}
+.hots-puzzle__ans .env-num {
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.hots-puzzle__ans p {
+  margin: .15rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--partial-9);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+@keyframes hots-rise { from { opacity: 0; transform: translateY(4px); } }
+
+.hots-puzzle__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+.hots-puzzle__actions a { font-size: var(--partial-7); }
+.hots-btn--quiet { color: var(--ink-muted); border-color: var(--rule); }
+
+.hots-puzzle__next {
+  margin-left: auto;
+  min-height: 42px;
+  padding: 0 .2rem;
+  font-family: var(--font-display);
+  font-size: var(--partial-9);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+.hots-puzzle__next:hover { color: var(--accent); }
+
+.hots-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0 0 var(--space-2xl);
+  font-family: var(--font-mono);
+  font-size: var(--partial-6);
+  letter-spacing: .06em;
+}
+.hots-jump a { color: var(--ink-soft); }
+.hots-jump a:hover { color: var(--accent); }
+
+/* ----- Contents spread (1 : 1.618, like the home page) ----- */
+.hots-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  scroll-margin-top: calc(var(--nav-height) + var(--space-lg));
+}
+
+.hots-intro {
+  margin: 0 0 var(--space-xl);
+  font-size: var(--partial-7);
+  color: var(--ink-soft);
+}
+
+.hots-topics { margin-bottom: var(--space-xl); }
+.hots-topics a {
+  display: block;
+  padding: .95rem .5rem;
+  color: var(--ink);
+  transition: background-color var(--transition-base), padding-left var(--transition-base);
+}
+.hots-topics a:hover { background: var(--accent-tint); padding-left: .85rem; text-decoration: none; }
+.hots-topic__row { display: flex; align-items: baseline; gap: .65rem; }
+.hots-topic__sec,
+.hots-topic__meta {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .08em;
+  color: var(--ink-muted);
+  transition: color var(--transition-fast);
+}
+.hots-topic__meta { margin-left: auto; white-space: nowrap; }
+.hots-topic__title {
+  font-family: var(--font-display);
+  font-size: var(--partial-10);
+  font-weight: 500;
+  line-height: 1.3;
+  transition: color var(--transition-fast);
+}
+.hots-topics a:hover .hots-topic__sec,
+.hots-topics a:hover .hots-topic__title { color: var(--accent); }
+.hots-topic__desc {
+  display: block;
+  margin: .2rem 0 0 2.65rem;
+  font-size: var(--partial-7);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.hots-noted { margin-bottom: var(--space-xl); }
+.hots-noted a {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: .1rem .75rem;
+  align-items: baseline;
+  padding: .85rem .5rem;
+  color: var(--ink);
+  transition: background-color var(--transition-base), padding-left var(--transition-base);
+}
+.hots-noted a:hover { background: var(--accent-tint); padding-left: .85rem; text-decoration: none; }
+.hots-noted__num { font-family: var(--font-mono); font-size: var(--partial-5); letter-spacing: .06em; color: var(--ink-muted); }
+.hots-noted__title { font-family: var(--font-display); font-size: var(--partial-8); font-weight: 500; }
+.hots-noted__say {
+  grid-column: 2;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--partial-7);
+  font-style: italic;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hots-noted a:hover .hots-noted__title { color: var(--accent); }
+
+.hots-more {
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--partial-6);
+  letter-spacing: .04em;
+}
+
+/* ----- Problem rows (contents and index) ----- */
+.hots-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: .2rem 1rem;
+  align-items: baseline;
+  padding: 1rem .5rem;
+  color: var(--ink);
+  transition: background-color var(--transition-base), padding-left var(--transition-base);
+}
+.hots-row:hover { background: var(--accent-tint); padding-left: 1rem; text-decoration: none; }
+.hots-row__num {
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .08em;
+  color: var(--ink-muted);
+  transition: color var(--transition-fast);
+}
+.hots-row__title {
+  font-family: var(--font-display);
+  font-size: var(--partial-9);
+  font-weight: 500;
+  line-height: 1.45;
+  transition: color var(--transition-fast);
+}
+.hots-row__title small {
+  display: block;
+  margin-top: .1rem;
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.hots-row__note {
+  display: block;
+  margin-top: .3rem;
+  font-size: var(--partial-7);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.hots-row:hover .hots-row__num,
+.hots-row:hover .hots-row__title { color: var(--accent); }
+
+/* ----- Index filters ----- */
+.hots-filters {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-lg);
+  padding: 0 0 var(--space-md);
+  border-bottom: 1px solid var(--rule);
+}
+.hots-filters__group { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.hots-filters__label {
+  min-width: 3.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .12em;
+  color: var(--ink-muted);
+}
+.hots-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 .5rem;
+  font-family: var(--font-mono);
+  font-size: var(--partial-6);
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.hots-chip:hover { color: var(--ink); border-color: var(--rule-strong); }
+.hots-chip[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent-tint-strong);
+  background: var(--accent-tint);
+}
+
+/* ----- One problem ----- */
+/* The column is already narrow; let the blocks fill it edge to edge. */
+.hots-page[data-view="entry"] .math-env,
+.hots-page[data-view="entry"] .proof,
+.hots-page[data-view="entry"] p { max-width: none; }
+
+.hots-answer {
+  font-family: var(--font-display);
+  font-size: var(--partial-9);
+  line-height: 1.6;
+}
+
+.hots-sec { margin: 0 0 var(--space-xl); }
+
+.hots-hints > li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .65rem;
+  padding: .7rem 0;
+}
+.hots-hints__num {
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.hots-hints > li.is-locked { font-style: italic; color: var(--ink-muted); }
+.hots-hints > li.is-locked .hots-hints__num { color: var(--ink-muted); font-style: normal; }
+
+.hots-more-hint {
+  min-height: 38px;
+  margin-top: var(--space-sm);
+  padding: 0 .1rem;
+  font-family: var(--font-mono);
+  font-size: var(--partial-6);
+  letter-spacing: .06em;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.hots-more-hint:hover { color: var(--accent-hover); }
+
+.hots-ref > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: .7rem 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+.hots-ref > summary::-webkit-details-marker { display: none; }
+.hots-ref > summary .hots-kick { margin: 0; }
+.hots-ref > summary:hover .hots-kick { color: var(--accent); }
+.hots-ref__toggle {
+  font-family: var(--font-mono);
+  font-size: var(--partial-6);
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.hots-ref[open] > summary { border-bottom-color: transparent; }
+.hots-ref .math-env { margin: var(--space-sm) 0 0; }
+.hots-ref .proof { margin-bottom: 0; }
+
+.hots-mine { padding-top: var(--space-lg); border-top: 1px solid var(--rule); }
+.hots-mine__say {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-display);
+  font-size: var(--partial-9);
+  font-style: italic;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.hots-mine__label {
+  display: block;
+  margin: 0 0 .35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.hots-mine__note { margin: 0; white-space: pre-wrap; color: var(--ink-soft); }
+
+.hots-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  border-top: 1px solid var(--rule);
+}
+.hots-pager a {
+  display: block;
+  padding: var(--space-md) .25rem;
+  color: var(--ink);
+  transition: color var(--transition-fast);
+}
+.hots-pager a:hover { color: var(--accent); text-decoration: none; }
+.hots-pager span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .1em;
+  color: var(--ink-muted);
+}
+.hots-pager b { font-family: var(--font-display); font-weight: 500; color: inherit; }
+.hots-pager__next { text-align: right; }
+
+.hots-keys {
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .04em;
+  color: var(--ink-muted);
+}
+.hots-keys kbd {
+  padding: 0 .3rem;
+  font: inherit;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+/* ----- Colophon ----- */
+.hots-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--partial-5);
+  letter-spacing: .04em;
+  line-height: 1.85;
+  color: var(--ink-muted);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 940px) {
+  .hots-spread { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .hots-puzzle__dots,
+  .hots-keys { display: none; }
+  .hots-puzzle__next { margin-left: 0; }
+  .hots-row { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .hots-row .hots-level { grid-column: 2; }
+  .hots-topic__desc { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hots-puzzle .hots-hints > li,
+  .hots-puzzle__ans { animation: none; }
+}

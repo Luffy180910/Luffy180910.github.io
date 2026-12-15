@@ -15,9 +15,10 @@
 | --- | --- | --- |
 | **首页** | `index.html` | 站点门户：四组核心入口 + 「烨神」傅里叶级数动态手写图版 |
 | **文章** | `pages/blog/` | 随笔、技术译文与古文收藏（弗洛伊德纪念文、SEU Love Story、What CS Majors Should Know、春游梅花山、滕王阁序等） |
-| **笔记** | `pages/notes/index.html` | 数学与算法两个专题目录的聚合索引页 |
+| **笔记** | `pages/notes/index.html` | 数学、算法与面试题三个专题的聚合索引页 |
 | ↳ 数学 | `pages/mathematics/` | RSA 加密算法、博弈论基础、苏格拉底的麦穗（最优停止问题）、非负矩阵（Perron-Frobenius 理论与矩阵博弈） |
 | ↳ 算法 | `pages/algorithm/` | 群体智能与最优化可视化：Boids 鸟群模型（含独立交互演示页 `boid-model/boids-model.html`）与 2D/3D TSP 模拟退火 |
+| ↳ 面试题 | `pages/hots/index.html` | 量化面试题手记：23 道题（逻辑、数论、几何、组合、博弈、概率，改编自《Heard on the Street》），逐条提示、参考解析与个人点评 |
 | **作品** | `projects/index.html` | 交互作品聚合目录页 |
 | ↳ 频谱分析台 | `projects/music-analyzer/index.html` | 通用 STFT 声学分析三图版 + 五种声画几何可视化（泛音茎叶图、李萨如复调结、驻波泛音弦、音级余晖圆、「烨神」XY 示波器音乐），支持拖入本地音频离线解析 |
 | ↳ WebGL | `projects/webgl-coursework/` | 基于 Three.js 的视觉计算三维渲染与物理模拟项目（基础版与进阶版双页面，右下角可互相切换） |
@@ -25,6 +26,15 @@
 | ↳ 视频 | `pages/video/index.html` | League of Legends 精彩集锦画廊（9 段视频，封面网格按需点播、自动记忆播放进度） |
 | ↳ 原神 | `pages/genshin/index.html` | 原神角色立绘画廊（图片懒加载） |
 | ↳ 德州 | `pages/texas/index.html` | 德州扑克牌局记录与战绩统计面板 |
+
+### 量化面试题手记说明
+
+`pages/hots/` 是一个按 URL hash 路由的单页：`hots.js` 读取同目录的 `data.json` 渲染目录（`#/`）、题目索引（`#/all`、`#/tp/<题型>`）和单题页（`#/p/<编号>`）。
+
+- **新增或修改题目**：只改 `data.json`。每题的字段含义写在 `hots.js` 文件头注释里，`tests/test_hots_data.py` 会校验字段结构、编号格式与公式写法。
+- **公式**：用 `$…$` 包裹，由 KaTeX 渲染；JSON 里的反斜杠要写成 `\\`（如 `\\sqrt{5}`），公式里的百分号写成 `\\%`。
+- **开场题**：把 `pin` 设为 `true` 的题会放进目录页的开场题轮播；一题都没标时取前 8 题。
+- **旧地址**：根目录的 `hots/index.html` 只是跳转壳，会把 `/hots/#/p/P03` 这类旧链接连同 hash 转到 `/pages/hots/`。
 
 ### WebGL 作品说明
 
@@ -63,12 +73,14 @@
 ├── index.html                      # 站点真实首页（四组入口 + 傅里叶字纹图版）
 ├── CNAME                           # 自定义域名配置 (luffy-d.me)
 ├── favicon.ico                     # 全站图标
+├── hots/                           # 旧 /hots/ 地址的 noindex 跳转壳（保留 hash）
 ├── pages/                          # 核心内容与聚合页面
 │   ├── home/                       # 旧版首页 URL 的 noindex 跳转壳
 │   ├── blog/                       # 文章列表页与博文页面
 │   ├── notes/                      # 「笔记」聚合页（数学 + 算法）
 │   ├── mathematics/                # 数学专题笔记（4 篇）
 │   ├── algorithm/                  # 算法可视化与 Boids 交互演示页
+│   ├── hots/                       # 量化面试题手记 (index.html, hots.js, data.json)
 │   ├── play/                       # 「玩乐」聚合页（视频 + 原神 + 德州）
 │   ├── video/                      # 视频画廊页 (index.html, videos.js, gallery.js)
 │   ├── genshin/                    # 原神立绘画廊页
@@ -88,7 +100,7 @@
 │   ├── js/
 │   │   ├── theme.js                # 首屏前亮/暗主题引导与状态管理
 │   │   ├── nav.js                  # 全站顶栏导航（§1–§4）、主题按钮与移动端菜单注入
-│   │   ├── math.js                 # KaTeX 行内与块级公式自动渲染引导
+│   │   ├── math.js                 # KaTeX 行内与块级公式自动渲染引导（动态内容调用 DSHMath.render）
 │   │   ├── fourier-bg.js           # 首页「烨神」傅里叶级数绘制引擎（支持 N=12/60/600 切换）
 │   │   ├── fourier-audio.js        # 智能双模傅里叶配乐播放器（MP3 探测 + Web Audio 泛音合成）
 │   │   └── music-analyzer.js       # 通用音乐频谱分析引擎（对数语谱图 / FFT 寻峰 / 色度圆）
@@ -172,7 +184,7 @@ python3 scripts/normalize_filenames.py
 
 ### 运行测试
 
-`tests/` 下包含 19 个 `pytest` 单元测试与回归测试，覆盖标题提取、列表页模板幂等一致性、CSS 抽取及文件名回写逻辑：
+`tests/` 下包含 22 个 `pytest` 单元测试与回归测试，覆盖标题提取、列表页模板幂等一致性、CSS 抽取、文件名回写、泛音列字号以及面试题数据校验：
 
 ```bash
 pip install -r requirements-dev.txt
