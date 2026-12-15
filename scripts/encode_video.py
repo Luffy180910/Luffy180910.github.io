@@ -33,8 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "assets" / "video" / "480p"
 POSTER_DIR = ROOT / "assets" / "video" / "poster"
 
-# short edge 480, long edge free — works for both landscape and portrait
-SCALE = "scale='if(gt(iw,ih),-2,480)':'if(gt(iw,ih),480,-2)'"
+# short edge 480 (never upscaled), long edge free — works for both
+# landscape and portrait
+SCALE = "scale='if(gt(iw,ih),-2,min(480,iw))':'if(gt(iw,ih),min(480,ih),-2)'"
 
 
 def need(tool: str) -> None:

@@ -12,7 +12,7 @@ Scope
 | `assets/site/generated-list-pages.css` | only if missing |
 
 The video page was hand-rewritten into a poster grid driven by
-`pages/video/videos.js` + `assets/site/video-gallery.css`. Rendering it from a
+`pages/video/videos.js` + `assets/site/pages/video__index.css`. Rendering it from a
 template here would overwrite that work, so this script deliberately only
 maintains its data (`video.json`) and leaves the markup alone.
 
@@ -31,9 +31,8 @@ Two rules keep it safe:
 1. `render_blog_index` must reproduce `pages/blog/index.html` exactly. If you
    restyle that page, edit the page *and* the template together —
    `test_rendered_blog_index_matches_committed_page` enforces this.
-2. `generated-list-pages.css` is written only when missing (the same convention
-   `extract_inline_css.py` uses for `base.css`), so the hand-authored
-   stylesheet is never clobbered.
+2. `generated-list-pages.css` is written only when missing, so the
+   hand-authored stylesheet is never clobbered.
 
 Display titles come from `extract_title` unless listed in the override maps
 below. The overrides are the single source of truth for both the JSON indexes
@@ -143,7 +142,7 @@ def render_blog_index(items: list[dict[str, str]]) -> str:
 
 <div class="wrap">
     <div class="cyber-hero">
-        <span class="eyebrow">§ 01 · Essays &amp; Archives</span>
+        <span class="eyebrow">§ 1 · Essays &amp; Archives</span>
         <h1>Blog Articles</h1>
         <p class="subtitle">技术译文 · 影像随笔 · 古文收藏</p>
     </div>

@@ -1,8 +1,12 @@
 /* ============================================================
-   Paper & Ink — base.css
+   LIGHT THEME — "Paper & Ink"  (base-light.css)
    An editorial design system: warm paper, ink text, one vermilion
    accent, serif display type, hairline rules, generous whitespace.
    No glows, no gradients, no scanlines.
+
+   assets/js/theme.js swaps this sheet in for base.css. The
+   @type-scale and @layout-tokens blocks below must stay identical to
+   the ones in base.css (tests/test_type_scale.py checks it).
 
    Compatibility note: the token names below (--neon-*, --glow-*,
    --bg-*, --text-*, --border-*) are the original contract consumed by
@@ -88,6 +92,34 @@
 }
 /* @type-scale:end ---------------------------------------------------------- */
 
+/* @layout-tokens:begin -----------------------------------------------------
+   Layout geometry shared by both themes. Keep this block identical in
+   base.css and base-light.css (tests/test_type_scale.py checks it, and that
+   neither file redefines these tokens elsewhere), so switching theme only
+   recolours the page and never moves it.
+   ------------------------------------------------------------------------- */
+:root {
+  --space-xs: .25rem;
+  --space-sm: .5rem;
+  --space-md: 1rem;
+  --space-lg: 1.75rem;
+  --space-xl: 2.75rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --container-max: 76rem;
+  --container-narrow: 44rem;
+  --measure: 68ch;                              /* long-form reading width */
+  --nav-height: 4rem;
+  --gutter: clamp(1.125rem, 4vw, 3rem);         /* .wrap and nav side padding */
+  --gutter-narrow: clamp(1.125rem, 4vw, 2rem);  /* .container-narrow */
+
+  --radius-sm: 2px;                             /* monograph squareness */
+  --radius-md: 2px;
+  --radius-lg: 4px;
+}
+/* @layout-tokens:end ------------------------------------------------------- */
+
 /* ----- Palette ----- */
 :root {
   color-scheme: light;
@@ -136,31 +168,11 @@
   --border-cyan: var(--accent-tint-strong);
   --border-magenta: var(--accent-tint-strong);
 
-  /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 72px;
-
-  /* Layout */
-  --container-max: 1080px;
-  --container-narrow: 720px;
-  --measure: 68ch;
-  --nav-height: 60px;
-
   /* Typography */
   --font-display: var(--font-serif);
   --font-body: var(--font-serif);
   --font-mono: "SF Mono", "Fira Code", "Cascadia Code", "JetBrains Mono",
     ui-monospace, monospace;
-
-  /* Radii — editorial, near-square */
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -285,17 +297,19 @@ pre code { padding: 0; background: none; border: 0; }
 
 /* ----- Layout ----- */
 .wrap {
+  width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-xl) var(--gutter);
 }
 
 .wrap + .wrap { margin-top: var(--space-xl); }
 
 .container-narrow {
+  width: 100%;
   max-width: var(--container-narrow);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-xl) var(--gutter-narrow);
 }
 
 /* Reading measure for long-form prose */
@@ -305,6 +319,9 @@ pre code { padding: 0; background: none; border: 0; }
 .wrap > blockquote {
   max-width: var(--measure);
 }
+
+/* Card grids are layout, not prose: span the container as in base.css. */
+.wrap > ul.card-grid { max-width: none; }
 
 /* ----- Page hero ----- */
 .page-hero,
@@ -502,7 +519,7 @@ tr:hover td { background: var(--accent-tint); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--space-lg);
+  padding: 0 var(--gutter);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
@@ -627,27 +644,12 @@ body.has-cyber-nav {
 
 /* ----- Responsive ----- */
 @media (max-width: 768px) {
-  :root {
-    --container-max: 100%;
-    --space-lg: 18px;
-    --space-xl: 26px;
-    --space-2xl: 36px;
-    --space-3xl: 48px;
-  }
-
   h2 { font-size: var(--partial-10); }
-
-  .wrap,
-  .container-narrow {
-    padding: var(--space-lg) var(--space-md);
-  }
 
   .card-grid { grid-template-columns: 1fr; }
 
   .nav-hamburger { display: block; }
   .nav-links { display: none; }
-
-  #cyber-nav { padding: 0 var(--space-md); }
 }
 
 @media (max-width: 480px) {
