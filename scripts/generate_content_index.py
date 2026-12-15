@@ -143,7 +143,7 @@ def render_blog_index(items: list[dict[str, str]]) -> str:
 
 <div class="wrap">
     <div class="cyber-hero">
-        <span class="eyebrow">§ 01 · Essays &amp; Archives</span>
+        <span class="eyebrow">§ 1 · Essays &amp; Archives</span>
         <h1>Blog Articles</h1>
         <p class="subtitle">技术译文 · 影像随笔 · 古文收藏</p>
     </div>
