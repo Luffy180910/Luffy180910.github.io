@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsfeed · Luffy's Space</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="每天早上更新的几条新闻：AI 数学证明、OpenAI、Anthropic、Google DeepMind、马斯克、3Blue1Brown、数学频道、AI 陪伴、语音和量化，每条一句话说明为什么值得看。">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/site/base.css">
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site/pages/newsfeed__index.css">
+</head>
+<body class="nf-page">
+
+<!-- Stories live in ./data.json and are rendered by ./newsfeed.js.
+     To refresh, replace data.json only; see ./README.md. -->
+<main class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 1 · Newsfeed</span>
+        <h1>Newsfeed</h1>
+        <p class="subtitle" id="nf-updated">正在载入…</p>
+    </header>
+    <nav class="nf-jump" id="nf-jump" aria-label="分类"></nav>
+    <div class="nf-feed" id="nf-feed">
+        <noscript><p class="nf-note">这一页需要 JavaScript 才能显示新闻。</p></noscript>
+    </div>
+</main>
+
+<footer class="wrap">
+    <p class="nf-colophon">每天早上 8 点（太平洋时间）更新。每条链接指向原始报道或官方页面；标“经报道转述”的是没能直接读到原帖的内容。</p>
+</footer>
+
+<script src="/assets/js/nav.js"></script>
+<script defer src="/pages/newsfeed/newsfeed.js"></script>
+</body>
+</html>

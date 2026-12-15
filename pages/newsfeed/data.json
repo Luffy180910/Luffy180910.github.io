@@ -1,0 +1,160 @@
+{
+  "updated": "2026年12月14日 周一 · 晚上 9:40（太平洋时间）",
+  "sections": [
+    {
+      "id": "aimath",
+      "name": "AI 数学证明进展",
+      "items": [
+        {
+          "title": "OpenAI 公开 12 篇数学手稿，声称证明了扩展黎曼猜想和 abc 猜想",
+          "date": "12月12日",
+          "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+          "why": "Lean 形式化证明通过了 MIT 数学家的外部检查，但有教授说它“不像人类能认出的数学”，思路本身还没人确认。"
+        },
+        {
+          "title": "Quanta：一周之内四个大问题被 AI 参与的工作宣布解决",
+          "date": "12月11日",
+          "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+          "why": "不变子空间问题、四维光滑庞加莱猜想、奇点消解和 abc 猜想都有新进展，文章逐个写清了哪些已被验证、哪些还没有。"
+        },
+        {
+          "title": "陶哲轩博客：一份由数学家整理的“AI 生成证明点评”合集",
+          "date": "12月13日",
+          "url": "https://terrytao.wordpress.com/2026/12/",
+          "why": "Sylvia Serfaty 收集了数学家对 AI 证明的逐篇点评，是判断这些证明到底可不可信的好入口。"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "items": [
+        {
+          "title": "OpenAI 发布 Skydive：在 Mac 上用语音或打字让 ChatGPT 实时操作电脑",
+          "date": "12月14日",
+          "url": "https://openai.com/index/meet-skydive/",
+          "why": "比原来的电脑操控快 17 到 26 倍，目前只开放给 Pro 和 Business Premium 用户，仅限 macOS。"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "items": [
+        {
+          "title": "Anthropic 上市后首批内部人士股份今天解禁",
+          "date": "12月15日",
+          "url": "https://fool.com/investing/2026/12/14/dec-15-could-be-a-huge-day-for-anthropic-stock",
+          "why": "约 3.03 亿股（超过 360 亿美元）可以卖出，而 12月21日它进入纳斯达克 100，指数基金买盘可能抵消一部分抛压，是一道现成的事件驱动交易题。"
+        }
+      ]
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind / Gemini",
+      "items": [
+        {
+          "title": "Gemini 推出能自己办事的 Agent，Gemini Live 换成更快的 Gemini 4 Live",
+          "date": "12月14日",
+          "url": "https://siliconangle.com/2026/12/14/google-releases-new-gemini-agent-major-gemini-live-upgrade/",
+          "why": "和 OpenAI 同一天发电脑代理类产品，而且两项都免费，先在美国、加拿大、澳大利亚和韩国上线。"
+        }
+      ]
+    },
+    {
+      "id": "musk",
+      "name": "马斯克 / xAI",
+      "items": [
+        {
+          "title": "马斯克：在 Tesla 车里就能用 Grok Bots",
+          "date": "12月14日报道",
+          "via": "X 帖子经报道转述",
+          "url": "https://www.tikr.com/blog/musk-access-your-grok-bots-from-your-tesla-the-merger-is-dead-so-what-does-tesla-get-out-of-it",
+          "why": "Tesla 和 SpaceX 刚取消合并谈判，Grok 属于 SpaceX，Tesla 的车变成了它的一个入口。"
+        },
+        {
+          "title": "马斯克称 xAI 未发布的 1.7 万亿参数模型明显强于自家 2.5 万亿参数模型",
+          "date": "12月14日报道",
+          "via": "报道没说明他在哪里发言",
+          "url": "https://wisevoter.com/world/us/2026/12/14/musk-claims-xai-model-outperforms-larger-system",
+          "why": "目前没有公开基准，只是他本人的说法；他还说在做一个 1.8 万亿参数、预计更强的模型。"
+        }
+      ]
+    },
+    {
+      "id": "leaders",
+      "name": "负责人访谈和长文",
+      "items": [
+        {
+          "title": "Dario Amodei 上《60 分钟》：Anthropic 没有“危险到不能发布”的模型",
+          "date": "12月13日播出",
+          "url": "https://news.bloomberglaw.com/artificial-intelligence/anthropic-ceo-says-none-of-its-models-too-dangerous-to-release",
+          "why": "同一周 Anthropic 的风险报告说失控风险比 8 月上升但仍“低”，两边可以对照着看。"
+        }
+      ]
+    },
+    {
+      "id": "3b1b",
+      "name": "3Blue1Brown",
+      "note": "过去 24 小时 3blue1brown.com 没有新视频或课程；YouTube 和 B 站频道页今天读不到，没法确认 Shorts。",
+      "items": [
+        {
+          "title": "3Blue1Brown 在 YouTube 预告新视频：从马克杯上的牛顿迭代公式说起",
+          "date": "12月11日",
+          "via": "YouTube 动态经报道转述",
+          "url": "https://agihunt.info/en/p/1a261712f3513736f4275a7d828",
+          "why": "还没公布上线日期，看起来会讲简单公式如何产生复杂结构，可以留意。"
+        },
+        {
+          "title": "他最近一期：《如果 AI 解决了黎曼猜想会怎样？》",
+          "date": "11月21日",
+          "url": "https://www.3blue1brown.com/?topic=all",
+          "why": "这周 OpenAI 的手稿让这个假设又成了现实问题，值得回看他采访的数学家怎么看“读不懂但机器验证过”的证明。"
+        }
+      ]
+    },
+    {
+      "id": "mathch",
+      "name": "数学频道",
+      "note": "Mathologer 最近一期是 4 月 11 日，没有新视频；Stand-up Maths 的视频列表今天读不到。",
+      "items": [
+        {
+          "title": "Numberphile：Levent Alpöge 该不该拿菲尔兹奖？",
+          "date": "12月10日",
+          "url": "https://www.numberphile.com/videos",
+          "why": "讨论的正是那位和 Claude 一起宣布证明黎曼猜想的数学家，和这周的 AI 证明话题直接相关。"
+        }
+      ]
+    },
+    {
+      "id": "companion",
+      "name": "AI 陪伴",
+      "items": [
+        {
+          "title": "Character.AI 出售听证今天继续，法院还没裁决",
+          "date": "12月15日 早上 6:30（太平洋时间）",
+          "url": "https://elevenflo.com/cases/character-technologies-inc-20283/analysis",
+          "why": "法院要决定成年用户的账号和聊天记录能不能随平台卖给新买家，隐私监察人建议必须让每个用户主动同意。"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "name": "语音 / TTS",
+      "note": "过去两天没有值得看的 TTS 或声音克隆新发布。",
+      "items": []
+    },
+    {
+      "id": "quant",
+      "name": "量化",
+      "items": [
+        {
+          "title": "Jane Street 不到两年成为零售期权第三大做市商",
+          "date": "12月14日",
+          "url": "https://money.whatfinger.com/2026/12/14/jane-street-emerges-as-force-to-be-reckoned-with-in-retail-options-trading",
+          "why": "排在 Citadel Securities 和 IMC/Dash 之后；面试聊做市和期权订单流时是很新的例子。"
+        }
+      ]
+    }
+  ]
+}
