@@ -13,7 +13,6 @@
 		<script src="three.js"></script>
         <script src="OBJloader.js"></script>
 		<script>
-            // import dicesix from '@/assets/dicesix.obj';
             "use strict"; // https://stackoverflow.com/q/1335851/72470
 
             // Global variables that are available in all functions.
@@ -253,16 +252,14 @@
 
         //Task 1: create a cube/Task 7: Cube with textures mapped
         function createCube() {
-            var texture = new THREE.TextureLoader().load();
             var geometry = new THREE.BoxBufferGeometry(2, 2, 2);
             var material = new THREE.LineBasicMaterial();
             cube = new THREE.Mesh(geometry, material);
         }
 
         function createTexturesCube() {
-            var textureLoader = new THREE.TextureLoader();
             var texturesGeometry = new THREE.BoxBufferGeometry(2, 2, 2);
-            var materials = new THREE.MeshLambertMaterial();
+            var materials = loadCubeTextures();
             texturesCube = new THREE.Mesh(texturesGeometry, materials);
             scene.add(texturesCube);
         }            
@@ -360,26 +357,19 @@
         function loadCubeTextures() {
 
             const textureLoader = new THREE.TextureLoader();
-            const materials = [
-                new THREE.MeshBasicMaterial({
-                    map: textureLoader.load("https://luffy180910.github.io/projects/webgl-coursework/dice-six/dice-six-faces-one.jpg")
-                }),
-                new THREE.MeshBasicMaterial({
-                    map: textureLoader.load('./dice-six/dice-six-faces-one.jpg')
-                }),
-                new THREE.MeshBasicMaterial({
-                    map: textureLoader.load(`./dice-six/dice-six-faces-one.jpg`)
-                }),
-                new THREE.MeshBasicMaterial({
-                    map: textureLoader.load(`Textures/arsenal4.jpeg`)
-                }),
-                new THREE.MeshBasicMaterial({
-                    map: textureLoader.load(`Textures/arsenal5.jpeg`)
-                }),
-                new THREE.MeshBasicMaterial({
-                    map: textureLoader.load(`Textures/arsenal6.jpeg`)
-                }),
+            // BoxGeometry face order is +x, -x, +y, -y, +z, -z; opposite faces sum to 7.
+            // Full literal paths so tests/test_site_integrity.py can check them.
+            const faces = [
+                '/projects/webgl-coursework/dice-six/dice-six-faces-one.png',
+                '/projects/webgl-coursework/dice-six/dice-six-faces-six.png',
+                '/projects/webgl-coursework/dice-six/dice-six-faces-two.png',
+                '/projects/webgl-coursework/dice-six/dice-six-faces-five.png',
+                '/projects/webgl-coursework/dice-six/dice-six-faces-three.png',
+                '/projects/webgl-coursework/dice-six/dice-six-faces-four.png'
             ];
+            const materials = faces.map(function (url) {
+                return new THREE.MeshLambertMaterial({ map: textureLoader.load(url) });
+            });
             return materials;
         }
 
@@ -387,7 +377,7 @@
         function createBunny() {
             var bunnyLoad = new THREE.OBJLoader();
             bunnyLoad.load(
-                'https://luffy180910.github.io/projects/webgl-coursework/bunny-5000.obj',
+                '/projects/webgl-coursework/bunny-5000.obj',
                 function (object) {
                     object.scale.set(0.4, 0.4, 0.4);
                     object.position.x -= 0.5;
