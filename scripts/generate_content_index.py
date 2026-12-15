@@ -31,9 +31,8 @@ Two rules keep it safe:
 1. `render_blog_index` must reproduce `pages/blog/index.html` exactly. If you
    restyle that page, edit the page *and* the template together —
    `test_rendered_blog_index_matches_committed_page` enforces this.
-2. `generated-list-pages.css` is written only when missing (the same convention
-   `extract_inline_css.py` uses for `base.css`), so the hand-authored
-   stylesheet is never clobbered.
+2. `generated-list-pages.css` is written only when missing, so the
+   hand-authored stylesheet is never clobbered.
 
 Display titles come from `extract_title` unless listed in the override maps
 below. The overrides are the single source of truth for both the JSON indexes
