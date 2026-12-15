@@ -34,7 +34,6 @@
 - **新增或修改题目**：只改 `data.json`。每题的字段含义写在 `hots.js` 文件头注释里，`tests/test_hots_data.py` 会校验字段结构、编号格式与公式写法。
 - **公式**：用 `$…$` 包裹，由 KaTeX 渲染；JSON 里的反斜杠要写成 `\\`（如 `\\sqrt{5}`），公式里的百分号写成 `\\%`。
 - **开场题**：把 `pin` 设为 `true` 的题会放进目录页的开场题轮播；一题都没标时取前 8 题。
-- **旧地址**：根目录的 `hots/index.html` 只是跳转壳，会把 `/hots/#/p/P03` 这类旧链接连同 hash 转到 `/pages/hots/`。
 
 ### WebGL 作品说明
 
@@ -73,7 +72,6 @@
 ├── index.html                      # 站点真实首页（四组入口 + 傅里叶字纹图版）
 ├── CNAME                           # 自定义域名配置 (luffy-d.me)
 ├── favicon.ico                     # 全站图标
-├── hots/                           # 旧 /hots/ 地址的 noindex 跳转壳（保留 hash）
 ├── pages/                          # 核心内容与聚合页面
 │   ├── home/                       # 旧版首页 URL 的 noindex 跳转壳
 │   ├── blog/                       # 文章列表页与博文页面
