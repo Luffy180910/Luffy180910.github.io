@@ -12,7 +12,7 @@ Scope
 | `assets/site/generated-list-pages.css` | only if missing |
 
 The video page was hand-rewritten into a poster grid driven by
-`pages/video/videos.js` + `assets/site/video-gallery.css`. Rendering it from a
+`pages/video/videos.js` + `assets/site/pages/video__index.css`. Rendering it from a
 template here would overwrite that work, so this script deliberately only
 maintains its data (`video.json`) and leaves the markup alone.
 
