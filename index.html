@@ -31,111 +31,84 @@
 </head>
 <body class="home-page">
 
-<main class="wrap home-spread">
-    <div class="home-folio">
+<main>
+    <section class="wrap home-hero">
         <header class="home-masthead">
-            <span class="home-masthead__rule" aria-hidden="true"></span>
             <h1>Luffy's Space</h1>
             <p class="home-masthead__sub">Essays, Mathematical Notes &amp; Interactive Works</p>
+            <p class="home-masthead__fig">
+                图里的笔由 <span data-harmonics-label>600</span> 个首尾相接的圆带动，正在写「<span class="glyph-tag is-active" data-glyph-idx="0">烨</span><span class="glyph-tag" data-glyph-idx="1">神</span>」。减少圆的个数，看字迹怎样走样。
+            </p>
+            <div class="home-masthead__formula">$$z(t) = \sum_{k=1}^{N} c_k\, e^{2\pi i f_k t}$$</div>
         </header>
 
-        <nav class="home-contents" aria-label="站点主要板块">
-            <ul class="home-entries">
-                <li class="entry">
-                    <a href="/pages/blog/index.html">
-                        <div class="entry__row">
-                            <span class="entry__sec">§ 1</span>
-                            <h2 class="entry__title">文章</h2>
-                            <span class="entry__meta">5 篇</span>
-                        </div>
-                        <p class="entry__desc">技术译文、影像随笔与古文收藏</p>
-                    </a>
-                </li>
-                <li class="entry">
-                    <a href="/pages/notes/index.html">
-                        <div class="entry__row">
-                            <span class="entry__sec">§ 2</span>
-                            <h2 class="entry__title">笔记</h2>
-                            <span class="entry__meta">数学 4 · 算法 2 · 面试 23</span>
-                        </div>
-                        <p class="entry__desc">数论密码、博弈论、复基底分形、群体智能与量化面试题</p>
-                    </a>
-                </li>
-                <li class="entry">
-                    <a href="/projects/index.html">
-                        <div class="entry__row">
-                            <span class="entry__sec">§ 3</span>
-                            <h2 class="entry__title">作品</h2>
-                            <span class="entry__meta">声学频谱 · WebGL · 海斗助手</span>
-                        </div>
-                        <p class="entry__desc">傅里叶音乐频谱分析台、三维物理模拟与海克斯大乱斗助手</p>
-                    </a>
-                </li>
-                <li class="entry">
-                    <a href="/pages/play/index.html">
-                        <div class="entry__row">
-                            <span class="entry__sec">§ 4</span>
-                            <h2 class="entry__title">玩乐</h2>
-                            <span class="entry__meta">9 视频 · 6 立绘 · 德州实验</span>
-                        </div>
-                        <p class="entry__desc">LoL 集锦、角色画廊与德州概率实验室</p>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+        <figure class="fourier-stage" aria-label="图 1：傅里叶级数绘制「烨神」与泛音配乐">
+            <canvas id="fourier-bg" class="fourier-bg" aria-hidden="true"></canvas>
 
-        <footer class="home-colophon">
-            <span>Host Luffy</span>
-            <span class="home-colophon__sep" aria-hidden="true">·</span>
-            <a href="mailto:luffydanbulao@gmail.com">luffydanbulao@gmail.com</a>
-        </footer>
-    </div>
-
-    <section class="fourier-stage" aria-label="图版一：傅里叶级数绘制「烨神」与泛音配乐">
-        <figure class="fourier-plate">
-            <div class="fourier-plate__head">
-                <span class="fourier-plate__id">FIG. 1 · FOURIER EPICYCLES</span>
-                <span class="fourier-plate__glyphs" aria-label="当前绘制字形">
-                    <span class="glyph-tag is-active" data-glyph-idx="0">烨</span>
-                    <span class="glyph-sep" aria-hidden="true">/</span>
-                    <span class="glyph-tag" data-glyph-idx="1">神</span>
-                </span>
-            </div>
-
-            <div class="fourier-plate__canvas-wrap">
-                <canvas id="fourier-bg" class="fourier-bg" aria-hidden="true"></canvas>
-            </div>
-
-            <figcaption class="fourier-plate__foot">
-                <div class="fourier-plate__formula">
-                    <span>$z(t) = \sum_{k=1}^{N} c_k e^{2\pi i f_k t}$</span>
+            <figcaption class="fourier-controls">
+                <div class="plate-group" role="group" aria-label="傅里叶谐波项数 N">
+                    <span class="plate-label">$N =$</span>
+                    <button type="button" class="plate-chip" data-harmonics="12" aria-pressed="false">12</button>
+                    <button type="button" class="plate-chip" data-harmonics="60" aria-pressed="false">60</button>
+                    <button type="button" class="plate-chip is-active" data-harmonics="600" aria-pressed="true">600</button>
+                    <button type="button" class="plate-chip" id="fourier-replay">重写</button>
                 </div>
 
-                <div class="fourier-plate__controls">
-                    <div class="plate-group" role="group" aria-label="傅里叶谐波项数 N">
-                        <span class="plate-label">N =</span>
-                        <button type="button" class="plate-chip" data-harmonics="12">12</button>
-                        <button type="button" class="plate-chip" data-harmonics="60">60</button>
-                        <button type="button" class="plate-chip is-active" data-harmonics="600">600</button>
-                        <button type="button" class="plate-chip plate-chip--icon" id="fourier-replay" title="从头重绘" aria-label="从头重绘">&#8635;</button>
-                    </div>
-
-                    <span class="plate-divider" aria-hidden="true"></span>
-
-                    <div class="plate-group" data-audio-control role="group" aria-label="傅里叶泛音配乐控制">
-                        <button type="button" class="plate-audio-btn" id="audio-toggle" aria-pressed="false" title="开启 / 静音傅里叶配乐">
-                            <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span id="audio-label">Audio</span>
-                        </button>
-                        <button type="button" class="plate-chip is-active" data-track="1" title="曲目 Ⅰ · 泛音毛毡钢琴">Ⅰ</button>
-                        <button type="button" class="plate-chip" data-track="2" title="曲目 Ⅱ · 古典巴洛克复调">Ⅱ</button>
-                        <button type="button" class="plate-chip" data-track="3" title="曲目 Ⅲ · 自然泛音列音景">Ⅲ</button>
-                        <a class="plate-link" id="spectrum-link" href="/projects/music-analyzer/index.html?track=1" title="在频谱分析台中解剖当前曲目">↗ 频谱</a>
-                    </div>
+                <div class="plate-group" data-audio-control role="group" aria-label="傅里叶泛音配乐控制">
+                    <button type="button" class="plate-chip plate-audio-btn" id="audio-toggle" aria-pressed="false" title="开启 / 静音傅里叶配乐">
+                        <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span id="audio-label">配乐</span>
+                    </button>
+                    <button type="button" class="plate-chip is-active" data-track="1" title="曲目 Ⅰ · 泛音毛毡钢琴">Ⅰ</button>
+                    <button type="button" class="plate-chip" data-track="2" title="曲目 Ⅱ · 古典巴洛克复调">Ⅱ</button>
+                    <button type="button" class="plate-chip" data-track="3" title="曲目 Ⅲ · 自然泛音列音景">Ⅲ</button>
+                    <a class="plate-chip" id="spectrum-link" href="/projects/music-analyzer/index.html?track=1" title="在频谱分析台中解剖当前曲目">看频谱</a>
                 </div>
             </figcaption>
         </figure>
     </section>
+
+    <nav class="wrap home-contents" aria-label="站点主要板块">
+        <ul class="home-entries">
+            <li>
+                <a class="entry" href="/pages/blog/index.html">
+                    <div class="fig-plate"><span class="fig-plate__verse" aria-hidden="true">落霞与孤鹜齐飞<br>秋水共长天一色</span></div>
+                    <h2>文章 <small>§ 1</small></h2>
+                    <p class="entry__desc">技术译文、影像随笔与古文收藏</p>
+                    <p class="entry__meta">5 篇</p>
+                </a>
+            </li>
+            <li>
+                <a class="entry" href="/pages/notes/index.html">
+                    <div class="fig-plate"><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/assets/site/media/figures/radix.svg#fig"></use></svg></div>
+                    <h2>笔记 <small>§ 2</small></h2>
+                    <p class="entry__desc">数论密码、博弈论、复基底分形、群体智能与量化面试题</p>
+                    <p class="entry__meta">数学 4，算法 2，面试 23</p>
+                </a>
+            </li>
+            <li>
+                <a class="entry" href="/projects/index.html">
+                    <div class="fig-plate"><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/assets/site/media/figures/lissajous.svg#fig"></use></svg></div>
+                    <h2>作品 <small>§ 3</small></h2>
+                    <p class="entry__desc">傅里叶音乐频谱分析台、三维物理模拟与海克斯大乱斗助手</p>
+                    <p class="entry__meta">声学频谱，WebGL，海斗助手</p>
+                </a>
+            </li>
+            <li>
+                <a class="entry" href="/pages/play/index.html">
+                    <div class="fig-plate"><svg viewBox="0 0 320 200" aria-hidden="true"><use href="/assets/site/media/figures/hand-range.svg#fig"></use></svg></div>
+                    <h2>玩乐 <small>§ 4</small></h2>
+                    <p class="entry__desc">LoL 集锦、角色画廊与德州概率实验室</p>
+                    <p class="entry__meta">9 视频，6 立绘，德州实验</p>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <footer class="wrap home-colophon">
+        <span>Host Luffy</span>
+        <a href="mailto:luffydanbulao@gmail.com">luffydanbulao@gmail.com</a>
+    </footer>
 </main>
 
 <script src="/assets/js/nav.js"></script>
@@ -149,6 +122,7 @@
     var canvas = document.getElementById('fourier-bg');
     var glyphTags = document.querySelectorAll('[data-glyph-idx]');
     var harmonicBtns = document.querySelectorAll('[data-harmonics]');
+    var harmonicLabel = document.querySelector('[data-harmonics-label]');
     var replayBtn = document.getElementById('fourier-replay');
     var stageApi = null;
 
@@ -180,7 +154,9 @@
         var n = parseInt(this.getAttribute('data-harmonics'), 10);
         for (var j = 0; j < harmonicBtns.length; j++) {
           harmonicBtns[j].classList.toggle('is-active', harmonicBtns[j] === this);
+          harmonicBtns[j].setAttribute('aria-pressed', harmonicBtns[j] === this ? 'true' : 'false');
         }
+        if (harmonicLabel) harmonicLabel.textContent = n;
         if (stageApi && stageApi.setHarmonics) stageApi.setHarmonics(n);
       });
     }
@@ -202,7 +178,7 @@
         onChange: function (st) {
           audioBtn.classList.toggle('is-playing', st.playing);
           audioBtn.setAttribute('aria-pressed', st.playing ? 'true' : 'false');
-          if (audioLabel) audioLabel.textContent = st.playing ? 'Playing' : 'Audio';
+          if (audioLabel) audioLabel.textContent = st.playing ? '播放中' : '配乐';
           if (specLink) specLink.href = '/projects/music-analyzer/index.html?track=' + st.track;
           for (var k = 0; k < trackBtns.length; k++) {
             var tid = parseInt(trackBtns[k].getAttribute('data-track'), 10);

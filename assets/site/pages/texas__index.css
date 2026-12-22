@@ -29,7 +29,7 @@
 
 .lab-tag {
   font-family: var(--font-mono, monospace);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   letter-spacing: 0.1em;
   color: var(--accent);
 }
@@ -284,7 +284,7 @@
   aspect-ratio: 1 / 1;
   border: 1px solid var(--rule);
   border-radius: 3px;
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   font-weight: 600;
   cursor: pointer;
   padding: 0;

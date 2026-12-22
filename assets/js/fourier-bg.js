@@ -1,8 +1,8 @@
 /* ── FourierBackground · 「烨神」字纹 ─────────────────────────────
-   位置：首页「图版」右侧的版心；宽高由 CSS 决定，笔迹、圆、笔尖全部画在
+   位置：首页扉页右侧，没有边框；宽高由 CSS 决定，笔迹、圆、笔尖全部画在
          canvas 内部，页面上任何文字都不与之重叠。
-   尺度：单字边长 min(版宽 30%, 版高 50%, 380px)，双字水平并排、居中。
-   层级：笔迹(--text-muted) > 向量链 / 旋转圆(--accent) > 纸面。
+   尺度：单字边长 min(版宽 42%, 版高 80%, 440px)，双字水平并排、居中。
+   层级：笔迹(--ink) > 向量链 / 旋转圆(--accent) > 淡字形 > 纸面。
 
    ── 圆的分级 ───────────────────────────────────────────────────
    按归一化半径（字宽 = 1）降序排一次，分三级落墨：
@@ -17,24 +17,21 @@
    两层虚线互相咬合。分级本身是信噪比的选择——眼睛读的只是 A 级那几个慢圈，
    把落墨量集中到少数大圆上，比把 100 个圆平均到 0.1 亮一个数量级。
 
-   ── 亮度（本次核心改动）────────────────────────────────────────
-       暗色：笔迹 0.44 · 圆 0.30
-       亮色：笔迹 0.30 · 圆 0.22
-   依据：炭黑 #16130f 的亮度约 7%，暖墨 #8a8174 约 51%，落地对比只有 0.43；
-         白纸 #faf8f4 约 98%，正文墨 #1b1a18 约 1%，对比 0.96。同一个 alpha
-         在暗色下只拿到四成多的观感亮度，所以暗色要抬高近一半；亮色本来就是
-         高对比的深墨（--accent 是深墨蓝），压到 0.30/0.22 足够，再高会在纸上
-         糊成一片灰雾。
+   ── 亮度 ───────────────────────────────────────────────────────
+   字是主角，所以笔迹直接用正文墨色；圆始终低一档。
+       暗色：笔迹 0.95 · 圆 0.46      亮色：笔迹 0.92 · 圆 0.42
+   开场先铺一层极淡的完整字形（0.07），第一眼就能认出在写什么；换成 N=12 或
+   60 时它仍是目标字形，逼近误差一目了然。写完一个字后轮廓填实。
    不糊的四条保证：
    1) 三级 1.00 / 0.55 / 0.28 的落差始终保留，提亮是整条曲线一起抬，不是拉平。
    2) 半径 < 1.2px 的圆整只跳过；C 级在亮色下整级关闭。
-   3) 圆线宽 ≤ 笔迹 1.30px；全场唯一的实心圆是 1.8px 的笔尖。
+   3) 圆线宽 ≤ 笔迹 1.60px；全场唯一的实心圆是 1.8px 的笔尖。
    4) 向量链只画最长的 18 节：再往后每节已短于一像素，画了只有噪点。
 
    ── 节奏 ───────────────────────────────────────────────────────
    一个字的完整笔迹用 samples=6000 步走完（每步相位增量 TAU*f/samples），
-   这 6000 步均匀摊在 drawSeconds 秒里 —— 即 24s 一个字，不是每秒一遍。
-   烨 0–24s → 停 1.1s → 神 25.1–49.1s → 静置 1.4s → 2.4s 干涸渐隐 → 循环（≈53s）。
+   这 6000 步均匀摊在 drawSeconds 秒里 —— 即 15s 一个字，不是每秒一遍。
+   烨 0–15s → 停 1.1s → 神 16.1–31.1s → 静置 4s → 2.4s 渐隐 → 循环（≈37.5s）。
    圆：随笔画 0.55s 淡入 → 写完后再站 0.35s → 0.5s 内退干净。
    机构先撤、墨迹后干：写完一个字，仪器收起来。
 
@@ -48,12 +45,12 @@
   var TAU = Math.PI * 2;
 
   var DEFAULTS = {
-    drawSeconds: 24,   // 每字 24s
+    drawSeconds: 15,   // 每字 15s
     samples: 6000,     // 一个字的总采样步数：每步相位增量 TAU*f/samples，
                        // 走满 samples 步正好 t=1，即一个字画完一遍
     circles: 220,      // 逐帧跟踪的关节数：必须覆盖半径排名前 56 的项，否则圆心缺失
     beat: 1.1,
-    hold: 1.4,
+    hold: 4.0,
     fade: 2.4,
     minStep: 0.005,
     maxPoints: 12000,
@@ -75,15 +72,18 @@
   ];
 
   /* 落墨峰值：圆永远比笔迹低一档（依据见文件头「亮度」） */
-  var INK = { dark: 0.44, light: 0.30 };
-  var RIG = { dark: 0.30, light: 0.22 };
+  var INK = { dark: 0.95, light: 0.92 };
+  var RIG = { dark: 0.46, light: 0.42 };
+  var GHOST = { dark: 0.075, light: 0.07 };  // 未写之前的淡字形
+  var FILL = { dark: 0.90, light: 0.88 };    // 写完一个字后填实的浓度
+  var GHOST_STEP = 4;
   var CHAIN_LINKS = 18;
   var TIP_R = 1.8;
-  var INK_W = 1.30;
+  var INK_W = 1.60;
 
   var FALLBACK = {
     accent: { r: 200, g: 168, b: 105 },
-    muted: { r: 138, g: 129, b: 116 },
+    muted: { r: 233, g: 227, b: 215 },
     bg: { r: 22, g: 19, b: 15 }
   };
 
@@ -171,10 +171,11 @@
     var cr = st.cre.slice(0), ci = st.cim.slice(0);
     var sr = new Float64Array(n), si = new Float64Array(n), a12;
     for (i = 0; i < n; i++) {
-      a12 = TAU * terms[i][0] * 12 / cfg.samples;
+      a12 = TAU * terms[i][0] * GHOST_STEP / cfg.samples;
       sr[i] = Math.cos(a12); si[i] = Math.sin(a12);
     }
-    for (var s = 0; s <= st.total; s += 12) {
+    var gx = [], gy = [], gb = [], gi, gt;
+    for (var s = 0; s <= st.total; s += GHOST_STEP) {
       var x = 0, y = 0, na, nb;
       for (i = 0; i < n; i++) {
         x += cr[i]; y += ci[i];
@@ -182,6 +183,11 @@
         nb = cr[i] * si[i] + ci[i] * sr[i];
         cr[i] = na; ci[i] = nb;
       }
+      gt = s / st.total;
+      for (gi = 0, na = 0; gi < st.bridges.length; gi++) {
+        if (gt >= st.bridges[gi][0] && gt < st.bridges[gi][1]) { na = 1; break; }
+      }
+      gx.push(x); gy.push(y); gb.push(na);
       if (x < minX) minX = x;
       if (x > maxX) maxX = x;
       if (y < minY) minY = y;
@@ -190,6 +196,12 @@
     st.ox = (minX + maxX) / 2;
     st.oy = (minY + maxY) / 2;
     st.ns = 1 / (Math.max(maxX - minX, maxY - minY) || 1);
+    // 目标字形（全部 N 项）归一化后留底：动画开始前先以极淡的墨色铺一层
+    for (gi = 0; gi < gx.length; gi++) {
+      gx[gi] = (gx[gi] - st.ox) * st.ns;
+      gy[gi] = (st.oy - gy[gi]) * st.ns;
+    }
+    st.gx = gx; st.gy = gy; st.gb = gb;
     st.w = (maxX - minX) * st.ns;          // 归一化宽度，排版时按实际字宽留间距
     for (i = 0; i < n; i++) st.rad[i] = Math.sqrt(st.cre[i] * st.cre[i] + st.cim[i] * st.cim[i]) * st.ns;
 
@@ -310,7 +322,7 @@
     function refresh(instant) {
       var cs = global.getComputedStyle(root);
       readVar(cs, '--accent', FALLBACK.accent, tgt.accent);
-      readVar(cs, '--text-muted', FALLBACK.muted, tgt.muted);
+      readVar(cs, '--ink', FALLBACK.muted, tgt.muted);
       readVar(cs, '--bg-primary', FALLBACK.bg, tgt.bg);
       if (instant) {
         copyColor(cur.accent, tgt.accent);
@@ -339,8 +351,8 @@
       var sizeW = (cw * 0.80) / spanUnits;  // 整组不超出版宽；再留出圆环半径的余量
       // 窄屏画布宽度本来就小，0.30 的占宽会让字缩得很小；放宽到 0.42，
       // 让加高后的图版里字纹把上下留白填起来，而不是缩在中间
-      var wf = cw < 520 ? 0.46 : 0.30;
-      layout.size = Math.min(cw * wf, ch * 0.50, 380, sizeW);
+      var wf = cw < 520 ? 0.46 : 0.42;
+      layout.size = Math.min(cw * wf, ch * 0.80, 440, sizeW);
       layout.adv = ((wsum / Math.max(1, chars.length - 1)) * 0.5 + gap) * layout.size;
       layout.x = cw * 0.5;
       layout.y = ch * 0.5;
@@ -368,7 +380,26 @@
       if (drew) ctx.stroke();
     }
 
-    function drawChar(st, inkA, rigA) {
+    /* 一条闭合轮廓集：桥接段（抬笔）断开。奇偶填充让笔画实、字心空。 */
+    function traceOutline(px, py, brk, n, ox, oy, s) {
+      ctx.beginPath();
+      ctx.moveTo(ox + px[0] * s, oy + py[0] * s);
+      for (var i = 1; i < n; i++) {
+        if (brk[i]) ctx.moveTo(ox + px[i] * s, oy + py[i] * s);
+        else ctx.lineTo(ox + px[i] * s, oy + py[i] * s);
+      }
+    }
+
+    function drawGhost(st, alpha) {
+      if (alpha < 0.004) return;
+      traceOutline(st.gx, st.gy, st.gb, st.gx.length,
+        layout.x + st.slot * layout.adv, layout.y, layout.size);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = cssMuted;
+      ctx.fill('evenodd');
+    }
+
+    function drawChar(st, inkA, rigA, fillA) {
       var s = layout.size;
       var ox = layout.x + st.slot * layout.adv;
       var oy = layout.y;
@@ -378,11 +409,11 @@
       if (st.count > 1 && inkA > 0.004) {
         var px = st.px, py = st.py;
         n = st.count;
-        ctx.beginPath();
-        ctx.moveTo(ox + px[0] * s, oy + py[0] * s);
-        for (i = 1; i < n; i++) {
-          if (st.brk[i]) ctx.moveTo(ox + px[i] * s, oy + py[i] * s);
-          else ctx.lineTo(ox + px[i] * s, oy + py[i] * s);
+        traceOutline(px, py, st.brk, n, ox, oy, s);
+        if (fillA > 0.004) {
+          ctx.globalAlpha = fillA;
+          ctx.fillStyle = cssMuted;
+          ctx.fill('evenodd');
         }
         ctx.globalAlpha = inkA;
         ctx.strokeStyle = cssMuted;
@@ -433,7 +464,8 @@
 
     function peaks() {
       darkNow = luma(cur.bg) < 0.45;
-      return darkNow ? { ink: INK.dark, rig: RIG.dark } : { ink: INK.light, rig: RIG.light };
+      return darkNow ? { ink: INK.dark, rig: RIG.dark, ghost: GHOST.dark, fill: FILL.dark }
+                     : { ink: INK.light, rig: RIG.light, ghost: GHOST.light, fill: FILL.light };
     }
 
     /* reduced-motion：不播动画，但保留一张「冻结的机构」静态图 ——
@@ -448,7 +480,7 @@
       }
       clearAll();
       var pk = peaks();
-      for (var j = 0; j < chars.length; j++) drawChar(chars[j], pk.ink, pk.rig * 0.55);
+      for (var j = 0; j < chars.length; j++) drawChar(chars[j], pk.ink, pk.rig * 0.55, pk.fill * 0.25);
       ctx.globalAlpha = 1;
     }
 
@@ -498,6 +530,7 @@
       for (var c = 0; c < chars.length; c++) {
         var st = chars[c];
         var local = clock - st.start;
+        drawGhost(st, pk.ghost);
         if (local < 0) continue;
 
         var p = local / cfg.drawSeconds;
@@ -507,7 +540,8 @@
 
         var dry = (local - cfg.drawSeconds) / 1.6;
         dry = dry < 0 ? 0 : (dry > 1 ? 1 : dry);
-        var inkA = pk.ink * (1 - 0.42 * dry) * fadeK;
+        var inkA = pk.ink * fadeK;
+        var fillA = pk.fill * ease(dry) * fadeK;
 
         // 圆的进退：0.55s 淡入 → 写完后再站 0.35s → 0.5s 退干净
         var rigA = 0;
@@ -517,7 +551,7 @@
         } else if (lt < 0.85) {
           rigA = pk.rig * (1 - ease((lt - 0.35) / 0.5)) * fadeK;
         }
-        drawChar(st, inkA, rigA);
+        drawChar(st, inkA, rigA, fillA);
       }
       ctx.globalAlpha = 1;
     }

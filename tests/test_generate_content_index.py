@@ -90,7 +90,7 @@ def test_json_indexes_agree_with_rendered_list_page():
     blog_items = module.collect_blog_items()
     blog_html = module.render_blog_index(blog_items)
     for item in blog_items:
-        assert f'>{item["title"]}</a>' in blog_html
+        assert f'<h2>{item["title"]}</h2>' in blog_html
 
 
 def test_video_page_is_not_generated():

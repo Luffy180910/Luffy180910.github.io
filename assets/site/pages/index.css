@@ -1,368 +1,106 @@
 /* ==========================================================================
-   Home Page — Monograph Frontispiece Spread (Golden Ratio 1 : 1.618)
-   Left folio (38.2%): Masthead + §01–§04 Contents + Colophon
-   Right plate (61.8%): FIG. 1 · Fourier Epicycles + Harmonic & Audio Controls
+   Home page: the Fourier pen is the frontispiece, the four sections follow
+   as catalogue plates. The canvas has no frame; the drawing sits directly on
+   the page, and its caption is written out in the masthead beside it.
    ========================================================================== */
 
-.home-page {
-  background: var(--paper);
-}
-
-.home-spread {
-  min-height: calc(100vh - var(--nav-height));
+/* ----- Frontispiece ----- */
+.home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
-  gap: clamp(2rem, 4.5vw, 4.25rem);
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.3fr);
+  gap: var(--space-xl);
   align-items: center;
-  padding-block: clamp(1.75rem, 4vh, 3.25rem);
-}
-
-/* ----- Left Folio: Title, Contents & Colophon ----- */
-.home-folio {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
-}
-
-.home-masthead {
-  margin-bottom: var(--space-xl);
-}
-
-.home-masthead__rule {
-  display: block;
-  width: 2.5rem;
-  height: 1px;
-  background-color: var(--accent);
-  margin-bottom: var(--space-md);
+  padding-block: var(--space-lg) var(--space-xl);
 }
 
 .home-masthead h1 {
-  font-family: var(--font-display);
-  font-size: var(--partial-24);       /* an octave and a fifth above the body */
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin: 0 0 var(--space-xs);
-  color: var(--ink);
+  margin: 0 0 var(--space-sm);
+  font-size: var(--partial-32);       /* two octaves above the body */
+  letter-spacing: -.02em;
+  line-height: 1.02;
 }
 
 .home-masthead__sub {
-  margin: 0;
-  font-family: var(--font-display);
+  margin: 0 0 var(--space-xl);
   font-style: italic;
-  font-size: var(--partial-7);
-  line-height: 1.6;
-  letter-spacing: 0.015em;
-  color: var(--ink-muted);
-}
-
-/* ----- Table of Contents (§ 01 – § 04) ----- */
-.home-contents {
-  margin-block: var(--space-xs) var(--space-xl);
-}
-
-.home-entries {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rule);
-}
-
-.home-entries > li {
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.entry > a {
-  display: block;
-  padding: 0.95rem 0.5rem;
-  color: var(--ink);
-  text-decoration: none;
-  transition: background-color var(--transition-base), padding-left var(--transition-base);
-}
-
-.entry > a:hover {
-  background-color: var(--accent-tint);
-  padding-left: 0.85rem;
-  text-decoration: none;
-}
-
-.entry__row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-}
-
-.entry__sec {
-  flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  transition: color var(--transition-fast);
-}
-
-.entry__title {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-family: var(--font-display);
-  font-size: var(--partial-10);
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--ink);
-  transition: color var(--transition-fast);
-}
-
-.entry > a:hover .entry__sec,
-.entry > a:hover .entry__title {
-  color: var(--accent);
-}
-
-.entry__meta {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-.entry__desc {
-  margin: 0.2rem 0 0 2.65rem;
-  font-size: var(--partial-7);
-  line-height: 1.65;
+  font-size: var(--partial-8);
+  line-height: 1.5;
   color: var(--ink-soft);
 }
 
-/* ----- Colophon Footer ----- */
-.home-colophon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: var(--partial-6);
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-}
-
-.home-colophon a {
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 1px;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.home-colophon a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  text-decoration: none;
-}
-
-/* ----- Right Column: FIG. 1 Monograph Plate ----- */
-.fourier-stage {
-  min-width: 0;
-}
-
-.fourier-plate {
-  position: relative;
+.home-masthead__fig {
+  max-width: 21em;
+  text-wrap: pretty;
   margin: 0;
-  border: 1px solid var(--rule);
-  background: color-mix(in srgb, var(--paper-sunken) 42%, transparent);
-}
-
-/* Subtle corner registration ticks */
-.fourier-plate::before,
-.fourier-plate::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  pointer-events: none;
-  border-color: var(--accent);
-  opacity: 0.55;
-}
-
-.fourier-plate::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid var(--accent);
-  border-left: 1px solid var(--accent);
-}
-
-.fourier-plate::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1px solid var(--accent);
-  border-right: 1px solid var(--accent);
-}
-
-.fourier-plate__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding: 0.6rem 1rem;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  letter-spacing: 0.12em;
-  color: var(--ink-muted);
-}
-
-.fourier-plate__glyphs {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-display);
   font-size: var(--partial-7);
-  letter-spacing: 0.04em;
+  line-height: 1.85;
+  color: var(--ink-soft);
 }
 
-.glyph-tag {
-  color: var(--ink-muted);
-  opacity: 0.55;
-  transition: color var(--transition-fast), opacity var(--transition-fast);
+.home-masthead__formula .katex-display {
+  margin: var(--space-sm) 0 0;
+  text-align: left;
 }
+.home-masthead__formula .katex-display > .katex { text-align: left; }
 
-.glyph-tag.is-active {
-  color: var(--accent);
-  opacity: 1;
-}
+.glyph-tag { transition: color var(--transition-base); }
+.glyph-tag.is-active { color: var(--accent); }
 
-.glyph-sep {
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  opacity: 0.4;
-}
-
-.fourier-plate__canvas-wrap {
-  position: relative;
-  overflow: hidden;
-}
+.fourier-stage { min-width: 0; margin: 0; }
 
 .fourier-bg {
   display: block;
   width: 100%;
-  height: clamp(330px, 47vh, 490px);
+  height: clamp(22rem, 56vh, 34rem);
   pointer-events: none;
 }
 
-/* ----- Plate Caption & Controls Bar ----- */
-.fourier-plate__foot {
+/* ----- Controls ----- */
+.fourier-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
-  padding: 0.65rem 1rem;
-  border-top: 1px solid var(--rule);
-}
-
-.fourier-plate__formula {
-  font-size: var(--partial-6);
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-.fourier-plate__formula .katex {
-  font-size: 0.96em;
-  color: var(--ink-soft);
-}
-
-.fourier-plate__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
+  gap: var(--space-sm) var(--space-lg);
+  margin-top: var(--space-sm);
 }
 
 .plate-group {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.22rem;
+  gap: .125rem;
 }
 
 .plate-label {
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
-  margin-right: 0.15rem;
+  margin-right: .35rem;
+  font-size: var(--partial-7);
+  color: var(--ink-soft);
 }
 
-.plate-divider {
-  width: 1px;
-  height: 0.95rem;
-  background-color: var(--rule);
-  margin-inline: 0.15rem;
-}
-
-.plate-chip,
-.plate-audio-btn,
-.plate-link {
+.plate-chip {
   appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  height: 1.55rem;
-  padding: 0 0.45rem;
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  letter-spacing: 0.04em;
+  gap: .45rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 .6rem;
+  font-family: var(--font-serif);
+  font-size: var(--partial-7);
+  line-height: 1;
   color: var(--ink-muted);
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 2px;
+  border: 0;
+  border-bottom: 1px solid transparent;
   cursor: pointer;
-  text-decoration: none;
-  transition: color var(--transition-fast), border-color var(--transition-fast),
-              background-color var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 }
-
-.plate-chip:hover,
-.plate-audio-btn:hover,
-.plate-link:hover {
-  color: var(--ink);
-  border-color: var(--rule-strong);
-  text-decoration: none;
-}
-
-.plate-link {
-  border-color: var(--rule);
-  margin-left: 0.15rem;
-}
-
-.plate-link:hover {
+.plate-chip:hover { color: var(--ink); text-decoration: none; }
+.plate-chip.is-active,
+.plate-chip.is-playing {
   color: var(--accent);
-  border-color: var(--accent-tint-strong);
-}
-
-.plate-chip.is-active {
-  color: var(--accent);
-  border-color: var(--accent-tint-strong);
-  background-color: var(--accent-tint);
-}
-
-.plate-chip--icon {
-  padding-inline: 0.38rem;
-  font-size: var(--partial-6);
-}
-
-.plate-audio-btn {
-  border-color: var(--rule);
-  padding-inline: 0.55rem;
-}
-
-.plate-audio-btn.is-playing {
-  color: var(--accent);
-  border-color: var(--accent-tint-strong);
-  background-color: var(--accent-tint);
+  border-bottom-color: var(--accent);
 }
 
 /* 3-bar harmonic equalizer icon */
@@ -395,66 +133,91 @@
   100% { height: 10px; }
 }
 
-/* ----- Responsive: Tablet & Mobile Book Stack ----- */
-@media (max-width: 940px) {
-  .home-spread {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    gap: var(--space-xl);
-    padding-block: var(--space-lg) var(--space-2xl);
-  }
+/* ----- The four sections ----- */
+.home-contents { padding-block: 0 var(--space-xl); }
 
-  /* Display Masthead -> Plate -> Contents -> Colophon cleanly on narrow screens */
-  .home-folio {
-    display: contents;
-  }
+.home-entries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-entries > li { margin: 0; padding: 0; }
 
-  .home-masthead {
-    order: 1;
-    margin-bottom: 0;
-  }
-
-  .fourier-stage {
-    order: 2;
-  }
-
-  .home-contents {
-    order: 3;
-    margin-block: 0;
-  }
-
-  .home-colophon {
-    order: 4;
-    padding-top: var(--space-xs);
-  }
+.entry,
+.entry:hover {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-@media (max-width: 520px) {
-  .home-masthead h1 {
-    font-size: var(--partial-16);     /* drops a fifth (24 : 16 = 3 : 2) */
-  }
+.entry h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: var(--space-md) 0 var(--space-xs);
+  font-size: var(--partial-12);
+  transition: color var(--transition-fast);
+}
+.entry h2 small { font-size: var(--partial-7); color: var(--ink-muted); }
 
-  .fourier-bg {
-    height: clamp(250px, 42vh, 360px);
-  }
+.entry p {
+  margin: 0;
+  font-size: var(--partial-7);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.entry .entry__meta {
+  margin-top: var(--space-xs);
+  font-size: var(--partial-6);
+  color: var(--ink-muted);
+}
+.entry .fig-plate__verse { font-size: var(--partial-8); line-height: 2; letter-spacing: .14em; }
 
-  .fourier-plate__foot {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.entry:hover h2,
+.entry:focus-visible h2 { color: var(--accent); }
+.entry:hover .fig-plate,
+.entry:focus-visible .fig-plate { background: var(--plate-hover); }
 
-  .fourier-plate__controls {
-    margin-left: 0;
-    width: 100%;
-    justify-content: space-between;
-  }
+/* ----- Colophon ----- */
+.home-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+  padding-block: var(--space-md) var(--space-xl);
+  font-size: var(--partial-7);
+  color: var(--ink-muted);
+}
+.home-colophon a { color: var(--ink-soft); }
+.home-colophon a:hover { color: var(--accent); }
 
-  .plate-divider {
-    display: none;
-  }
+/* ----- Narrow screens ----- */
+@media (max-width: 1020px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .home-masthead__sub { margin-bottom: var(--space-md); }
+  .home-masthead__fig { max-width: 34em; }
+  .home-masthead__formula { display: none; }
+  .home-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
-  .entry__desc {
-    margin-left: 0;
-    margin-top: 0.25rem;
+@media (max-width: 560px) {
+  .home-hero { padding-block: var(--space-lg); }
+  .home-masthead h1 { font-size: var(--partial-24); }
+  .fourier-bg { height: 15rem; }
+  .home-entries { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  /* Plate beside text: four full-width plates would be a long scroll. */
+  .entry,
+  .entry:hover {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-md);
   }
+  .entry .fig-plate { grid-row: 1 / 4; align-self: start; aspect-ratio: 1; }
+  .entry h2 { margin-top: 0; }
+  .entry .fig-plate__verse { font-size: var(--partial-6); letter-spacing: .06em; }
 }

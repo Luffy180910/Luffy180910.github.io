@@ -40,7 +40,7 @@
 
 .deck-label {
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -146,7 +146,7 @@
 
 .seek-time {
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
   white-space: nowrap;
@@ -208,14 +208,14 @@
   padding: 0.55rem 0.95rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   letter-spacing: 0.1em;
   color: var(--ink-muted);
 }
 
 .plate__readout {
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
@@ -286,7 +286,7 @@
 
 .section-bar__meta {
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
@@ -323,7 +323,7 @@
   height: 1.45rem;
   padding: 0 0.45rem;
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   letter-spacing: 0.03em;
   color: var(--ink-muted);
   background: transparent;

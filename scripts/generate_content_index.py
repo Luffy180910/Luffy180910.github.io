@@ -63,6 +63,17 @@ BLOG_TITLE_OVERRIDES = {
     "what-cs-majors-should-know.html": "What CS Majors Should Know（节选摘译）",
 }
 
+# The picture the listing shows beside each title: a figure from
+# scripts/generate_figures.py, a cover photo, or a line of verse. A post
+# missing from this map is listed by title alone, so adding one is optional.
+BLOG_PLATES = {
+    "floyd/floyd.html": ("figure", "dither"),
+    "seu.bbq/seu.bbq.html": ("figure", "cardioid"),
+    "what-cs-majors-should-know.html": ("figure", "btree"),
+    "春游梅花山/春游梅花山.html": ("photo", "/assets/site/media/covers/plum.jpg"),
+    "滕王阁序.html": ("verse", ("落霞与孤鹜齐飞", "秋水共长天一色")),
+}
+
 # Pages kept alive for direct links but intentionally hidden from the public blog list.
 BLOG_UNLISTED = {
     "daily.html",
@@ -122,11 +133,33 @@ def write_json(name: str, payload: list[dict[str, str]]) -> None:
     )
 
 
-def render_blog_index(items: list[dict[str, str]]) -> str:
-    lines = "\n".join(
-        f'        <li><a href="{item["href"]}">{item["title"]}</a></li>'
-        for item in items
+def render_plate(rel: str) -> str:
+    kind, value = BLOG_PLATES.get(rel, ("", ""))
+    if kind == "figure":
+        inner = (
+            '<svg viewBox="0 0 320 200" aria-hidden="true">'
+            f'<use href="/assets/site/media/figures/{value}.svg#fig"></use></svg>'
+        )
+    elif kind == "photo":
+        inner = f'<img src="{value}" alt="" loading="lazy">'
+    elif kind == "verse":
+        inner = f'<span class="fig-plate__verse" aria-hidden="true">{"<br>".join(value)}</span>'
+    else:
+        return ""
+    return f'\n            <div class="fig-plate">{inner}</div>'
+
+
+def render_blog_row(item: dict[str, str]) -> str:
+    rel = item["href"].removeprefix("/pages/blog/")
+    return (
+        f'        <li><a href="{item["href"]}">{render_plate(rel)}\n'
+        f'            <h2>{item["title"]}</h2>\n'
+        "        </a></li>"
     )
+
+
+def render_blog_index(items: list[dict[str, str]]) -> str:
+    lines = "\n".join(render_blog_row(item) for item in items)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -143,11 +176,11 @@ def render_blog_index(items: list[dict[str, str]]) -> str:
 <div class="wrap">
     <div class="cyber-hero">
         <span class="eyebrow">§ 1 · Essays &amp; Archives</span>
-        <h1>Blog Articles</h1>
+        <h1>文章</h1>
         <p class="subtitle">技术译文 · 影像随笔 · 古文收藏</p>
     </div>
 
-    <ul>
+    <ul class="post-list">
 {lines}
     </ul>
 </div>

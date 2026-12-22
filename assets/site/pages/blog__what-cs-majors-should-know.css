@@ -8,7 +8,6 @@
   padding: var(--space-md) var(--space-lg);
   margin-bottom: var(--space-xl);
   border-left: 2px solid var(--accent);
-  background: var(--paper-sunken);
   color: var(--text-secondary);
   font-size: var(--partial-7);
   line-height: 1.8;
@@ -16,14 +15,6 @@
 
 .topic {
   margin-top: var(--space-2xl);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--rule);
-}
-
-.topic:first-of-type {
-  margin-top: var(--space-lg);
-  padding-top: 0;
-  border-top: none;
 }
 
 .topic h3 {
@@ -37,7 +28,6 @@
 }
 
 .bi-pair .en {
-  font-family: "Times New Roman", Georgia, serif;
   font-size: var(--partial-8);
   color: var(--text-secondary);
   line-height: 1.72;

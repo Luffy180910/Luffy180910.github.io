@@ -1,38 +1,28 @@
-/* Genshin gallery — hairline plate grid */
+/* Genshin gallery: figures stand on one common base line. */
 .genshin-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-lg);
-  padding: 0;
-}
-
-.genshin-card {
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 0;
-  overflow: hidden;
-  transition: border-color var(--transition-base), background-color var(--transition-base);
-}
-
-.genshin-card:hover {
-  border-color: var(--accent-tint-strong);
-  background-color: var(--accent-tint);
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-xl) var(--space-lg);
 }
 
 .genshin-card img {
-  width: 100%;
-  height: auto;
   display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  object-position: center bottom;
   border: 0;
   border-radius: 0;
+  background: var(--plate);
+  transition: background-color var(--transition-base);
 }
 
+.genshin-card:hover img { background: var(--plate-hover); }
+
 .genshin-card .label {
-  padding: 0.65rem 1rem;
-  border-top: 1px solid var(--rule);
+  margin-top: var(--space-sm);
   font-family: var(--font-display);
-  font-size: var(--partial-7);
-  letter-spacing: 0.06em;
-  text-align: center;
-  color: var(--ink-soft);
+  font-size: var(--partial-9);
+  line-height: 1.5;
+  color: var(--ink);
 }

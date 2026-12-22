@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<!-- scripts/generate_figures.py · A B-tree of order 4, with the search path to one key. -->
+<g id="fig">
+<path d="M152.5 42L90 88M75 108L34 154M90 108L90 154M105 108L142 154M242 108L242 154M257 108L290 154" style="fill:none;stroke:var(--fig-soft,#aaa);stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M152.5 22h15v20h-15zM75 88h30v20h-30zM90 88v20M227 88h30v20h-30zM242 88v20M11.5 154h45v20h-45zM26.5 154v20M41.5 154v20M75 154h30v20h-30zM90 154v20M119.5 154h45v20h-45zM134.5 154v20M149.5 154v20M179 154h30v20h-30zM194 154v20M227 154h30v20h-30zM242 154v20M267.5 154h45v20h-45zM282.5 154v20M297.5 154v20" style="fill:none;stroke:var(--fig-ink,#777);stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M167.5 42L242 88M227 108L194 154" style="fill:none;stroke:var(--fig-accent,#a80);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M194 154h15v20h-15z" style="fill:var(--fig-accent,#a80);stroke:none"/>
+</g>
+</svg>

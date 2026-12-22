@@ -15,7 +15,7 @@ def _block_re(name: str) -> re.Pattern[str]:
     return re.compile(rf"/\* @{name}:begin.*?@{name}:end -+ \*/", re.DOTALL)
 
 
-BLOCKS = {name: _block_re(name) for name in ("type-scale", "layout-tokens")}
+BLOCKS = {name: _block_re(name) for name in ("type-scale", "layout-tokens", "components")}
 SIZE_RE = re.compile(r"font-size:\s*([^;}\n]+)")
 TOKEN_RE = re.compile(r"(--[\w-]+)\s*:")
 

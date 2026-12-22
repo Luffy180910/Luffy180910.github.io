@@ -1,20 +1,2 @@
-/* Mathematics index page */
-body {
-  background: var(--bg-primary);
-}
-
-.wrap {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: var(--space-lg);
-}
-
-.card-grid .card {
-  text-decoration: none;
-  display: block;
-}
-
-.card-grid .card:hover {
-  text-decoration: none;
-}
+/* Mathematics index page: the shared catalogue in base.css does all the work. */
+.card-grid { margin-top: var(--space-lg); }

@@ -26,8 +26,8 @@
 
    Every font size is an integer multiple of one fundamental, --f. Body text
    is the 8th partial, so the sizes climb the harmonic series: 5 : 6 : 7 : 8
-   for small text, then 9, 10, 12 (a fifth above the body), 16 (an octave)
-   and 24 (an octave and a fifth). Narrow screens change only --f, so every
+   for small text, then 9, 10, 12 (a fifth above the body), 16 (an octave),
+   24 (an octave and a fifth) and 32 (two octaves, the home title only). Narrow screens change only --f, so every
    ratio stays exact.
 
    Latin text is set in Computer Modern, reusing KaTeX's own font files, so
@@ -86,6 +86,7 @@
   --partial-12: calc(var(--f) * 12);
   --partial-16: calc(var(--f) * 16);
   --partial-24: calc(var(--f) * 24);
+  --partial-32: calc(var(--f) * 32);
 
   --font-serif: "CM Serif", "Songti SC", "Source Han Serif SC", "Noto Serif SC",
     "Songti TC", "STSong", serif;
@@ -135,11 +136,11 @@
   --bg-card-hover: #282219;
 
   /* accent family (legacy --neon-* names point here) */
-  --accent-rgb: 200 168 105;          /* muted brass */
+  --accent-rgb: 214 178 112;          /* brass, lit */
   --accent: rgb(var(--accent-rgb));
   --neon-cyan: var(--accent);
   --neon-magenta: #c08a72;            /* copper rose */
-  --neon-yellow: #d8bd88;             /* pale brass */
+  --neon-yellow: #e6cf9f;             /* pale brass */
   --neon-green: #9aa87f;              /* sage */
   --neon-red: #c4736a;                /* clay red */
   --neon-purple: #a596b6;             /* dusty violet */
@@ -153,8 +154,8 @@
 
   /* text */
   --text-primary: #e9e3d7;
-  --text-secondary: #b6ad9f;
-  --text-muted: #8a8174;
+  --text-secondary: #c0b7a8;
+  --text-muted: #9c9385;
 
   /* borders */
   --border-subtle: rgb(233 227 215 / .10);
@@ -208,7 +209,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0;
 }
 h1 { font-size: var(--partial-16); }
-h2 { font-size: var(--partial-12); }
+
 h3 { font-size: var(--partial-10); }
 h4 { font-size: var(--partial-9); }
 h5 { font-size: var(--partial-8); letter-spacing: .04em; }
@@ -236,7 +237,6 @@ a:hover {
   text-decoration-color: var(--border-cyan);
 }
 
-strong { font-weight: 600; color: #fff; }
 small { font-size: var(--partial-6); color: var(--text-muted); letter-spacing: .02em; }
 
 hr {
@@ -309,7 +309,6 @@ pre code {
   margin-inline: auto;
   padding: var(--space-xl) var(--gutter);
 }
-.wrap + .wrap { margin-top: 0; padding-top: 0; }
 
 .container-narrow {
   width: 100%;
@@ -318,157 +317,9 @@ pre code {
   padding: var(--space-xl) var(--gutter-narrow);
 }
 
-/* 05 · HERO (page-hero and cyber-hero share one treatment) ---------------- */
-.page-hero,
-.cyber-hero {
-  padding-block: clamp(2rem, 5vw, var(--space-2xl)) var(--space-xl);
-  margin-bottom: var(--space-2xl);
-  border-bottom: 1px solid var(--border-subtle);
-  position: relative;
-}
-.page-hero::after,
-.cyber-hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 3.5rem;
-  height: 1px;
-  background-color: var(--accent);
-}
-
-.eyebrow {
-  display: block;
-  margin: 0 0 var(--space-sm);
-  font-family: var(--font-mono);
-  font-size: var(--partial-6);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.page-hero h1,
-.cyber-hero h1 {
-  margin-bottom: var(--space-sm);
-  max-width: 30ch;
-  font-weight: 500;
-}
-
-.page-hero .subtitle,
-.cyber-hero .subtitle {
-  display: block;
-  margin: 0;
-  max-width: 62ch;
-  font-size: var(--partial-7);
-  line-height: 1.75;
-  color: var(--text-muted);
-  letter-spacing: .06em;
-}
-
 /* 06 · CATALOG & MONOGRAPH SECTIONS (formerly cards) ---------------------- */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  gap: 0;
-  list-style: none;
-  padding: 0;
-  margin-block: var(--space-lg) var(--space-2xl);
-  counter-reset: catalog;
-}
-
-.card-grid > li {
-  margin: 0;
-  display: flex;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-xl) 0;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--border-subtle);
-  border-radius: 0;
-  box-shadow: none;
-  color: var(--text-primary);
-  transition: background-color var(--transition-base), color var(--transition-base);
-}
-
-.card-grid .card {
-  flex: 1;
-  padding: var(--space-xl) var(--space-lg);
-  border-top: 0;
-  outline: 1px solid var(--border-subtle);
-  outline-offset: -1px;
-}
-
-.card-grid .card::before {
-  counter-increment: catalog;
-  content: "§ " counter(catalog, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  letter-spacing: .1em;
-  color: var(--text-muted);
-  margin-bottom: var(--space-xs);
-  transition: color var(--transition-fast);
-}
-
-.card-grid .card:hover {
-  background-color: var(--accent-tint);
-  color: var(--text-primary);
-  text-decoration: none;
-}
-
-.card-grid .card:hover::before,
-.card-grid .card:hover h2,
-.card-grid .card:hover h3 {
-  color: var(--accent);
-}
-
-.card h2,
-.card h3 {
-  margin: 0 0 var(--space-xs);
-  padding: 0;
-  border: 0;
-  font-size: var(--partial-9);
-  font-weight: 500;
-  color: var(--text-primary);
-  transition: color var(--transition-base);
-}
-.card p {
-  margin: 0;
-  font-size: var(--partial-7);
-  line-height: 1.8;
-  color: var(--text-secondary);
-}
 
 /* 07 · BUTTONS ------------------------------------------------------------ */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: .625rem 1.25rem;
-  font-family: var(--font-body);
-  font-size: var(--partial-7);
-  font-weight: 500;
-  letter-spacing: .03em;
-  line-height: 1.4;
-  color: var(--accent);
-  background-color: transparent;
-  border: 1px solid var(--border-cyan);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: color var(--transition-fast), background-color var(--transition-fast),
-              border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-.btn:hover {
-  color: #14110d;
-  background-color: var(--accent);
-  border-color: var(--accent);
-  box-shadow: var(--glow-cyan-strong);
-  text-decoration: none;
-}
 
 /* 08 · LISTS -------------------------------------------------------------- */
 ul, ol {
@@ -549,14 +400,6 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
 }
 .nav-brand:hover { color: var(--accent); text-decoration: none; }
 
-.nav-num {
-  font-family: var(--font-mono);
-  font-size: var(--partial-5);
-  letter-spacing: .04em;
-  color: var(--text-muted);
-  margin-right: .32em;
-  transition: color var(--transition-fast);
-}
 .nav-links a:hover .nav-num,
 .nav-links a.active .nav-num,
 .nav-overlay a:hover .nav-num,
@@ -662,27 +505,18 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
 
 /* 12 · RESPONSIVE --------------------------------------------------------- */
 @media (max-width: 768px) {
-  .card-grid { grid-template-columns: 1fr; gap: var(--space-md); }
 
   .nav-links { display: none; }
   .nav-hamburger { display: flex; }
 
-  .page-hero,
-  .cyber-hero { padding-block: var(--space-xl); margin-bottom: var(--space-xl); }
-  .page-hero .subtitle,
-  .cyber-hero .subtitle { font-size: var(--partial-8); }
-
-  .wrap + .wrap { margin-top: var(--space-xl); }
-
   table { font-size: var(--partial-7); }
   th, td { padding: var(--space-sm) var(--space-sm); }
-  th { font-size: var(--partial-5); letter-spacing: .06em; }
+  th { font-size: var(--partial-6); letter-spacing: .06em; }
 
   pre { padding: var(--space-sm) var(--space-md); font-size: var(--partial-6); }
 }
 
 /* 13 · LIGHT MODE (inverted scheme, same warmth) -------------------------- */
-
 
 /* 14 · REDUCED MOTION ----------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -693,7 +527,6 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
     transition-duration: .01ms !important;
     transition-delay: 0ms !important;
   }
-  .card:hover { transform: none; }
   .nav-links a::after { transition: none; }
   .nav-overlay { transform: none; }
 }
@@ -730,6 +563,13 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
   --accent-tint: rgb(var(--accent-rgb) / 0.08);
   --accent-tint-strong: rgb(var(--accent-rgb) / 0.22);
 
+  /* catalogue plates and the figures drawn on them */
+  --plate: #1f1b15;
+  --plate-hover: #2a241b;
+  --fig-ink: #d3cab9;
+  --fig-soft: #7d7465;
+  --fig-accent: var(--accent);
+
   /* image veil used by long-form pages with background art */
   --veil: rgba(19, 19, 21, 0.82);
 }
@@ -740,29 +580,16 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
    index lists (also <ul><li>), where the marker box sits outside the container
    and shows as a floating dash. Suppress it only inside those lists.
    ------------------------------------------------------------------------- */
-ul.home-grid > li::before,
 ul.home-entries > li::before,
 ul.card-grid > li::before,
-.blog-page .wrap > ul > li::before {
+ul.post-list > li::before {
   content: none;
 }
 
-ul.home-grid > li,
 ul.home-entries > li,
 ul.card-grid > li,
-.blog-page .wrap > ul > li {
+ul.post-list > li {
   padding-left: 0;
-}
-
-/* The home hero is centred by index.css; keep its subtitle centred too. */
-.home-page .cyber-hero,
-.home-page .page-hero {
-  text-align: center;
-}
-.home-page .cyber-hero .subtitle,
-.home-page .page-hero .subtitle {
-  margin-inline: auto;
-  text-align: center;
 }
 
 /* ----- Theme toggle (shared by base.css and base-light.css) ----- */
@@ -795,39 +622,6 @@ ul.card-grid > li,
 }
 
 /* ----- Monograph Mathematical Environments & KaTeX ----- */
-.math-env {
-  margin: var(--space-xl) 0;
-  padding: var(--space-md) var(--space-lg);
-  border-left: 2px solid var(--accent);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  background: var(--accent-tint);
-  max-width: var(--measure);
-}
-
-.math-env--subtle {
-  border-left-color: var(--rule-strong);
-  background: transparent;
-}
-
-.math-env__head {
-  display: block;
-  margin: 0 0 var(--space-xs);
-  font-family: var(--font-display);
-  font-size: var(--partial-8);
-  font-weight: 400;               /* amsthm: the theorem's name is upright, not bold */
-  letter-spacing: .02em;
-  color: var(--ink);
-}
-
-.math-env__head .env-num {
-  font-family: var(--font-mono);
-  font-size: var(--partial-6);
-  font-weight: 500;
-  letter-spacing: .08em;
-  color: var(--accent);
-  margin-right: .45em;
-}
 
 .math-env p:last-child,
 .math-env ul:last-child,
@@ -868,7 +662,262 @@ ul.card-grid > li,
   overflow-y: hidden;
   max-width: 100%;
 }
-@media (max-width: 768px) {
-  .card-grid { gap: 0; }
-  .math-env { padding: var(--space-md); }
+
+/* @components:begin ---------------------------------------------------------
+   Components shared by both themes: headings, page hero, catalogue plates,
+   buttons, navigation details, theorem environments and focus rings. Keep
+   this block identical in base.css and base-light.css
+   (tests/test_type_scale.py checks it). It uses semantic colour tokens only,
+   so a theme switch recolours the page and never moves it.
+   -------------------------------------------------------------------------- */
+
+/* ----- Headings ----- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-wrap: balance;
 }
+h2 {
+  margin: var(--space-2xl) 0 var(--space-md);
+  padding: 0;
+  border: 0;
+}
+h2 a { color: inherit; }
+strong, b { font-weight: 600; color: var(--ink); }
+
+/* ----- Page column -----
+   :where() keeps the reading measure at zero specificity, so any list or
+   paragraph that is layout rather than prose can simply set its own width. */
+:where(.wrap > p, .wrap > ul, .wrap > ol, .wrap > blockquote) { max-width: var(--measure); }
+.wrap + .wrap { margin-top: 0; padding-top: 0; }
+
+/* ----- Page hero -----
+   .cyber-hero opens an index page, .page-hero opens an article. */
+.page-hero,
+.cyber-hero {
+  position: relative;
+  padding: clamp(1.5rem, 5vw, var(--space-2xl)) 0 var(--space-xl);
+  margin: 0 0 var(--space-xl);
+  text-align: left;
+}
+.page-hero { border-bottom: 1px solid var(--rule); }
+.cyber-hero { padding-bottom: var(--space-md); }
+
+.eyebrow {
+  display: block;
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--partial-7);
+  line-height: 1.5;
+  letter-spacing: .01em;
+  color: var(--accent);
+}
+
+.page-hero h1,
+.cyber-hero h1 {
+  max-width: 30ch;
+  text-wrap: pretty;
+  margin: 0 0 var(--space-sm);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.page-hero h1 { font-size: var(--partial-16); line-height: 1.3; }
+.cyber-hero h1 { font-size: var(--partial-24); line-height: 1.2; }
+
+.page-hero .subtitle,
+.cyber-hero .subtitle {
+  display: block;
+  max-width: 40em;
+  margin: 0;
+  font-size: var(--partial-8);
+  line-height: 1.75;
+  letter-spacing: .02em;
+  color: var(--ink-soft);
+}
+
+/* ----- Catalogue plates -----
+   Two columns. An odd last entry takes the full row, picture beside text, so
+   a list of any length ends without a hole. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card-grid > li { margin: 0; padding: 0; min-width: 0; }
+
+.card,
+.card:hover { color: var(--ink); text-decoration: none; }
+.card { display: block; }
+
+.fig-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  background: var(--plate);
+  transition: background-color var(--transition-base);
+}
+.fig-plate > svg { display: block; width: 84%; height: auto; }
+.fig-plate > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.fig-plate--contain > img { object-fit: contain; }
+.fig-plate__verse {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: var(--partial-9);
+  line-height: 2.1;
+  letter-spacing: .22em;
+  color: var(--fig-ink);
+}
+
+.card h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 var(--space-xs);
+  font-size: var(--partial-10);
+  line-height: 1.4;
+  transition: color var(--transition-fast);
+}
+.card h3 small {
+  flex: none;
+  font-size: var(--partial-7);
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+.card p {
+  max-width: 34em;
+  margin: 0;
+  font-size: var(--partial-7);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.card:hover h3,
+.card:focus-visible h3 { color: var(--accent); }
+.card:hover .fig-plate,
+.card:focus-visible .fig-plate { background: var(--plate-hover); }
+
+@media (min-width: 769px) {
+  .card-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card-grid > li:last-child:nth-child(odd) .card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: var(--space-lg);
+  }
+  .card-grid > li:last-child:nth-child(odd) .fig-plate { grid-area: 1 / 1 / 5 / 2; }
+  .card-grid > li:last-child:nth-child(odd) h3 { grid-area: 2 / 2; margin-top: 0; }
+  .card-grid > li:last-child:nth-child(odd) p { grid-area: 3 / 2; }
+}
+
+/* ----- Buttons ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: .6rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: var(--partial-7);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  text-transform: none;
+  text-decoration: none;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent-tint-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast),
+              border-color var(--transition-fast);
+}
+.btn:hover {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+/* ----- Navigation ----- */
+#cyber-nav {
+  /* the bar's text lines up with the edges of .wrap below it */
+  padding-inline: max(var(--gutter), calc((100% - var(--container-max)) / 2 + var(--gutter)));
+}
+.nav-brand { font-weight: 500; }
+.nav-links a { font-size: var(--partial-7); letter-spacing: .04em; color: var(--ink-soft); }
+.nav-links a.active { color: var(--accent); }
+.nav-num {
+  margin-right: .3em;
+  font-family: var(--font-serif);
+  font-size: .875em;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+/* ----- Theorem environments -----
+   As a printed monograph sets them: a rule in the margin and no box. */
+.math-env,
+.math-env--subtle {
+  margin: var(--space-xl) 0;
+  padding: 0 0 0 var(--space-lg);
+  border: 0;
+  border-left: 2px solid var(--accent);
+  background: transparent;
+  max-width: var(--measure);
+}
+.math-env--subtle { border-left-color: var(--rule-strong); }
+.math-env__head {
+  display: block;
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--partial-9);
+  font-weight: 400;               /* amsthm: the theorem's name is upright, not bold */
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.math-env__head .env-num {
+  display: inline-block;          /* lets ::first-letter turn THEOREM 1 into Theorem 1 */
+  margin-right: .6em;
+  font-family: var(--font-serif);
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--accent);
+}
+.math-env__head .env-num::first-letter { text-transform: uppercase; }
+
+/* ----- Focus ----- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .cyber-hero h1 { font-size: var(--partial-16); }
+  .page-hero,
+  .cyber-hero { padding-top: 0; padding-bottom: var(--space-lg); }
+  .cyber-hero { padding-bottom: 0; }
+  .card-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .math-env,
+  .math-env--subtle { padding: 0 0 0 var(--space-md); }
+}
+/* @components:end ---------------------------------------------------------- */

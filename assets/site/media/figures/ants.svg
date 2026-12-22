@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<!-- scripts/generate_figures.py · Interview problem P03 in space-time: ants that bounce are just straight lines crossing. -->
+<g id="fig">
+<path d="M40 18V182M280 18V182" style="fill:none;stroke:var(--fig-soft,#aaa);stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M64.4 18L280 165.3M84 18L280 151.9M97.2 18L40 57.1M113 18L280 132.1M125.7 18L40 76.6M141 18L280 113M160.4 18L280 99.7M175 18L40 110.3M189.4 18L40 120.1M211.5 18L280 64.8M226.3 18L40 145.3M236.7 18L40 152.4M254.1 18L40 164.3M275.1 18L280 21.3" style="fill:none;stroke:var(--fig-ink,#777);stroke-width:1;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M43.3 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M62.2 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M81.8 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M95 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M110.8 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M123.5 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M138.8 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M158.2 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M172.8 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M187.2 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M209.3 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M224.1 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M234.5 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M251.9 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M272.9 18a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0" style="fill:var(--fig-ink,#777);stroke:none"/>
+<path d="M45.5 18L280 178.3M276.6 178.3a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0" style="fill:none;stroke:var(--fig-accent,#a80);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
+</g>
+</svg>

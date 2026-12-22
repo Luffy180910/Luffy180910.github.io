@@ -32,7 +32,7 @@
 }
 .nf-section h2 small {
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   color: var(--text-muted);
 }
 
@@ -54,7 +54,7 @@
 .nf-meta {
   margin: 0 0 var(--space-xs);
   font-family: var(--font-mono);
-  font-size: var(--partial-5);
+  font-size: var(--partial-6);
   color: var(--text-muted);
 }
 .nf-via { color: var(--accent); }

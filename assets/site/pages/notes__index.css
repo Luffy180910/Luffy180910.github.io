@@ -1,0 +1,16 @@
+/* Notes index: three groups, each named in the margin beside its plates. */
+.notes-group {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--rule);
+}
+.notes-group + .notes-group { margin-top: var(--space-2xl); }
+
+.notes-group > h2 { margin: 0; }
+.notes-group > h2 a:hover { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 960px) {
+  .notes-group { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+}
