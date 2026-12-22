@@ -1,0 +1,76 @@
+/* 海斗助手 · download page */
+.wrap {
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-2xl);
+}
+
+.hx-download,
+.hx-section {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hx-download h2,
+.hx-section h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--partial-10);
+}
+
+.hx-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.hx-list {
+  padding-left: 1.25em;
+  line-height: 1.8;
+}
+
+.hx-list li + li {
+  margin-top: var(--space-xs);
+}
+
+.hx-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+}
+
+.hx-gallery figure,
+.hx-shot {
+  margin: 0;
+}
+
+.hx-shot {
+  margin-top: var(--space-lg);
+}
+
+.hx-gallery img,
+.hx-shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+}
+
+.hx-gallery figcaption,
+.hx-shot figcaption {
+  margin-top: var(--space-xs);
+  font-size: var(--partial-6);
+  color: var(--text-muted);
+}
+
+.hx-faq dt {
+  margin-top: var(--space-md);
+  font-weight: 600;
+}
+
+.hx-faq dd {
+  margin: var(--space-xs) 0 0;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海斗助手 · 海克斯大乱斗数据助手 · Luffy's Space</title>
+    <meta name="description" content="海斗助手：英雄联盟国服海克斯大乱斗的 Windows 桌面助手。选人、海克斯三选一、出装三个时刻直接在客户端和游戏画面上给出数据建议。免费下载。">
+    <link rel="canonical" href="https://luffy-d.me/projects/hex-aram-assistant/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Luffy's Space">
+    <meta property="og:title" content="海斗助手 · 海克斯大乱斗数据助手">
+    <meta property="og:description" content="选人换谁、海克斯选哪张、能不能无损重随、出什么装，建议直接叠在游戏画面上。">
+    <meta property="og:url" content="https://luffy-d.me/projects/hex-aram-assistant/">
+    <meta property="og:image" content="https://luffy-d.me/assets/site/media/hex-aram/augments.png">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/site/base.css">
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site/pages/projects__hex-aram-assistant__index.css">
+</head>
+<body>
+
+<main class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 3.2 · Hextech ARAM Assistant</span>
+        <h1>海斗助手</h1>
+        <p class="subtitle">英雄联盟国服「海克斯大乱斗」Windows 桌面助手 · 免费 · 自动更新</p>
+    </header>
+
+    <section class="hx-download" aria-label="下载">
+        <h2>下载</h2>
+        <p class="text-muted">支持 Windows 10 / 11，二选一即可。装好以后会自动更新，不用再回来下载。</p>
+        <div class="hx-buttons">
+            <a class="btn hx-btn" href="https://github.com/Luffy180910/hex-aram-assistant/releases/latest/download/HaidouAssistant-win-Setup.exe">安装版 · 约 55 MB</a>
+            <a class="btn hx-btn" href="https://github.com/Luffy180910/hex-aram-assistant/releases/latest/download/HaidouAssistant-win-Portable.zip">免安装版 · 约 47 MB</a>
+        </div>
+        <ul class="hx-list">
+            <li><strong>安装版</strong>（HaidouAssistant-win-Setup.exe）：装在当前用户目录，不需要管理员权限，会建开始菜单和桌面快捷方式。</li>
+            <li><strong>免安装版</strong>（HaidouAssistant-win-Portable.zip）：解压后运行 HexAram.exe。</li>
+            <li>下载地址在 GitHub，国内有时会慢。下不动可以加 QQ 群 <strong>1012710508</strong> 获取安装包。</li>
+            <li>所有版本和更新说明：<a href="https://github.com/Luffy180910/hex-aram-assistant/releases/latest">GitHub Releases</a>。</li>
+        </ul>
+    </section>
+
+    <section class="hx-section" aria-label="功能">
+        <h2>它能做什么</h2>
+        <p>用国服对局统计数据，在三个时刻给建议。不用切到助手窗口，建议直接叠在客户端或游戏画面上，面板点击穿透。</p>
+        <ul class="hx-list">
+            <li><strong>选人：</strong>当前英雄和替补席对比，换谁、胜率差多少；掷骰子的期望。</li>
+            <li><strong>海克斯三选一：</strong>每张卡下方显示档位和相对本英雄的 Δ胜率，告诉你哪些卡可以无损重随、最优卡值不值得赌。</li>
+            <li><strong>出装：</strong>推荐完整六件，按对面阵容偏法术还是物理先推荐对应防装，阵亡时自动显示，Ctrl+Alt+B 随时显示或隐藏。</li>
+        </ul>
+        <div class="hx-gallery">
+            <figure><img src="/assets/site/media/hex-aram/hud-champ-select.png" alt="选人面板：客户端右侧显示换人建议" loading="lazy"><figcaption>选人面板（客户端上）</figcaption></figure>
+            <figure><img src="/assets/site/media/hex-aram/hud-build.png" alt="出装面板：游戏画面左侧显示推荐出装" loading="lazy"><figcaption>出装面板（游戏里）</figcaption></figure>
+        </div>
+        <figure class="hx-shot"><img src="/assets/site/media/hex-aram/augments.png" alt="海克斯三选一：每张卡的档位、Δ胜率和重随建议" loading="lazy"><figcaption>海克斯三选一</figcaption></figure>
+        <figure class="hx-shot"><img src="/assets/site/media/hex-aram/build.png" alt="完整出装推荐" loading="lazy"><figcaption>完整出装</figcaption></figure>
+        <figure class="hx-shot"><img src="/assets/site/media/hex-aram/champ-select.png" alt="选人对比" loading="lazy"><figcaption>选人对比</figcaption></figure>
+    </section>
+
+    <section class="hx-section" aria-label="使用前检查">
+        <h2>使用前检查</h2>
+        <ol class="hx-list">
+            <li>游戏设置 → 视频 → 窗口模式选<strong>无边框</strong>或<strong>窗口</strong>，全屏模式下悬浮窗显示不出来。</li>
+            <li>识别卡名用的是 Windows 自带的文字识别，需要装有中文（简体）的「光学字符识别」组件。缺的话在 设置 → 时间和语言 → 语言和区域 → 中文(简体) → 语言选项 里下载。</li>
+            <li>国服客户端由 WeGame 以管理员权限启动时，助手可能要<strong>右键 → 以管理员身份运行</strong>才能连上客户端。</li>
+            <li>识别不准时，在游戏里按 Ctrl+Alt+H 手动识别一次，状态栏会显示读到的文字。</li>
+        </ol>
+    </section>
+
+    <section class="hx-section" aria-label="安全与合规">
+        <h2>安全与合规</h2>
+        <ul class="hx-list">
+            <li>只用客户端和游戏的<strong>只读本地接口</strong>以及屏幕截图；不读写游戏内存、不注入、不自动选人或选海克斯，由你自己决定。</li>
+            <li>腾讯 2015 年的《英雄联盟游戏插件公约》把「对战以外的大数据分析」列为允许，对局内提示属于模糊地带。任何第三方工具都有账号风险，请自行判断是否使用。</li>
+            <li>本工具面向国服，是个人开发的第三方工具，与腾讯、Riot Games 无关。</li>
+        </ul>
+    </section>
+
+    <section class="hx-section" aria-label="常见问题">
+        <h2>常见问题</h2>
+        <dl class="hx-faq">
+            <dt>要钱吗？</dt>
+            <dd>免费，也不能商用：统计数据的协议不允许商业使用。</dd>
+            <dt>需要手动更新吗？</dt>
+            <dd>不用。启动时检查新版本，后台只下载变化的部分，关掉程序时自动装好。对局数据也会在后台单独更新。</dd>
+            <dt>悬浮窗不显示？</dt>
+            <dd>先确认窗口模式是无边框或窗口；面板只在客户端或游戏处于最前面时显示。</dd>
+            <dt>连不上客户端？</dt>
+            <dd>右键以管理员身份运行助手再试。</dd>
+            <dt>胜率能说明一张卡一定更强吗？</dt>
+            <dd>不能。胜率是「对局结束时持有这张卡的玩家」的胜率，是相关关系，不是因果；助手已经扣掉英雄本身强弱的影响，并对小样本做了收缩。</dd>
+        </dl>
+    </section>
+
+    <section class="hx-section hx-foot" aria-label="反馈与来源">
+        <h2>反馈与来源</h2>
+        <ul class="hx-list">
+            <li>QQ 粉丝群：<strong>1012710508</strong>，反馈 bug 和想要的功能。</li>
+            <li>源码：<a href="https://github.com/Luffy180910/hex-aram-assistant">github.com/Luffy180910/hex-aram-assistant</a>（MIT）。</li>
+            <li>统计数据来自 <a href="https://github.com/czgreat/aramhex-data">czgreat/aramhex-data</a>（国服各大区合计），协议 CC BY-NC 4.0。</li>
+        </ul>
+    </section>
+</main>
+
+<script src="/assets/js/nav.js"></script>
+</body>
+</html>
