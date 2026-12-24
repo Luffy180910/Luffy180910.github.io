@@ -93,3 +93,10 @@
   color: var(--text-secondary);
   line-height: 1.8;
 }
+
+/* version line, rewritten every hour by scripts/update_haidou_version.py */
+.hx-version {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--partial-7);
+  line-height: 1.7;
+}
