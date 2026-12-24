@@ -11,6 +11,13 @@
   border-top: 1px solid var(--border-subtle);
 }
 
+/* the page hero already ends in a rule */
+.hx-download {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .hx-download h2,
 .hx-section h2 {
   margin: 0 0 var(--space-sm);
@@ -22,6 +29,18 @@
   flex-wrap: wrap;
   gap: var(--space-sm);
   margin: var(--space-md) 0;
+}
+
+.hx-source {
+  margin: var(--space-md) 0 0;
+  font-size: var(--partial-8);
+}
+
+.hx-source + .hx-buttons { margin-top: var(--space-xs); }
+
+.hx-note {
+  margin-top: var(--space-md);
+  font-size: var(--partial-7);
 }
 
 .hx-list {
