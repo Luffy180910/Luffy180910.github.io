@@ -4,7 +4,7 @@ The app (github.com/Luffy180910/Grandmaster) publishes a new version to
 GitHub Releases on its own, several times a week, and its release workflow then
 copies the same files to the mainland mirror on CNB (cnb.cool). This script
 reads both places and rewrites the block between the ``grandmaster-version`` markers
-in projects/hex-aram-assistant/index.html, plus the file sizes on the buttons.
+in projects/grandmaster/index.html, plus the file sizes on the buttons.
 
     python3 scripts/update_grandmaster_version.py            # rewrite the page if needed
     python3 scripts/update_grandmaster_version.py --check    # only print what it would write
@@ -28,13 +28,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE = ROOT / "projects" / "hex-aram-assistant" / "index.html"
+PAGE = ROOT / "projects" / "grandmaster" / "index.html"
 REPO = "Luffy180910/Grandmaster"
 GITHUB_LATEST = f"https://api.github.com/repos/{REPO}/releases/latest"
 # the same list the installed app reads when it updates from CNB; public, no login
-CNB_FEED = f"https://cnb.cool/{REPO}/-/releases/latest/download/releases.win.json"
-SETUP = "HaidouAssistant-win-Setup.exe"
-PORTABLE = "HaidouAssistant-win-Portable.zip"
+CNB_FEED = f"https://cnb.cool/{REPO}/-/releases/latest/download/releases.windows.json"
+SETUP = "Grandmaster-windows-Setup.exe"
+PORTABLE = "Grandmaster-windows-Portable.zip"
 BEIJING = timezone(timedelta(hours=8))
 START, END = "<!-- grandmaster-version:start -->", "<!-- grandmaster-version:end -->"
 BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)

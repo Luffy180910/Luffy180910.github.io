@@ -9,8 +9,8 @@ RELEASE = {
     "name": "Grandmaster v0.24.29（16.24 数据第 29 期）",
     "published_at": "2026-12-24T20:39:27Z",  # already the 25th in Beijing
     "assets": [
-        {"name": "HaidouAssistant-win-Setup.exe", "size": 68_544_429},
-        {"name": "HaidouAssistant-win-Portable.zip", "size": 60_950_599},
+        {"name": "Grandmaster-windows-Setup.exe", "size": 68_544_429},
+        {"name": "Grandmaster-windows-Portable.zip", "size": 60_950_599},
     ],
 }
 PAGE = (
