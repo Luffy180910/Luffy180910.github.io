@@ -1,6 +1,6 @@
 """Keep the 海斗助手 download page's version line in step with the real releases.
 
-The app (github.com/Luffy180910/hex-aram-assistant) publishes a new version to
+The app (github.com/Luffy180910/Grandmaster) publishes a new version to
 GitHub Releases on its own, several times a week, and its release workflow then
 copies the same files to the mainland mirror on CNB (cnb.cool). This script
 reads both places and rewrites the block between the ``haidou-version`` markers
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "projects" / "hex-aram-assistant" / "index.html"
-REPO = "Luffy180910/hex-aram-assistant"
+REPO = "Luffy180910/Grandmaster"
 GITHUB_LATEST = f"https://api.github.com/repos/{REPO}/releases/latest"
 # the same list the installed app reads when it updates from CNB; public, no login
 CNB_FEED = f"https://cnb.cool/{REPO}/-/releases/latest/download/releases.win.json"

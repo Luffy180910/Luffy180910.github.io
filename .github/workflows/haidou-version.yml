@@ -1,5 +1,5 @@
 # 海斗助手下载页的版本号：每小时对照一次 GitHub 和国内 CNB 上的最新版，有变化就改页面并推到 main（推上去就是发布）。
-# 软件自己的发布和同步到 CNB 在 Luffy180910/hex-aram-assistant 的 release.yml 里，这里只读不写那边。
+# 软件自己的发布和同步到 CNB 在 Luffy180910/Grandmaster（原名 hex-aram-assistant）的 release.yml 里，这里只读不写那边。
 name: haidou-version
 
 on:
