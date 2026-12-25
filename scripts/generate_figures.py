@@ -449,10 +449,58 @@ def btree() -> list[str]:
     return [path(links, SOFT, 1), path(boxes, INK, 1), path(hot, ACCENT, 1.6), path(key, ACCENT, fill=True)]
 
 
+def snow() -> list[str]:
+    """Snow as a height field: a slow mound and a quick thin layer per column, with the groove a rolling ball left."""
+    cols, pitch, base = 74, 3.4, 164
+    x0 = CX - (cols - 1) * pitch / 2
+    mound_cap = [
+        44 * (0.62 + 0.24 * math.sin(i / 8.5 + 0.6) + 0.14 * math.sin(i / 3.7))
+        * math.sqrt(max(0.0, 1 - (1 - min(1, min(i, cols - 1 - i) / 7)) ** 2))
+        for i in range(cols)
+    ]
+    thin = [9.0 if 1 < i < cols - 2 else 3.0 for i in range(cols)]
+    mound = [0.8 * cap for cap in mound_cap]
+    # The ball rolls from column 12 to 48 and keeps what it lifts: m = 1.6 pi r^2.
+    start, stop, mass = 12, 48, 330.0
+    for i in range(start, stop):
+        lift = 9 + 0.35 * math.sqrt(mass / (1.6 * math.pi))
+        top = min(thin[i], lift)
+        rest = min(mound[i], lift - top)
+        thin[i] -= top
+        mound[i] -= rest
+        mass += (top + rest) * pitch
+    # It has snowed for a moment since: the thin layer comes back first where the ball passed first.
+    for i in range(start, stop):
+        thin[i] += (7.5 - thin[i]) * (1 - math.exp(-(stop - i) / 16))
+    r = math.sqrt(mass / (1.6 * math.pi))
+    bx = x0 + stop * pitch
+    by = base - (thin[stop - 1] + mound[stop - 1] + thin[stop + 1] + mound[stop + 1]) / 2 - 0.9 * r
+    bars = "".join(f"M{n(x0 + i * pitch)} {base}V{n(base - mound[i])}" for i in range(cols) if mound[i] > 0.4)
+    caps = "".join(
+        f"M{n(x0 + i * pitch)} {n(base - mound[i])}V{n(base - mound[i] - thin[i])}"
+        for i in range(cols) if thin[i] > 0.4
+    )
+    spokes = "".join(
+        f"M{n(bx + 0.45 * r * math.cos(a))} {n(by + 0.45 * r * math.sin(a))}"
+        f"A{n(0.45 * r)} {n(0.45 * r)} 0 0 1 {n(bx + 0.45 * r * math.cos(a + 1.1))} {n(by + 0.45 * r * math.sin(a + 1.1))}"
+        for a in (0.4, 2.5, 4.6)
+    )
+    rng = random.Random(24)
+    flakes = [(rng.uniform(22, 298), rng.uniform(14, 112)) for _ in range(46)]
+    flakes = [(x, y) for x, y in flakes if math.hypot(x - bx, y - by) > r + 7]
+    butt = ";stroke-linecap:butt"
+    return [
+        stipple(flakes, 1.1, SOFT),
+        path(bars, INK, 1.5, extra=butt), path(caps, ACCENT, 1.5, extra=butt),
+        path(dot(bx, by, r), INK, 1.2), path(spokes, INK, 0.9),
+        path(f"M{n(x0 - 10)} {base + 0.5}H{n(x0 + (cols - 1) * pitch + 10)}", INK, 1),
+    ]
+
+
 FIGURES = {
     "rsa": rsa, "stones": stones, "secretary": secretary, "radix": radix,
     "tour": tour, "boids": boids, "ants": ants,
-    "lissajous": lissajous, "bunny": bunny, "dice": dice,
+    "lissajous": lissajous, "bunny": bunny, "dice": dice, "snow": snow,
     "hand-range": hand_range,
     "dither": dither, "cardioid": cardioid, "btree": btree,
 }

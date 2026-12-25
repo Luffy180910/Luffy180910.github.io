@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积雪与滚雪球 · Luffy's Space</title>
+    <meta name="description" content="一块能玩的雪：雪花飘落，积雪慢慢长高，沿着雪面慢扫就能滚出雪球，还能拿起来扔、叠成雪人。附一维高度场积雪算法的说明。">
+    <link rel="canonical" href="https://luffy-d.me/projects/snow/">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/site/base.css">
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="/assets/site/pages/projects__snow__index.css">
+</head>
+<body class="snow-page">
+
+<main class="wrap">
+    <header class="page-hero">
+        <span class="eyebrow">§ 3.3 · Snow as a Height Field</span>
+        <h1>积雪与滚雪球</h1>
+        <p class="subtitle">沿着雪面慢划，雪会卷成球；划快了只会扬雪。按住雪球能拿起来扔，也能叠起来。</p>
+    </header>
+
+    <figure class="snow-figure">
+        <div class="snow-stage" id="snow-stage">
+            <div class="snow-ledge" id="snow-ledge">
+                <p class="snow-verse"><span>千山鸟飞绝，</span><span>万径人踪灭。</span><span>孤舟蓑笠翁，</span><span>独钓寒江雪。</span></p>
+            </div>
+            <canvas class="snow-canvas" id="snow-canvas" tabindex="0" role="img" aria-label="可以玩的积雪画布：题板上写着柳宗元《江雪》，板顶和地面都有积雪。按左右方向键可以沿题板滚雪球。"></canvas>
+        </div>
+        <figcaption class="snow-caption">
+            <span id="snow-status">把指针移到雪面上，慢慢往一边划</span>
+            <span class="snow-legend" id="snow-legend" hidden>
+                <span><i class="snow-key snow-key--thin"></i>薄层</span>
+                <span><i class="snow-key snow-key--mound"></i>雪堆</span>
+                <span><i class="snow-key snow-key--cap"></i>上限</span>
+            </span>
+        </figcaption>
+        <div class="snow-controls">
+            <div class="snow-buttons">
+                <button type="button" class="btn" id="snow-roll">替我滚一个</button>
+                <button type="button" class="btn" id="snow-section" aria-pressed="false">看剖面</button>
+                <button type="button" class="btn" id="snow-toggle">停雪</button>
+                <button type="button" class="btn" id="snow-fill">铺满</button>
+                <button type="button" class="btn" id="snow-clear">清空</button>
+            </div>
+            <label class="snow-slider">
+                <span>雪量 <output id="snow-amount-value">100%</output></span>
+                <input type="range" id="snow-amount" min="0" max="400" step="10" value="100">
+            </label>
+            <label class="snow-slider">
+                <span>积雪速度 <output id="snow-speed-value">1×</output></span>
+                <input type="range" id="snow-speed" min="0" max="20" step="0.5" value="1">
+            </label>
+        </div>
+    </figure>
+
+    <section class="snow-notes" aria-label="算法说明">
+        <h2>雪是怎么堆起来的</h2>
+        <p>飘落的雪花只是画面，碰到雪面就回到天上，不参与堆积。积雪是另一套东西：把横向切成 2 px 宽的列，每列只记两个数。打开“看剖面”，看到的就是这两个数。</p>
+
+        <div class="math-env">
+            <span class="math-env__head"><span class="env-num">DEFINITION</span>两层高度场</span>
+            <p>第 $i$ 列的雪高是薄层与雪堆之和 $h_i = a_i + b_i$。薄层很快补满，雪堆慢慢长：</p>
+            $$\dot a_i = \frac{A_i - a_i}{\tau}, \qquad \dot b_i = \frac{B_i}{T} \quad (b_i \lt B_i)$$
+            <p>$A_i$、$B_i$ 是事先定好的起伏轮廓，所以雪怎么长都是一道自然的雪线。这里取 $\tau = 6$ 秒、$T = 150$ 秒：划出来的沟很快铺上一层白，要填平还得等。</p>
+        </div>
+
+        <div class="math-env">
+            <span class="math-env__head"><span class="env-num">RULE 1</span>太陡就往下滑</span>
+            <p>相邻两列的高差超过阈值 $\theta$ 时，把多出来的一部分从高处搬到低处。雪只是换了地方，总量不变：</p>
+            $$\Delta = \lvert h_i - h_{i-1} \rvert - \theta \gt 0 \;\Longrightarrow\; h_{\text{高}} \mathrel{-}= k\Delta, \quad h_{\text{低}} \mathrel{+}= k\Delta$$
+        </div>
+
+        <div class="math-env">
+            <span class="math-env__head"><span class="env-num">RULE 2</span>球长多少，地上就少多少</span>
+            <p>球每滚过一列，就粘走面上厚 $\delta$ 的一层。球里的雪压得更实，密度是松雪的 1.6 倍。$\delta$ 变化不大，所以半径大致按滚过距离的平方根增长：</p>
+            $$m = 1.6\,\pi r^2, \qquad \mathrm{d}m = \delta\,\mathrm{d}x \;\Longrightarrow\; r \propto \sqrt{x}$$
+            <p>刚开始长得快，后来越来越慢。滚到直径 65 px，也就是 $m \approx 5309$ 时，球撑不住自己，散回一堆雪。</p>
+        </div>
+
+        <h2>出处</h2>
+        <p>起因是 Claude 在 2026 年圣诞节给输入框加的积雪。它的源码没有公开，这里的两层结构、压实系数和 65 px 上限，是照着实际效果和开源扩展 <a href="https://github.com/Soheab/claude-snowroll">claude-snowroll</a> 里的数值推断的；代码和画法是重新写的，不含原来的代码。全部逻辑在 <a href="/assets/js/snow.js">snow.js</a> 一个文件里，没有依赖。</p>
+    </section>
+</main>
+
+<script src="/assets/js/nav.js"></script>
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
+<script src="/assets/js/snow.js"></script>
+</body>
+</html>

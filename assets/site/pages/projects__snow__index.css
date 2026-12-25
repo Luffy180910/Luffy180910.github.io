@@ -1,0 +1,153 @@
+/* ==========================================================================
+   积雪与滚雪球 — projects/snow/index.html
+   The snow itself is drawn by assets/js/snow.js, which reads its colours from
+   the --snow-* tokens below, so a theme switch recolours the canvas too.
+   ========================================================================== */
+
+/* Night Study: warm white snow on charcoal */
+.snow-stage {
+  --snow-sky: #1a1712;
+  --snow-lit: #ece6da;
+  --snow-shade: #c9c0b0;
+  --snow-speck: #a2988a;
+  --snow-line: rgb(22 19 15 / .55);
+  --snow-flake: #cfc6b6;
+  --snow-carrot: #c4733c;
+}
+
+/* Paper & Ink: white snow needs a sky a shade darker than the paper */
+[data-theme="light"] .snow-stage {
+  --snow-sky: #dfe3e4;
+  --snow-lit: #fffefb;
+  --snow-shade: #d8e0e8;
+  --snow-speck: #a9bacb;
+  --snow-line: rgb(36 80 122 / .5);
+  --snow-flake: #6f8ca8;
+  --snow-carrot: #c06a2b;
+}
+
+.snow-page .page-hero {
+  padding-top: var(--space-md);
+  padding-bottom: 0;
+  margin-bottom: var(--space-lg);
+  border-bottom: 0;
+}
+
+/* ----- The figure ----- */
+.snow-figure { margin: 0; }
+
+.snow-stage {
+  position: relative;
+  height: clamp(25rem, 62vh, 36rem);
+  overflow: hidden;
+  background: var(--snow-sky);
+  font-family: var(--font-serif);
+  font-size: var(--partial-6);
+}
+
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.snow-canvas:focus-visible { outline-offset: -2px; }
+
+/* The board the snow settles on. The canvas lies over it, so the snow can hang
+   over its top edge. */
+.snow-ledge {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: min(40rem, 82%);
+  padding: var(--space-lg) var(--space-md);
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+}
+
+.snow-verse {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  column-gap: 1.2em;
+  max-width: none;
+  margin: 0;
+  font-size: var(--partial-12);
+  line-height: 1.75;
+  letter-spacing: .12em;
+  color: var(--ink);
+}
+
+/* ----- Caption: what is happening, and the key to the section view ----- */
+.snow-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-lg);
+  min-height: 1.9em;
+  margin-top: var(--space-sm);
+  font-size: var(--partial-7);
+  line-height: 1.9;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.snow-legend { display: flex; gap: var(--space-md); }
+.snow-legend[hidden] { display: none; }
+.snow-key {
+  display: inline-block;
+  width: .55em;
+  height: .9em;
+  margin-right: .4em;
+  vertical-align: -.08em;
+}
+.snow-key--thin { background: var(--fig-accent); }
+.snow-key--mound { background: var(--fig-soft); }
+.snow-key--cap { width: 1.4em; height: 0; vertical-align: .3em; border-top: 1px dashed var(--ink); }
+
+/* ----- Controls ----- */
+.snow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+  margin-top: var(--space-md);
+}
+.snow-buttons { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.snow-buttons .btn { padding: .45rem .95rem; }
+.snow-buttons .btn[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.snow-slider {
+  flex: 1 1 9rem;
+  max-width: 14rem;
+  font-size: var(--partial-7);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.snow-slider > span { display: flex; justify-content: space-between; }
+.snow-slider output { font-variant-numeric: tabular-nums; color: var(--ink); }
+.snow-slider input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ----- Notes ----- */
+.snow-notes > p { max-width: var(--measure); }
+
+@media (max-width: 768px) {
+  .snow-stage { height: clamp(24rem, 66vh, 32rem); }
+  .snow-ledge { top: 36%; padding: var(--space-md) var(--space-sm); }
+  .snow-verse { font-size: var(--partial-9); column-gap: .6em; letter-spacing: .06em; }
+  .snow-slider { flex-basis: 40%; max-width: none; }
+}

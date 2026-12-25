@@ -23,7 +23,7 @@
 | ↳ §2.A 数学 | `pages/mathematics/` | RSA、博弈论、最优停止、复基底分形 |
 | ↳ §2.B 算法 | `pages/algorithm/` | Boids 群体模型（含交互实验页）与 TSP 模拟退火 |
 | ↳ §2.C 面试题 | `pages/hots/` | 量化面试题手记，改编自《Heard on the Street》，有逐条提示、参考解析和点评 |
-| **作品** | `projects/` | 傅里叶声学频谱分析台；WebGL 三维渲染与物理模拟（基础版、进阶版） |
+| **作品** | `projects/` | 傅里叶声学频谱分析台；积雪与滚雪球（一维高度场模拟）；WebGL 三维渲染与物理模拟（基础版、进阶版） |
 | **玩乐** | `pages/play/` | LoL 集锦画廊、原神立绘、德州概率实验室 |
 
 非负矩阵读书笔记（`pages/mathematics/Nonnegative-Matrices/`）和日常记录（`pages/blog/daily.html`）是有意隐藏的页面：它们带 `noindex`，不进入目录。
