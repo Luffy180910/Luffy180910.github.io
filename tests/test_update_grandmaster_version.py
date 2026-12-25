@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from tests.conftest import load_script_module
 
-mod = load_script_module("update_haidou_version")
+mod = load_script_module("update_grandmaster_version")
 
 RELEASE = {
     "tag_name": "v0.24.29",
-    "name": "海斗助手 v0.24.29（16.24 数据第 29 期）",
+    "name": "Grandmaster v0.24.29（16.24 数据第 29 期）",
     "published_at": "2026-12-24T20:39:27Z",  # already the 25th in Beijing
     "assets": [
         {"name": "HaidouAssistant-win-Setup.exe", "size": 68_544_429},

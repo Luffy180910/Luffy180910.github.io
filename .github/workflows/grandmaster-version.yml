@@ -1,6 +1,6 @@
-# 海斗助手下载页的版本号：每小时对照一次 GitHub 和国内 CNB 上的最新版，有变化就改页面并推到 main（推上去就是发布）。
-# 软件自己的发布和同步到 CNB 在 Luffy180910/Grandmaster（原名 hex-aram-assistant）的 release.yml 里，这里只读不写那边。
-name: haidou-version
+# Grandmaster 下载页的版本号：每小时对照一次 GitHub 和国内 CNB 上的最新版，有变化就改页面并推到 main（推上去就是发布）。
+# 软件自己的发布和同步到 CNB 在 Luffy180910/Grandmaster 的 release.yml 里，这里只读不写那边。
+name: grandmaster-version
 
 on:
   schedule:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: haidou-version
+  group: grandmaster-version
   cancel-in-progress: false
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
       - name: 读最新版本，改页面
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/update_haidou_version.py
+        run: python3 scripts/update_grandmaster_version.py
       - name: 有变化就跑测试、提交
         run: |
           if git diff --quiet; then echo "没有变化"; exit 0; fi
@@ -35,5 +35,5 @@ jobs:
           VERSION=$(grep -o 'data-version="[^"]*"' projects/hex-aram-assistant/index.html | cut -d'"' -f2)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore(haidou): 下载页版本号更新到 v${VERSION}"
+          git commit -am "chore(grandmaster): 下载页版本号更新到 v${VERSION}"
           git push origin HEAD:main

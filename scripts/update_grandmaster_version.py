@@ -1,17 +1,17 @@
-"""Keep the 海斗助手 download page's version line in step with the real releases.
+"""Keep the Grandmaster download page's version line in step with the real releases.
 
 The app (github.com/Luffy180910/Grandmaster) publishes a new version to
 GitHub Releases on its own, several times a week, and its release workflow then
 copies the same files to the mainland mirror on CNB (cnb.cool). This script
-reads both places and rewrites the block between the ``haidou-version`` markers
+reads both places and rewrites the block between the ``grandmaster-version`` markers
 in projects/hex-aram-assistant/index.html, plus the file sizes on the buttons.
 
-    python3 scripts/update_haidou_version.py            # rewrite the page if needed
-    python3 scripts/update_haidou_version.py --check    # only print what it would write
+    python3 scripts/update_grandmaster_version.py            # rewrite the page if needed
+    python3 scripts/update_grandmaster_version.py --check    # only print what it would write
 
 The page stays plain HTML (no request from the reader's browser): api.github.com
 is often unreachable from mainland China, so the numbers are baked in here and
-`.github/workflows/haidou-version.yml` runs this every hour and commits a change.
+`.github/workflows/grandmaster-version.yml` runs this every hour and commits a change.
 If GitHub cannot be read nothing is written; if only CNB cannot be read, the CNB
 part of the line keeps what the page said before.
 """
@@ -36,7 +36,7 @@ CNB_FEED = f"https://cnb.cool/{REPO}/-/releases/latest/download/releases.win.jso
 SETUP = "HaidouAssistant-win-Setup.exe"
 PORTABLE = "HaidouAssistant-win-Portable.zip"
 BEIJING = timezone(timedelta(hours=8))
-START, END = "<!-- haidou-version:start -->", "<!-- haidou-version:end -->"
+START, END = "<!-- grandmaster-version:start -->", "<!-- grandmaster-version:end -->"
 BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 CNB_SAID = re.compile(r'data-cnb="([^"]*)"')
 VERSION = re.compile(r"\d+\.\d+\.\d+")
