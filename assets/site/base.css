@@ -272,7 +272,7 @@ code {
   border-radius: var(--radius-sm);
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
-  color: var(--neon-yellow);
+  color: var(--text-primary);
   word-break: break-word;
 }
 
@@ -565,7 +565,7 @@ body.has-cyber-nav { padding-top: var(--nav-height); }
 
   /* catalogue plates and the figures drawn on them */
   --plate: #1f1b15;
-  --plate-hover: #2a241b;
+  --dim: .35;                     /* opacity of the entries around a hovered one */
   --fig-ink: #d3cab9;
   --fig-soft: #7d7465;
   --fig-accent: var(--accent);
@@ -714,7 +714,7 @@ strong, b { font-weight: 600; color: var(--ink); }
   font-size: var(--partial-7);
   line-height: 1.5;
   letter-spacing: .01em;
-  color: var(--accent);
+  color: var(--ink-muted);
 }
 
 .page-hero h1,
@@ -765,7 +765,6 @@ strong, b { font-weight: 600; color: var(--ink); }
   margin: 0;
   overflow: hidden;
   background: var(--plate);
-  transition: background-color var(--transition-base);
 }
 .fig-plate > svg { display: block; width: 84%; height: auto; }
 .fig-plate > img {
@@ -795,7 +794,6 @@ strong, b { font-weight: 600; color: var(--ink); }
   margin: var(--space-md) 0 var(--space-xs);
   font-size: var(--partial-10);
   line-height: 1.4;
-  transition: color var(--transition-fast);
 }
 .card h3 small {
   flex: none;
@@ -810,10 +808,6 @@ strong, b { font-weight: 600; color: var(--ink); }
   line-height: 1.75;
   color: var(--ink-soft);
 }
-.card:hover h3,
-.card:focus-visible h3 { color: var(--accent); }
-.card:hover .fig-plate,
-.card:focus-visible .fig-plate { background: var(--plate-hover); }
 
 @media (min-width: 769px) {
   .card-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -828,7 +822,23 @@ strong, b { font-weight: 600; color: var(--ink); }
   .card-grid > li:last-child:nth-child(odd) p { grid-area: 3 / 2; }
 }
 
-/* ----- Buttons ----- */
+/* ----- Lists step back -----
+   Pointing at one entry leaves it as it is and dims its neighbours, so no list
+   needs a hover colour, tint or shift of its own. */
+.card-grid > li,
+.post-list > li,
+.home-entries > li,
+.hots-topics > li,
+.hots-noted > li,
+.hots-list > li { transition: opacity 250ms var(--ease-out); }
+
+@media (hover: hover) {
+  :is(.card-grid, .post-list, .home-entries, .hots-topics, .hots-noted, .hots-list):has(> li > a:is(:hover, :focus-visible))
+    > li:not(:has(> a:is(:hover, :focus-visible))) { opacity: var(--dim); }
+}
+
+/* ----- Buttons -----
+   Ink on paper. The accent is for the current item, links in text and figures. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -841,9 +851,9 @@ strong, b { font-weight: 600; color: var(--ink); }
   letter-spacing: .02em;
   text-transform: none;
   text-decoration: none;
-  color: var(--accent);
+  color: var(--ink);
   background: transparent;
-  border: 1px solid var(--accent-tint-strong);
+  border: 1px solid var(--ink-muted);
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: color var(--transition-fast), background-color var(--transition-fast),
@@ -851,8 +861,8 @@ strong, b { font-weight: 600; color: var(--ink); }
 }
 .btn:hover {
   color: var(--paper);
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
   text-decoration: none;
 }
 
@@ -902,7 +912,7 @@ strong, b { font-weight: 600; color: var(--ink); }
   font-weight: 700;
   letter-spacing: 0;
   text-transform: lowercase;
-  color: var(--accent);
+  color: var(--ink);
 }
 .math-env__head .env-num::first-letter { text-transform: uppercase; }
 

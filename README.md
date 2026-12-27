@@ -44,7 +44,7 @@
 
 - **零构建**：全部页面都是手写的原生 HTML / CSS / JavaScript。仓库根目录就是站点根目录，推送到 `main` 即上线。
 - **双主题**：
-  - 默认是暗色 `assets/site/base.css`，亮色是 `base-light.css`。
+  - 暗色是 `assets/site/base.css`，亮色是 `base-light.css`；第一次访问跟随系统，手动切换后记住选择。
   - `assets/js/theme.js` 在首屏渲染前切换样式表，用户的选择存在 `localStorage`（`dsh-theme`）里，也可以用 `?theme=light|dark` 强制指定。
   - 两份样式表共享同一套字号和版面变量，切换主题只换颜色，不会让版面移动。
 - **泛音列字号**：所有字号都是同一基频 `--f` 的整数倍（`--partial-4` 到 `--partial-32`），正文是第 8 泛音。西文用 Computer Modern（复用 KaTeX 字体），中文回落到宋体。

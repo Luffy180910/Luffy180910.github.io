@@ -39,7 +39,6 @@
   margin: 0;
   font-size: var(--partial-12);
   line-height: 1.4;
-  transition: color var(--transition-fast);
 }
 .post-list .fig-plate { grid-area: 1 / 2; }
 .post-list .fig-plate__verse {
@@ -47,11 +46,6 @@
   line-height: 1.9;
   letter-spacing: .12em;
 }
-
-.post-list a:hover h2,
-.post-list a:focus-visible h2 { color: var(--accent); }
-.post-list a:hover .fig-plate,
-.post-list a:focus-visible .fig-plate { background: var(--plate-hover); }
 
 /* ----- Video List Page ----- */
 .video-page .wrap {

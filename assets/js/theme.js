@@ -4,8 +4,9 @@
  * Load this synchronously in <head>, immediately AFTER the base stylesheet
  * link, so the correct sheet is in place before first paint.
  *
- * Dark is the default. The choice is remembered in localStorage and can be
- * overridden per-view with ?theme=light or ?theme=dark (handy for previews).
+ * A first visit follows the system setting, and keeps following it until the
+ * reader picks a theme. The choice is then remembered in localStorage. It can
+ * also be set with ?theme=light or ?theme=dark (handy for previews).
  */
 (function () {
   'use strict';
@@ -21,10 +22,20 @@
 
   function storedTheme() {
     try {
-      return localStorage.getItem(KEY);
+      var theme = localStorage.getItem(KEY);
+      return theme === 'light' || theme === 'dark' ? theme : null;
     } catch (e) {
       return null;
     }
+  }
+
+  // Dark when the browser cannot say.
+  var systemLight = window.matchMedia
+    ? window.matchMedia('(prefers-color-scheme: light)')
+    : null;
+
+  function systemTheme() {
+    return systemLight && systemLight.matches ? 'light' : 'dark';
   }
 
   function baseLink() {
@@ -67,9 +78,18 @@
 
   // Resolve and apply before the first paint.
   var forced = paramTheme();
-  var initial = forced || storedTheme() || 'dark';
+  var initial = forced || storedTheme() || systemTheme();
   apply(initial);
   if (forced) persist(forced);
+
+  // The system changed while the page is open: follow it, unless a choice is stored.
+  if (systemLight && systemLight.addEventListener) {
+    systemLight.addEventListener('change', function () {
+      if (storedTheme()) return;
+      apply(systemTheme());
+      dispatch(systemTheme());
+    });
+  }
 
   window.DSHTheme = {
     get: currentTheme,

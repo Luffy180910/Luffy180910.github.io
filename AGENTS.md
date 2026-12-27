@@ -33,7 +33,7 @@ Scripts anchor to the repo root from their own location, so they work from any c
 ## Architecture
 
 **Page skeleton.** Every page follows the same pattern, so copy an existing page such as `pages/mathematics/RSA.html` when adding one. `tests/test_site_integrity.py` enforces this.
-- In `<head>`: `/assets/site/base.css`, then `/assets/js/theme.js` loaded **synchronously**. theme.js swaps to `base-light.css` before first paint to avoid a flash; the choice is stored in `localStorage['dsh-theme']`, and `?theme=light|dark` overrides it. After that come the optional KaTeX CSS and the page's own CSS.
+- In `<head>`: `/assets/site/base.css`, then `/assets/js/theme.js` loaded **synchronously**. theme.js swaps to `base-light.css` before first paint to avoid a flash; with no stored choice it follows `prefers-color-scheme`, the reader's choice is stored in `localStorage['dsh-theme']`, and `?theme=light|dark` overrides it. After that come the optional KaTeX CSS and the page's own CSS.
 - At the end of `<body>`: `/assets/js/nav.js`, which injects the `#cyber-nav` top bar, the theme toggle and the mobile menu, and highlights the active section.
 - Math pages also load `katex.min.js`, `contrib/auto-render.min.js` and `/assets/js/math.js`, in that order. Write math as `$…$` / `$$…$$`. Content that JS renders after load must call `window.DSHMath.render(el)` itself.
 - Use root-relative paths (`/assets/...`) everywhere. Never hard-code `https://luffy-d.me` or `luffy180910.github.io` except in canonical and og:/twitter: meta tags.
@@ -53,10 +53,12 @@ The `sections` array in `assets/js/nav.js` maps URL prefixes to tabs, so a new t
 - A page that is deliberately hidden carries `<meta name="robots" content="noindex">` and takes no leaf number. Examples are `pages/mathematics/Nonnegative-Matrices/` and `pages/blog/daily.html`.
 - Numbers must be unique (tested).
 
-**Styling.** `assets/site/base.css` is the dark "Night Study" theme (the default) and `base-light.css` is the light "Paper & Ink" theme. The design language is a classical math monograph: no border radii, hairline rules, serif headings, and `.math-env` / `.proof` blocks for theorems and proofs. Both sheets contain three blocks that must stay byte-identical (`tests/test_type_scale.py`):
+**Styling.** `assets/site/base.css` is the dark "Night Study" theme and `base-light.css` is the light "Paper & Ink" theme. A first visit follows the system setting. The design language is a classical math monograph: no border radii, hairline rules, serif headings, and `.math-env` / `.proof` blocks for theorems and proofs. Both sheets contain three blocks that must stay byte-identical (`tests/test_type_scale.py`):
 - `@type-scale` holds the font sizes; see below.
 - `@layout-tokens` holds spacing, `--container-*`, `--measure`, `--nav-height`, `--gutter*` and `--radius-*`. Do not redefine these tokens anywhere else in the two base sheets, so that a theme switch never moves the layout.
 - `@components` holds what both themes share: headings, page hero, catalogue plates, buttons, theorem environments and focus rings. It uses colour tokens only. Change a component there, in both files, not in a theme-specific rule.
+
+**Accent and hover.** `--accent` is for the current item, links in text and figures; eyebrows, buttons and theorem numbers are ink. In a list, pointing at one entry dims the others to `--dim` (rule in `@components`): do not add a hover colour, tint or shift to list entries, and add a new list class to that rule.
 
 **Catalogue plates.** Every entry on an index page has a picture in a `.fig-plate`: a figure computed from the page's own subject, a screenshot or a photo. (`.plate` belongs to the music analyzer; do not reuse it.)
 - Figures are drawn by `scripts/generate_figures.py` into `assets/site/media/figures/` and embedded with `<svg><use href="….svg#fig">`. They take their colours from `--fig-ink`, `--fig-soft` and `--fig-accent`, so they follow the theme. Never hard-code a colour in one.

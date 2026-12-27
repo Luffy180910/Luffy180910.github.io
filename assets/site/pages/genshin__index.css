@@ -14,10 +14,7 @@
   border: 0;
   border-radius: 0;
   background: var(--plate);
-  transition: background-color var(--transition-base);
 }
-
-.genshin-card:hover img { background: var(--plate-hover); }
 
 .genshin-card .label {
   margin-top: var(--space-sm);

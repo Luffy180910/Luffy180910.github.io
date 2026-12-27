@@ -160,7 +160,6 @@
   justify-content: space-between;
   margin: var(--space-md) 0 var(--space-xs);
   font-size: var(--partial-12);
-  transition: color var(--transition-fast);
 }
 .entry h2 small { font-size: var(--partial-7); color: var(--ink-muted); }
 
@@ -176,11 +175,6 @@
   color: var(--ink-muted);
 }
 .entry .fig-plate__verse { font-size: var(--partial-8); line-height: 2; letter-spacing: .14em; }
-
-.entry:hover h2,
-.entry:focus-visible h2 { color: var(--accent); }
-.entry:hover .fig-plate,
-.entry:focus-visible .fig-plate { background: var(--plate-hover); }
 
 /* ----- Colophon ----- */
 .home-colophon {
