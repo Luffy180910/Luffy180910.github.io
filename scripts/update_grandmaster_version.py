@@ -1,10 +1,11 @@
-"""Keep the Grandmaster download page's version line in step with the real releases.
+"""Keep the Grandmaster download page in step with the real releases.
 
 The app (github.com/Luffy180910/Grandmaster) publishes a new version to
 GitHub Releases on its own, several times a week, and its release workflow then
 copies the same files to the mainland mirror on CNB (cnb.cool). This script
-reads both places and rewrites the block between the ``grandmaster-version`` markers
-in projects/hex-aram-assistant/index.html, plus the file sizes on the buttons.
+reads both places and rewrites the block between the ``grandmaster-version``
+markers in projects/hex-aram-assistant/index.html, plus the download asset
+filenames and file sizes on the buttons.
 
     python3 scripts/update_grandmaster_version.py            # rewrite the page if needed
     python3 scripts/update_grandmaster_version.py --check    # only print what it would write
@@ -31,15 +32,16 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "projects" / "hex-aram-assistant" / "index.html"
 REPO = "Luffy180910/Grandmaster"
 GITHUB_LATEST = f"https://api.github.com/repos/{REPO}/releases/latest"
-# the same list the installed app reads when it updates from CNB; public, no login
-CNB_FEED = f"https://cnb.cool/{REPO}/-/releases/latest/download/releases.win.json"
-SETUP = "HaidouAssistant-win-Setup.exe"
-PORTABLE = "HaidouAssistant-win-Portable.zip"
+CNB_DOWNLOAD = f"https://cnb.cool/{REPO}/-/releases/latest/download"
+DEFAULT_FEED = "releases.windows.json"
+DEFAULT_SETUP = "Grandmaster-windows-Setup.exe"
+DEFAULT_PORTABLE = "Grandmaster-windows-Portable.zip"
 BEIJING = timezone(timedelta(hours=8))
 START, END = "<!-- grandmaster-version:start -->", "<!-- grandmaster-version:end -->"
 BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 CNB_SAID = re.compile(r'data-cnb="([^"]*)"')
 VERSION = re.compile(r"\d+\.\d+\.\d+")
+FEED_NAME = re.compile(r"releases\.[^.]+\.json")
 
 
 def fetch(url: str, headers: dict | None = None) -> bytes:
@@ -54,12 +56,27 @@ def github_release() -> dict:
     return json.loads(fetch(GITHUB_LATEST, headers))
 
 
-def cnb_version() -> str | None:
+def _pick_asset(assets: list[dict], suffix: str, preferred: str) -> dict | None:
+    by_name = {a["name"]: a for a in assets if a.get("name")}
+    if preferred in by_name:
+        return by_name[preferred]
+    return next((a for a in assets if (a.get("name") or "").endswith(suffix)), None)
+
+
+def release_feed(release: dict) -> str:
+    """Detect the Velopack feed filename (e.g. releases.windows.json) from the latest release."""
+    names = [a.get("name", "") for a in release.get("assets", [])]
+    if DEFAULT_FEED in names:
+        return DEFAULT_FEED
+    return next((n for n in names if FEED_NAME.fullmatch(n)), DEFAULT_FEED)
+
+
+def cnb_version(feed_name: str = DEFAULT_FEED) -> str | None:
     """The version of the full package CNB serves as latest, or None if CNB cannot be read."""
     try:
-        feed = json.loads(fetch(CNB_FEED).decode("utf-8-sig"))
+        feed = json.loads(fetch(f"{CNB_DOWNLOAD}/{feed_name}").decode("utf-8-sig"))
     except (OSError, ValueError) as exc:
-        print(f"CNB 读不到：{exc}", file=sys.stderr)
+        print(f"CNB 读不到（{feed_name}）：{exc}", file=sys.stderr)
         return None
     full = [a["Version"] for a in feed.get("Assets", []) if a.get("Type") == "Full"]
     return full[0] if full else None
@@ -73,14 +90,18 @@ def describe(release: dict, cnb: str | None) -> dict:
         raise ValueError(f"最新版本的标签不是版本号：{tag}")
     period = re.search(r"（(.+?)）", release.get("name") or "")
     published = datetime.fromisoformat(release["published_at"].replace("Z", "+00:00")).astimezone(BEIJING)
-    sizes = {a["name"]: a["size"] for a in release.get("assets", [])}
+    assets = release.get("assets", [])
+    setup = _pick_asset(assets, "-Setup.exe", DEFAULT_SETUP)
+    portable = _pick_asset(assets, "-Portable.zip", DEFAULT_PORTABLE)
     return {
         "version": version,
         "period": period.group(1) if period else "",
         "date": f"{published.year} 年 {published.month} 月 {published.day} 日",
         "cnb": cnb or "",
-        "setup_mb": round(sizes[SETUP] / 2**20) if SETUP in sizes else None,
-        "portable_mb": round(sizes[PORTABLE] / 2**20) if PORTABLE in sizes else None,
+        "setup_name": setup["name"] if setup else DEFAULT_SETUP,
+        "portable_name": portable["name"] if portable else DEFAULT_PORTABLE,
+        "setup_mb": round(setup["size"] / 2**20) if setup and "size" in setup else None,
+        "portable_mb": round(portable["size"] / 2**20) if portable and "size" in portable else None,
     }
 
 
@@ -107,6 +128,11 @@ def apply(html: str, info: dict) -> str:
         said = CNB_SAID.search(BLOCK.search(html).group(0))
         info = {**info, "cnb": said.group(1) if said else ""}
     html = BLOCK.sub(lambda _: render(info), html, count=1)
+    for suffix, key in (("-Setup.exe", "setup_name"), ("-Portable.zip", "portable_name")):
+        filename = info.get(key)
+        if filename:
+            html = re.sub(rf"(/releases/latest/download/)[^\"'/\s]+{re.escape(suffix)}", rf"\g<1>{filename}", html)
+            html = re.sub(rf"(（)[^（）\s]+{re.escape(suffix)}(）)", rf"\g<1>{filename}\g<2>", html)
     for label, key in (("安装版", "setup_mb"), ("免安装版", "portable_mb")):
         if info[key]:
             html = re.sub(rf"(>{label} · 约 )\d+( MB<)", rf"\g<1>{info[key]}\g<2>", html)
@@ -117,7 +143,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="print the new block, change nothing")
     args = parser.parse_args()
-    info = describe(github_release(), cnb_version())
+    release = github_release()
+    info = describe(release, cnb_version(release_feed(release)))
     old = PAGE.read_text(encoding="utf-8")
     new = apply(old, info)
     if args.check:
