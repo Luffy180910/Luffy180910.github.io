@@ -32,7 +32,7 @@ jobs:
           if git diff --quiet; then echo "没有变化"; exit 0; fi
           pip install --quiet -r requirements-dev.txt
           python -m pytest -q
-          VERSION=$(grep -o 'data-version="[^"]*"' projects/hex-aram-assistant/index.html | cut -d'"' -f2)
+          VERSION=$(grep -o 'data-version="[^"]*"' projects/grandmaster/index.html | cut -d'"' -f2)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "chore(grandmaster): 下载页版本号更新到 v${VERSION}"
